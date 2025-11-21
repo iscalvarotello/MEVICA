@@ -1,0 +1,313 @@
+﻿<!doctype html>
+<html class="no-js" lang="zxx" ng-app="MevicaApp">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="x-ua-compatible" content="ie=edge">
+	<link rel="shortcut icon" type="image/x-icon" href="img/iconos/thumbnail_mevica.png">
+	<title>Mevicâ | Medical Smart Hub</title>
+	<meta name="description" content="">
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes">
+
+	<!-- <link rel="manifest" href="site.webmanifest"> -->
+	<!-- Place favicon.ico in the root directory -->
+	<!-- CSS here -->
+	<link rel="stylesheet" href="css/bootstrap.min.css">
+	<link rel="stylesheet" href="css/owl.carousel.min.css">
+	<link rel="stylesheet" href="css/magnific-popup.css">
+	<link rel="stylesheet" href="css/font-awesome.min.css">
+	<link rel="stylesheet" href="css/themify-icons.css">
+	<link rel="stylesheet" href="css/nice-select.css">
+	<link rel="stylesheet" href="css/flaticon.css">
+	<link rel="stylesheet" href="css/gijgo.css">
+	<link rel="stylesheet" href="css/animate.min.css">
+	<link rel="stylesheet" href="css/slicknav.css">
+	<link rel="stylesheet" href="css/style.css">
+	<!-- <link rel="stylesheet" href="css/responsive.css"> -->
+
+	<script type="text/javascript" src="lib/angularjs/angular.min.js"></script>
+	<script type="text/javascript" src="lib/angularjs/angular-animate.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.5.5/angular-aria.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.5.5/angular-messages.min.js"></script>
+	<script type="text/javascript" src="lib/angularjs/angular-filter.js"></script>
+	<script type="text/javascript" src="lib/angularjs/angular-filter.min.js"></script>
+
+	<script src="js/index.js"></script>
+	<script src="js/loginperfil.js"></script>
+
+	<script src="lib/froala/angular-froala.js"></script>
+
+	<link rel="stylesheet" href="https://unpkg.com/bootstrap@4/dist/css/bootstrap.min.css" crossorigin="anonymous">
+	<script src="https://unpkg.com/jquery@3/dist/jquery.min.js" crossorigin="anonymous"></script>
+	<script src="https://unpkg.com/bootstrap@4/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+
+</head>
+
+<body ng-controller="loginperfilctrl">
+	<!--[if lte IE 9]>
+			<p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+		<![endif]-->
+	<!-- header-start -->
+	<header>
+		<div class="header-area ">
+			<div id="sticky-header" class="main-header-area">
+				<div class="container-fluid">
+					<div class="row align-items-center">
+						<div class="col-xl-2 col-lg-1">
+							<div class="logo">
+								<a href="index.html">
+									<img src="img/mevicaLogoIcon.png" alt="">
+								</a>
+							</div>
+						</div>
+						<div class="col-xl-6 col-lg-6">
+							<div class="main-menu  d-none d-lg-block">
+								<nav>
+									<ul id="navigation">
+										<li><a style="font-size: 25px !important; " class="active" href="index.html">Inicio</a></li>
+										<!--<li><a style="font-size: 25px !important; " href="blog.html">Blog</a></li>-->
+										<li><a style="font-size: 25px !important; " href="smartcard.html">Smart Card</a></li>
+										<li><a style="font-size: 25px !important; " href="contact.html">Contacto</a></li>
+										<!--<li class="d-lg-none"><a style="font-size: 25px !important; " href="registro.html">¿Eres Médico?</a></li>-->
+									</ul>
+								</nav>
+							</div>
+						</div>
+						<div class="col-xl-4 col-lg-3 d-none d-lg-block" ng-show="false">
+							<div class="Appointment">
+								<div class="book_btn d-lg-block e-large" style="font-size:23px">
+									<a style="font-size: 25px !important; " href="registro.html">¿Eres Médico?</a>
+								</div>
+							</div>
+						</div>
+						<div class="col-12">
+							<div class="mobile_menu d-block d-lg-none"></div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</header>
+	<!-- header-end -->
+	<!-- bradcam_area  -->
+	<div class="bradcam_area bradcam_bg_1" style="padding: 60px 0;">
+		<div class="container">
+			<div class="row">
+				<div class="col-xl-12">
+					<div class="bradcam_text">
+						<br />
+						<h1 style="color:white;">Bienvenido a Smart Card.</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- /bradcam_area  -->
+	<!-- Start Align Area -->
+	<section class="link_area section-padding" style="padding-top:40px;">
+		<div id="textinvalidlogin" ng-if="hideperfil"><H1>Inicia Sesion para poder editar tu perfil. Gracias</H1></div>
+
+		<div id="myModalIniciarSesion" class="modal">
+			<div class="modal-content" align="center">
+				<!-- The Close Button-->
+				<div align ="right">
+					<span style="color: black;" class="close" data-dismiss="modal">&times;</span>
+				</div>
+				<div>
+					<img src="img/iconos/new/logos/Logo_SmartCard_Azul.png" />
+				</div>
+				<br />
+				<h1 style="		color:#09023B !important">Welcome!</h1>
+				<br />
+				<div class="mt-10" align="left">
+					<h4>Usuario (Correo)</h4>
+					<input type="text" name="usuario" placeholder="" ng-model="usuario"
+						   onfocus="this.placeholder = ''" required
+						   class="single-input" STYLE="background-color: #e1dfdf;">
+
+				</div>
+				<br />
+				<div class="mt-10" align="left">
+					<h4>Password</h4>
+					<input type="password" name="password" placeholder="" ng-model="password"
+						   onfocus="this.placeholder = ''" required
+						   class="single-input" STYLE="background-color: #e1dfdf;">
+
+				</div>
+				<br />
+				<div class="mt-10" align="center">
+					<a href="#" class="genric-btn success circle arrow medium" style="font-size:18px" ng-click="loginperfildirecto(usuario,password)">Iniciar Sesion<span class="lnr lnr-arrow-right"></span></a>
+				</div>
+				<div class="mt-10" id="outputinicio"></div>
+				<div class="mt-10" align="center">
+					<a href="" ng-click="OpenModalRecuperarContra()">¿Olvidaste tu contraseña? Click aquí.</a>
+				</div>
+				<div class="mt-10" align="center">
+					<div class="col-12 separador"> </div>
+				</div>
+
+			</div>
+			<!-- Modal Content (The Image)
+		<img class="modal-content" id="img01" ng-src="{{imageModal}}" style="max-height:100vh; width:auto;"> -->
+			<!-- Modal Caption (Image Text) -->
+		</div>
+
+		<div id="myModalActivarPerfil" class="modal">
+			<div class="modal-content" align="center">
+				<!-- The Close Button
+	<span style="color: black;" class="close" data-dismiss="modal">&times;</span>-->
+				<div>
+					<img src="img/iconos/new/logos/Logo_SmartCard_Azul.png" />
+				</div>
+				<br />
+				<h1 style="		color:#09023B !important">Crea tu Cuenta!</h1>
+				<br />
+				<br />
+				<div class="mt-10" align="left">
+					<h4>Código activación</h4>
+					<input type="text" name="usuario" placeholder="" ng-model="codigo"
+						   onfocus="this.placeholder = ''" required
+						   class="single-input" STYLE="background-color: #e1dfdf;"  >
+
+				</div>
+				<br />
+				<div class="mt-10" align="left">
+					<h4>Usuario (Correo)</h4>
+					<input type="text" name="usuario" placeholder="" ng-model="usuario"
+						   onfocus="this.placeholder = ''" required
+						   class="single-input" STYLE="background-color: #e1dfdf;">
+
+				</div>
+				<br />
+				<div class="mt-10" align="left">
+					<h4>Contraseña</h4>
+					<input type="password" name="password" placeholder="" ng-model="password"
+						   onfocus="this.placeholder = ''" required
+						   class="single-input" STYLE="background-color: #e1dfdf;">
+				</div>
+				<br />
+				<div class="mt-10" align="left">
+					<h4>Confirma tu contraseña</h4>
+					<input type="password" name="password" placeholder="" ng-model="password2"
+						   onfocus="this.placeholder = ''" required
+						   class="single-input" STYLE="background-color: #e1dfdf;">
+				</div>
+				<br />
+				<div class="mt-10" align="center">
+
+					<div class="mt-10" align="center">
+						<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="activateperfil(codigo,usuario,password, password2)">Activa tu perfil<span class="lnr lnr-arrow-right"></span></a>
+					</div>
+				</div>
+				<div id="output"></div>
+			</div>
+		</div>
+
+
+		<div id="myModalRecuperarContra" class="modal">
+			<div class="modal-content" align="center">
+				<!-- The Close Button-->
+				<span style="color: black;" class="close" data-dismiss="modal">&times;</span>
+
+				<div>
+					<img src="img/iconos/new/logos/Logo_SmartCard_Azul.png" />
+				</div>
+				<br />
+				<h1 style="		color:#09023B !important">Welcome!</h1>
+				<br />
+				<div class="mt-10" align="left">
+					<h4>Ingresa el correo que usaste para registrar el Perfil, para enviarte tu contraseña, gracias.</h4>
+					<input type="text" name="usuario" placeholder="" ng-model="usuario"
+						   onfocus="this.placeholder = ''" required
+						   class="single-input" STYLE="background-color: #e1dfdf;">
+
+				</div>
+				<br />
+				<div class="mt-10" align="center">
+					<a href="#" class="genric-btn success circle arrow medium" style="font-size:18px" ng-click="recuperarcontra(usuario)">Recuperar contraseña<span class="lnr lnr-arrow-right"></span></a>
+				</div>
+				<div class="mt-10" id="outputiniciocontra"></div>
+				<div class="mt-10" align="center">
+					<div class="col-12 separador"> </div>
+				</div>
+
+			</div>
+			<!-- Modal Content (The Image)
+		<img class="modal-content" id="img01" ng-src="{{imageModal}}" style="max-height:100vh; width:auto;"> -->
+			<!-- Modal Caption (Image Text) -->
+		</div>
+
+	</section>
+	<!-- End Align Area -->
+	<!-- footer start -->
+	<footer class="footer">
+		<div class="footer_top">
+			<div class="container">
+				<div class="row">
+					<div class="col-xl-12">
+						<div class="section_title text-center wow fadeInUp">
+
+							<div class="socail_links">
+								<ul>
+									<li>
+										<a href="https://wa.me/5219991274537" target="_blank">
+											<i class="fa fa-whatsapp"></i>
+										</a>
+									</li>
+									<li>
+										<a href="https://www.facebook.com/mevicaapp/" target="_blank">
+											<i class="ti-facebook"></i>
+										</a>
+									</li>
+									<li>
+										<a href="https://www.instagram.com/mevica.app/?hl=es-la" target="_blank">
+											<i class="fa fa-instagram"></i>
+										</a>
+									</li>
+									<li>
+										<a href="https://www.youtube.com/channel/UCbf8Depw4ak2_VBLRjI8eyQ" target="_blank">
+											<i class="ti-youtube"></i>
+										</a>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
+	<!--/ footer end  -->
+	<!-- JS here -->
+	<script src="js/vendor/modernizr-3.5.0.min.js"></script>
+	<script src="js/vendor/jquery-1.12.4.min.js"></script>
+	<script src="js/popper.min.js"></script>
+	<script src="js/bootstrap.min.js"></script>
+	<script src="js/owl.carousel.min.js"></script>
+	<script src="js/isotope.pkgd.min.js"></script>
+	<script src="js/ajax-form.js"></script>
+	<script src="js/waypoints.min.js"></script>
+	<script src="js/jquery.counterup.min.js"></script>
+	<script src="js/imagesloaded.pkgd.min.js"></script>
+	<script src="js/scrollIt.js"></script>
+	<script src="js/jquery.scrollUp.min.js"></script>
+	<script src="js/wow.min.js"></script>
+	<script src="js/nice-select.min.js"></script>
+	<script src="js/jquery.slicknav.min.js"></script>
+	<script src="js/jquery.magnific-popup.min.js"></script>
+	<script src="js/plugins.js"></script>
+	<script src="js/gijgo.min.js"></script>
+
+	<!--contact js-->
+	<script src="js/contact.js"></script>
+	<script src="js/jquery.ajaxchimp.min.js"></script>
+	<script src="js/jquery.form.js"></script>
+	<script src="js/jquery.validate.min.js"></script>
+	<script src="js/mail-script.js"></script>
+
+	<script src="js/qrcode.js"></script>
+	<script src="js/main.js"></script>
+
+</body>
+</html>

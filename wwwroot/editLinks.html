@@ -1,0 +1,665 @@
+﻿<!doctype html>
+<html class="no-js" lang="zxx" ng-app="MevicaApp">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="x-ua-compatible" content="ie=edge">
+	<link rel="shortcut icon" type="image/x-icon" href="img/iconos/thumbnail_mevica.png">
+	<title>Mevicâ | Medical Smart Hub</title>
+	<meta name="description" content="">
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes">
+
+	<!-- <link rel="manifest" href="site.webmanifest"> -->
+	<!-- Place favicon.ico in the root directory -->
+	<!-- CSS here -->
+	<link rel="stylesheet" href="css/bootstrap.min.css">
+	<link rel="stylesheet" href="css/owl.carousel.min.css">
+	<link rel="stylesheet" href="css/magnific-popup.css">
+	<link rel="stylesheet" href="css/font-awesome.min.css">
+	<link rel="stylesheet" href="css/themify-icons.css">
+	<link rel="stylesheet" href="css/nice-select.css">
+	<link rel="stylesheet" href="css/flaticon.css">
+	<link rel="stylesheet" href="css/gijgo.css">
+	<link rel="stylesheet" href="css/animate.min.css">
+	<link rel="stylesheet" href="css/slicknav.css">
+	<link rel="stylesheet" href="css/style.css">
+	<!-- <link rel="stylesheet" href="css/responsive.css"> -->
+
+	<script type="text/javascript" src="lib/angularjs/angular.min.js"></script>
+	<script type="text/javascript" src="lib/angularjs/angular-animate.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.5.5/angular-aria.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.5.5/angular-messages.min.js"></script>
+	<script type="text/javascript" src="lib/angularjs/angular-filter.js"></script>
+	<script type="text/javascript" src="lib/angularjs/angular-filter.min.js"></script>
+	<script src="https://js.stripe.com/v3/"></script>
+
+	<script src="assets/pdf.js"></script>
+	<script src="assets/angular-pdf.min.js"></script>
+
+	<script src="js/index.js"></script>
+	<script src="js/editLinks.js"></script>
+
+	<script src="lib/froala/froala-sanitize.js"></script>
+	<script src="lib/froala/angular-froala.js"></script>
+</head>
+
+<body ng-controller="editLinkCtrl">
+	<!--[if lte IE 9]>
+			<p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+		<![endif]-->
+	<!-- header-start -->
+	<header>
+		<div class="header-area ">
+			<div id="sticky-header" class="main-header-area">
+				<div class="container-fluid">
+					<div class="row align-items-center">
+						<div class="col-xl-2 col-lg-1">
+							<div class="logo">
+								<a href="index.html">
+									<img src="img/mevicaLogoIcon.png" alt="">
+								</a>
+							</div>
+						</div>
+						<div class="col-xl-6 col-lg-6">
+							<div class="main-menu  d-none d-lg-block">
+								<nav>
+									<ul id="navigation">
+										<li><a style="font-size: 25px !important; " class="active" href="index.html">Inicio</a></li>
+										<!--<li><a style="font-size: 25px !important; " href="blog.html">Blog</a></li>-->
+										<li><a style="font-size: 25px !important; " href="smartcard.html">Smart Card</a></li>
+										<li><a style="font-size: 25px !important; " href="contact.html">Contacto</a></li>
+										<!--<li class="d-lg-none"><a style="font-size: 25px !important; " href="registro.html">¿Eres Médico?</a></li>-->
+									</ul>
+								</nav>
+							</div>
+						</div>
+						<div class="col-xl-4 col-lg-3 d-none d-lg-block" ng-show="false">
+							<div class="Appointment">
+								<div class="book_btn d-lg-block e-large" style="font-size:23px">
+									<a style="font-size: 25px !important; " href="registro.html">¿Eres Médico?</a>
+								</div>
+							</div>
+						</div>
+						<div class="col-12">
+							<div class="mobile_menu d-block d-lg-none"></div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</header>
+	<!-- header-end -->
+	<!-- bradcam_area  -->
+	<div class="bradcam_area bradcam_bg_1">
+		<div class="container">
+			<div class="row">
+				<div class="col-xl-12">
+					<div class="bradcam_text">
+						<br />
+						<h1 style="color:white;">Editor de Links</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- /bradcam_area  -->
+	<!-- Start Align Area -->
+	<section class="link_area section-padding">
+		<div class="container">
+			<div ng-show="!isagregarimagen">
+				<div class="row">
+					<div class="col-lg-12">
+						<i class="fa fa-plus-square fa-2x fa-pull-right" aria-hidden="true" ng-click="addNewLink()" ng-hide="isNewLink || isEditLink">  Nuevo</i>
+						<i class="fa fa-save fa-2x" aria-hidden="true" ng-show="isNewLink || isEditLink" ng-click="saveLink(nuevoLink)"></i>
+						<i class="fa fa-window-close fa-2x" aria-hidden="true" ng-show="isNewLink || isEditLink" ng-confirm-click="Estas seguro de cancelar sin guardar los cambios?" confirmed-click="cancelEditLink(nuevoLink)"></i>
+					</div>
+					<div class="col-lg-12" ng-hide="isNewLink || isEditLink">
+						<p>Filtrar resultados por: </p>
+					</div>
+					<br />
+					<div class="col-lg-12" ng-hide="isNewLink || isEditLink">
+						<p class="input-group">
+							Ubicación  
+							<select class="form-control" ng-model="UbicacionSeleccionada" ng-options="x for x in Locations" ng-change="filterTable('ubicacion', UbicacionSeleccionada)"></select>
+						</p>
+					</div>
+
+					<div class="container" id="Info5" ng-show="isNewLink || isEditLink">
+						<br />
+						<div class="mt-10">
+							<h4>Subir Imagen</h4>
+							<input type="file" demo-file-model="myFile" class="form-control" id="myFileField" />
+							<br /><button ng-click="deleteimage(nuevoLink)">Eliminar</button>
+							<br />
+
+						</div>
+						<br />
+						<div class="mt-10">
+							<h4>Nombre(S)</h4>
+							<input type="text" name="nombres" placeholder="" ng-model="nuevoLink.nombres"
+								   onfocus="this.placeholder = ''" required
+								   class="single-input">
+						</div>
+						<br />
+						<div class="mt-10">
+							<h4>Especialidad</h4>
+							<input type="text" name="especialidad" placeholder="" ng-model="nuevoLink.especialidad"
+								   onfocus="this.placeholder = ''" required
+								   class="single-input">
+						</div>
+						<br />
+						<div class="mt-10">
+							<h4>Cédula</h4>
+							<input type="text" name="linkMevica" placeholder="" ng-model="nuevoLink.cedula"
+								   onfocus="this.placeholder = ''" required
+								   class="single-input">
+
+						</div>
+						<br />
+						<div class="mt-10">
+							<h4>Cédula Especialidad</h4>
+							<input type="text" name="linkMevica" placeholder="" ng-model="nuevoLink.cedulaesp"
+								   onfocus="this.placeholder = ''" required
+								   class="single-input">
+
+						</div>
+						<br />
+						<div class="mt-10">
+							<h4>Descripción</h4>
+							<textarea class="single-textarea" name="descripcion" placeholder="" ng-model="nuevoLink.descripcion"></textarea>
+						</div>
+						<br />
+						<div class="mt-10">
+							<h4>Tel</h4>
+							<input type="text" name="telefono" placeholder="" ng-model="nuevoLink.tel"
+								   onfocus="this.placeholder = ''" required
+								   class="single-input">
+
+						</div>
+
+						<br />
+						<div class="mt-10">
+							<h4>Doctoralia</h4>
+							<input type="text" name="linkMevica" placeholder="" ng-model="nuevoLink.doctoralia"
+								   onfocus="this.placeholder = ''" required
+								   class="single-input">
+
+						</div>
+						<br />
+						<div class="mt-10">
+							<h4>Link Mevica</h4>
+							<input type="text" name="linkMevica" placeholder="" ng-model="nuevoLink.linkMevica"
+								   onfocus="this.placeholder = ''" required
+								   class="single-input">
+
+						</div>
+						<br />
+						<div class="mt-10">
+							<h4>Facebook</h4>
+							<input type="text" name="linkmevica" placeholder="" ng-model="nuevoLink.facebook"
+								   onfocus="this.placeholder = ''" required
+								   class="single-input">
+
+						</div>
+						<br />
+						<div class="mt-10">
+							<h4>Instagram</h4>
+							<input type="text" name="linkautor" placeholder="" ng-model="nuevoLink.instagram"
+								   onfocus="this.placeholder = ''" required
+								   class="single-input">
+
+						</div>
+						<br />
+						<div class="mt-10">
+							<h4>Whatsapp</h4>
+							<input type="text" name="linkwhatsapp" placeholder="" ng-model="nuevoLink.whatsapp"
+								   onfocus="this.placeholder = ''" required
+								   class="single-input">
+
+						</div>
+						<br />
+						<div class="mt-10">
+							<h4>Twitter</h4>
+							<input type="text" name="Twitter" placeholder="" ng-model="nuevoLink.Twitter"
+								   onfocus="this.placeholder = ''" required
+								   class="single-input">
+
+						</div>
+						<br />
+						<div class="mt-10">
+							<h4>Youtube</h4>
+							<input type="text" name="Youtube" placeholder="" ng-model="nuevoLink.Youtube"
+								   onfocus="this.placeholder = ''" required
+								   class="single-input">
+
+						</div>
+						<br />
+						<div class="mt-10">
+							<h4>Linkedin</h4>
+							<input type="text" name="Linkedin" placeholder="" ng-model="nuevoLink.Linkedin"
+								   onfocus="this.placeholder = ''" required
+								   class="single-input">
+
+						</div>
+						<br />
+						<div class="mt-10">
+							<h4>TikTok</h4>
+							<input type="text" name="TikTok" placeholder="" ng-model="nuevoLink.TikTok"
+								   onfocus="this.placeholder = ''" required
+								   class="single-input">
+						</div>
+						<br />
+						<div class="mt-10">
+							<h4>Correo</h4>
+							<input type="text" name="linkfacebook" placeholder="" ng-model="nuevoLink.correo"
+								   onfocus="this.placeholder = ''" required
+								   class="single-input">
+
+						</div>
+						<br />
+						<div class="mt-10">
+							<h4>Página Web</h4>
+
+							https://<input type="text" name="linkinstagram" placeholder="https://" ng-model="nuevoLink.paginaWeb"
+										   onfocus="this.placeholder = ''" required
+										   class="single-input">
+
+
+						</div>
+						<br />
+						<div class="mt-10">
+							<h4>Subir CV</h4>
+							<input type="file" cv-model="myCv" class="form-control" id="myFileFieldcv" />
+							<br /><button ng-click="deletecv(nuevoLink)">Eliminar</button>
+							<br />
+
+						</div>
+						<br />
+						<br />
+						<div class="panel" style="border:1px solid lightgray">
+							<h4>Ubicación 1</h4>
+							<div class="mt-10">
+								<h4>Nombre</h4>
+								<input type="text" name="ubicacion1" placeholder="" ng-model="nuevoLink.ubicacion1title"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+
+							</div>
+							<br />
+							<div class="mt-10">
+								<h4>Dirección</h4>
+								<input type="text" name="ubicacion1direccion" placeholder="" ng-model="nuevoLink.ubicacion1direccion"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+
+							</div>
+							<br />
+							<div class="mt-10">
+								<h4>Maps</h4>
+								<input type="text" name="ubicacion1" placeholder="" ng-model="nuevoLink.ubicacion1"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+
+							</div>
+							<br />
+							<div class="mt-10">
+								<h4>Telefono</h4>
+								<input type="text" name="telubicacion1" placeholder="" ng-model="nuevoLink.telubicacion1"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+
+							</div>
+							<br />
+							<div class="mt-10">
+								<h4>Telefono 2</h4>
+								<input type="text" name="tel2ubicacion1" placeholder="" ng-model="nuevoLink.tel2ubicacion1"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+
+							</div>
+							<br />
+							<div class="mt-10">
+								<h4>Whatsapp</h4>
+								<input type="text" name="tel2ubicacion1" placeholder="" ng-model="nuevoLink.whatsubicacion1"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+
+							</div>
+							<br />
+							<div class="mt-10">
+								<h4>24 Horas</h4>
+								<label><input type="checkbox" id="cbox1" value="first_checkbox" ng-model="nuevoLink.horasubicacion1" ng-checked="nuevoLink.horasubicacion1" > 24 Horas</label>
+							</div>
+							<br />
+							<div class="mt-10">
+								<h4>Horarios</h4>
+								<textarea class="single-textarea" name="horarios3" placeholder="" ng-model="nuevoLink.horarios"></textarea>
+
+							</div>
+							<br />
+							<br />
+							<a href="#" class="genric-btn success circle arrow medium" style="font-size:18px" ng-click="isubicacion2 = !isubicacion2">Agregar otra ubicación<span class="lnr lnr-arrow-right"></span></a>
+							<br />
+						</div>
+						<br />
+						<br />
+
+						<div ng-hide="!isubicacion2" class="panel" style="border:1px solid lightgray">
+							<h4>Ubicación 2</h4>
+							<div class="mt-10">
+								<h4>Nombre</h4>
+								<input type="text" name="ubicacion2title" placeholder="" ng-model="nuevoLink.ubicacion2title"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+
+							</div>
+							<br />
+							<div class="mt-10">
+								<h4>Direccion</h4>
+								<input type="text" name="ubicacion2direccion" placeholder="" ng-model="nuevoLink.ubicacion2direccion"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+
+							</div>
+							<br />
+							<div class="mt-10">
+								<h4>Maps</h4>
+								<input type="text" name="ubicacion2" placeholder="" ng-model="nuevoLink.ubicacion2"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+
+							</div>
+							<br />
+							<div class="mt-10">
+								<h4>Telefono</h4>
+								<input type="text" name="telubicacion2" placeholder="" ng-model="nuevoLink.telubicacion2"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+
+							</div>
+							<br />
+							<div class="mt-10">
+								<h4>Telefono 2</h4>
+								<input type="text" name="tel2ubicacion2" placeholder="" ng-model="nuevoLink.tel2ubicacion2"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+
+							</div>
+							<br />
+							<div class="mt-10">
+								<h4>Whatsapp</h4>
+								<input type="text" name="whatsubicacion2" placeholder="" ng-model="nuevoLink.whatsubicacion2"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+
+							</div>
+							<br />
+							<div class="mt-10">
+								<h4>24 Horas</h4>
+								<label><input type="checkbox" id="cbox1" value="first_checkbox" ng-model="nuevoLink.horasubicacion2" ng-checked="nuevoLink.horasubicacion2"> 24 Horas</label>
+							</div>
+							<br />
+							<div class="mt-10">
+								<h4>Horarios</h4>
+								<textarea class="single-textarea" name="horarios3" placeholder="" ng-model="nuevoLink.horarios2"></textarea>
+
+							</div>
+							<br />
+							<br />
+							<a href="#" class="genric-btn success circle arrow medium" style="font-size:18px" ng-click="isubicacion3 = !isubicacion3">Agregar otra ubicación<span class="lnr lnr-arrow-right"></span></a>
+							<br />
+
+						</div>
+
+						<br />
+						<br />
+						<div ng-hide="!isubicacion3" class="panel" style="border:1px solid lightgray">
+							<h4>Ubicación 3</h4>
+							<div class="mt-10">
+								<h4>Nombre</h4>
+								<input type="text" name="ubicacion3title" placeholder="" ng-model="nuevoLink.ubicacion3title"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+
+							</div>
+							<br />
+
+							<div class="mt-10">
+								<h4>Dirección</h4>
+								<input type="text" name="ubicacion3direccion" placeholder="" ng-model="nuevoLink.ubicacion3direccion"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+
+							</div>
+							<br />
+							<div class="mt-10">
+								<h4>Maps</h4>
+								<input type="text" name="ubicacion3" placeholder="" ng-model="nuevoLink.ubicacion3"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+
+							</div>
+							<br />
+							<div class="mt-10">
+								<h4>Telefono</h4>
+								<input type="text" name="telubicacion3" placeholder="" ng-model="nuevoLink.telubicacion3"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+
+							</div>
+							<br />
+							<br />
+							<div class="mt-10">
+								<h4>Telefono 2</h4>
+								<input type="text" name="tel2ubicacion3" placeholder="" ng-model="nuevoLink.tel2ubicacion3"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+
+							</div>
+							<br />
+							<div class="mt-10">
+								<h4>Whatsapp</h4>
+								<input type="text" name="whatsubicacion3" placeholder="" ng-model="nuevoLink.whatsubicacion3"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+
+							</div>
+							<br />
+							<div class="mt-10">
+								<h4>24 Horas</h4>
+								<label><input type="checkbox" id="cbox1" value="first_checkbox" ng-model="nuevoLink.horasubicacion3" ng-checked="nuevoLink.horasubicacion3"> 24 Horas</label>
+							</div>
+							<br />
+							<div class="mt-10">
+								<h4>Horarios</h4>
+								<textarea class="single-textarea" name="horarios3" placeholder="" ng-model="nuevoLink.horarios3"></textarea>
+							</div>
+						</div>
+
+
+						<br />
+
+
+						<div class="mt-10">
+							<h4>Ubicacion Perfil Mevica</h4>
+							<input type="text" name="linkMevica" placeholder="" ng-model="nuevoLink.ubicacionPerfil"
+								   onfocus="this.placeholder = ''" required
+								   class="single-input" ng-disabled="false">
+
+						</div>
+						<br />
+						<div class="mt-10">
+							<h4>Codigo QR</h4>
+							<div id="codigoQR"></div>
+						</div>
+
+					</div>
+				</div>
+			</div>
+
+			<div ng-show="isagregarimagen">
+
+
+
+				<div class="col-lg-12">
+					<i class="fa fa-save fa-2x" aria-hidden="true" ng-click="saveLinkCarousel(nuevoLink)"></i>
+					<i class="fa fa-window-close fa-2x" aria-hidden="true" ng-confirm-click="Estas seguro de cancelar sin guardar los cambios?" confirmed-click="cancelEditCarousel()"></i>
+				</div>
+
+				<br />
+
+				<h6>Agregando imagenes al link de: <b>{{nuevoLink.nombres}}  [{{nuevoLink.ID}}] </b> </h6>
+
+				<input type="file" ng-file-model="files" class="form-control" multiple id="myFileCarousel" />
+
+				<div class="col-lg-3" ng-repeat="file in files">
+					{{file.name}}
+					<img src="{{file.url}}" class="img-responsive" alt="" style="width:100%;max-height:200px">
+
+					<button ng-click="eliminarimagen(file)" type="button" class="btn btn-default" style="width:100%">
+						<i class="fa fa-remove"></i> Eliminar
+					</button>
+				</div>
+
+				<div class="col-lg-4" ng-repeat="filetoshow in filesCarousel|filter: {IMAGEN :'' }">
+					{{filetoshow.IMAGEN}}
+					<img src="temp/link/perfiles/{{filetoshow.IDLINK}}/{{filetoshow.IMAGEN}}" class="img-responsive" alt="" style="width:100%; max-height:200px">
+
+					<button ng-click="eliminarimagenedit(filetoshow)" type="button" class="btn btn-default" style="width:100%">
+						<i class="fa fa-remove"></i> Eliminar
+					</button>
+				</div>
+
+			</div>
+
+
+
+			<div class="row ile-abt-both text-left">
+
+
+				<div class="col-lg-12" ng-hide="isNewLink || isEditLink">
+					<br />
+					<table class="table table-condensed">
+						<thead>
+							<tr>
+								<th>Link ID</th>
+								<th>Nombre</th>
+								<th>Especialidad</th>
+								<th>Ubicacion</th>
+								<th>Agregar Imagenes</th>
+								<th>Link</th>
+							</tr>
+						</thead>
+						<tbody ng-repeat="link in Links">
+							<tr ng-style="rowStyle" ng-mouseover="rowStyle={'background-color': '#cbffd5'}" ng-mouseleave="rowStyle={}" ng-click="">
+								<td ng-click="editLink(link)">
+									<p>{{link.ID}}</p>
+								</td>
+								<td ng-click="editLink(link)">
+									<p>{{link.nombres}}</p>
+								</td>
+								<td ng-click="editLink(link)">
+									<p>{{link.especialidad}}</p>
+								</td>
+								<td ng-click="editLink(link)">
+									<p>{{link.ubicacionPerfil}}</p>
+								</td>
+								<td align="center"><i class="fa fa-folder fa-2x" aria-hidden="true" ng-click="addCarousel(link)"></i></td>
+								<td ng-click="">
+									<a href="{{link.dynamiclink}}" target="_blank">{{link.dynamiclink}}</a>
+								</td>
+								<td align="center" ng-show="!isNewLink && !link.enable && !isEditLink && !isNewLink || !isEditLink && !link.enable && !isEditLink  && !isNewLink"><i class="fa fa-trash fa-2x" ng-confirm-click="Estas seguro de eliminar el link?" aria-hidden="true" confirmed-click="deleteLink(link)"></i></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+
+		</div>
+	</section>
+	<!-- End Align Area -->
+	<!-- footer start -->
+	<footer class="footer">
+		<div class="footer_top">
+			<div class="container">
+				<div class="row">
+					<div class="col-xl-12">
+						<div class="section_title text-center wow fadeInUp">
+
+							<div class="socail_links">
+								<ul>
+									<li>
+										<a href="https://wa.me/5219991274537" target="_blank">
+											<i class="fa fa-whatsapp"></i>
+										</a>
+									</li>
+									<li>
+										<a href="https://www.facebook.com/mevicaapp/" target="_blank">
+											<i class="ti-facebook"></i>
+										</a>
+									</li>
+									<li>
+										<a href="https://www.instagram.com/mevica.app/?hl=es-la" target="_blank">
+											<i class="fa fa-instagram"></i>
+										</a>
+									</li>
+									<li>
+										<a href="https://www.youtube.com/channel/UCbf8Depw4ak2_VBLRjI8eyQ" target="_blank">
+											<i class="ti-youtube"></i>
+										</a>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
+	<!--/ footer end  -->
+	<!-- JS here -->
+	<script src="js/vendor/modernizr-3.5.0.min.js"></script>
+	<script src="js/vendor/jquery-1.12.4.min.js"></script>
+	<script src="js/popper.min.js"></script>
+	<script src="js/bootstrap.min.js"></script>
+	<script src="js/owl.carousel.min.js"></script>
+	<script src="js/isotope.pkgd.min.js"></script>
+	<script src="js/ajax-form.js"></script>
+	<script src="js/waypoints.min.js"></script>
+	<script src="js/jquery.counterup.min.js"></script>
+	<script src="js/imagesloaded.pkgd.min.js"></script>
+	<script src="js/scrollIt.js"></script>
+	<script src="js/jquery.scrollUp.min.js"></script>
+	<script src="js/wow.min.js"></script>
+	<script src="js/nice-select.min.js"></script>
+	<script src="js/jquery.slicknav.min.js"></script>
+	<script src="js/jquery.magnific-popup.min.js"></script>
+	<script src="js/plugins.js"></script>
+	<script src="js/gijgo.min.js"></script>
+
+	<!--contact js-->
+	<script src="js/contact.js"></script>
+	<script src="js/jquery.ajaxchimp.min.js"></script>
+	<script src="js/jquery.form.js"></script>
+	<script src="js/jquery.validate.min.js"></script>
+	<script src="js/mail-script.js"></script>
+
+	<script src="js/qrcode.js"></script>
+	<script src="js/main.js"></script>
+	<script>
+		$('#datepicker').datepicker({
+			iconsLibrary: 'fontawesome',
+			icons: {
+				rightIcon: '<span class="fa fa-caret-down"></span>'
+			}
+		});
+		$('#datepicker2').datepicker({
+			iconsLibrary: 'fontawesome',
+			icons: {
+				rightIcon: '<span class="fa fa-caret-down"></span>'
+			}
+
+		});</script>
+</body>
+</html>

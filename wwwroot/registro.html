@@ -1,0 +1,630 @@
+﻿<!doctype html>
+<html class="no-js" lang="zxx" ng-app="MevicaApp">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="x-ua-compatible" content="ie=edge">
+	<link rel="shortcut icon" type="image/x-icon" href="img/iconos/thumbnail_mevica.png">
+	<title>Mevicâ | Medical Smart Hub</title>
+	<meta name="description" content="">
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes">
+
+	<!-- <link rel="manifest" href="site.webmanifest"> -->
+	<!-- Place favicon.ico in the root directory -->
+	<!-- CSS here -->
+	<link rel="stylesheet" href="css/bootstrap.min.css">
+	<link rel="stylesheet" href="css/owl.carousel.min.css">
+	<link rel="stylesheet" href="css/magnific-popup.css">
+	<link rel="stylesheet" href="css/font-awesome.min.css">
+	<link rel="stylesheet" href="css/themify-icons.css">
+	<link rel="stylesheet" href="css/nice-select.css">
+	<link rel="stylesheet" href="css/flaticon.css">
+	<link rel="stylesheet" href="css/gijgo.css">
+	<link rel="stylesheet" href="css/animate.min.css">
+	<link rel="stylesheet" href="css/slicknav.css">
+	<link rel="stylesheet" href="css/style.css">
+	<!-- <link rel="stylesheet" href="css/responsive.css"> -->
+
+	<script type="text/javascript" src="lib/angularjs/angular.min.js"></script>
+	<script type="text/javascript" src="lib/angularjs/angular-animate.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.5.5/angular-aria.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.5.5/angular-messages.min.js"></script>
+	<script type="text/javascript" src="lib/angularjs/angular-filter.js"></script>
+	<script type="text/javascript" src="lib/angularjs/angular-filter.min.js"></script>
+	<script src="https://js.stripe.com/v3/"></script>
+
+
+	<script src="assets/pdf.js"></script>
+	<script src="assets/angular-pdf.min.js"></script>
+
+	<script src="js/index.js"></script>
+	<script src="js/registro.js"></script>
+
+	<script src="lib/froala/froala-sanitize.js"></script>
+	<script src="lib/froala/angular-froala.js"></script>
+</head>
+
+<body ng-controller="registroCtrl">
+	<!--[if lte IE 9]>
+			<p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+		<![endif]-->
+	<!-- header-start -->
+	<header>
+		<div class="header-area ">
+			<div id="sticky-header" class="main-header-area">
+				<div class="container-fluid">
+					<div class="row align-items-center">
+						<div class="col-xl-2 col-lg-1">
+							<div class="logo">
+								<a href="index.html">
+									<img src="img/mevicaLogoIcon.png" alt="">
+								</a>
+							</div>
+						</div>
+						<div class="col-xl-6 col-lg-6">
+							<div class="main-menu  d-none d-lg-block">
+								<nav>
+									<ul id="navigation">
+										<li><a style="font-size: 25px !important; " class="active" href="index.html">Inicio</a></li>
+										<li><a style="font-size: 25px !important; " href="blog.html">Blog</a></li>
+										<li><a style="font-size: 25px !important; " href="smartcard.html">Smart Card</a></li>
+										<li><a style="font-size: 25px !important; " href="contact.html">Contacto</a></li>
+										<li class="d-lg-none"><a style="font-size: 25px !important; " href="registro.html">¿Eres Médico?</a></li>
+									</ul>
+								</nav>
+							</div>
+						</div>
+						<div class="col-xl-4 col-lg-3 d-none d-lg-block" ng-show="false">
+							<div class="Appointment">
+								<div class="book_btn d-lg-block e-large" style="font-size:23px">
+									<a style="font-size: 25px !important; " href="registro.html">¿Eres Médico?</a>
+								</div>
+							</div>
+						</div>
+						<div class="col-12">
+							<div class="mobile_menu d-block d-lg-none"></div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</header>
+	<!-- header-end -->
+	<!-- bradcam_area  -->
+	<div class="bradcam_area bradcam_bg_1">
+		<div class="container">
+			<div class="row">
+				<div class="col-xl-12">
+					<div class="bradcam_text">
+						<br/>
+						<h1 style="color:white;">Crea tu perfil en Mevica y comienza a disfrutar los beneficios</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- /bradcam_area  -->
+	<!-- Start Align Area -->
+	<div class="whole-wrap">
+		<div class="container box_1170">
+		<div class="section-top-border">
+			<div class="row" ng-hide="!agregarRegistro">
+				<div class="col-lg-12 col-md-6" align="center">
+					<div>
+						<a href="#" class="genric-btn success circle arrow e-large" style="font-size:20px" ng-click="mostrarDivsInfo('mostrarRegistro')">Registrarse<span class="lnr lnr-arrow-right"></span></a>
+						<br class="d-lg-none">
+						<br class="d-lg-none">
+						<a href="#" class="genric-btn success circle arrow e-large" style="font-size:20px" ng-click="mostrarDivsInfo('mostrarOpcionesPago')">Realizar Pago<span class="lnr lnr-arrow-right"></span></a>
+					</div>
+					<br />
+					<br />
+					<div class="about_draw wow fadeInUp" data-wow-duration=".7s" data-wow-delay=".5s">
+						<img src="img/infomedicos.png" alt="" style="width: 100%; height:auto">
+					</div>
+				</div>
+			</div>
+			<div class="row" ng-hide="agregarRegistro">
+				<div class="col-lg-12 col-md-12">
+
+					<div class="progress" ng-hide="!showProgressbar">
+						<div class="progress-bar color-1" role="progressbar" style="{{progressbar}}" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+					</div>
+					<br />
+					<br />
+					<div class="container" id="Info1" ng-hide="!showDiv1">
+						<h2>Datos Personales</h2>
+						<br />
+						<div class="mt-10">
+							<h4>Nombre Completo del Especialista</h4>
+							<input type="text" name="nombre_completo" placeholder="" ng-model="nombre_completo" required
+								   class="single-input">
+						</div>
+						<div class="mt-10">
+							<h4>Correo Electrónico para el registro</h4>
+							<input type="text" name="nombre_completo" placeholder="" ng-model="emails" required
+								   class="single-input">
+						</div>
+						<br />
+						<div class="mt-10">
+							<h4>Especialidad</h4>
+							<input type="text" name="especialidad" placeholder="" ng-model="especialidad"
+								   class="single-input">
+							<a style="font-size: 13px;">En caso de tener más de una especialidad escríbelas en el orden de aparición que desees. Ejemplo: Pediatría / Gastroenterología / Endoscopia.</a>
+						</div>
+						<br />
+						<div class="mt-10">
+							<h4>Breve Descripción.</h4>
+							<textarea class="single-textarea" name="descripcion" placeholder="" ng-model="descripcion"></textarea>
+							<a style="font-size: 13px;">Esta sección tiene la finalidad de introducirte rápidamente a tus pacientes.</a>
+						</div>
+						<br />
+						<div class="mt-10">
+							<h4>Correo (s) Electrónico (s)</h4>
+							<input type="text" name="emails" placeholder="" ng-model="otrosemails" required
+								   class="single-input">
+							<a style="font-size: 13px;">Si tienes más de dos correos puedes escribirlos separados por una diagonal (/).</a>
+						</div>
+						<br />
+						<div>
+							<a href="#" class="genric-btn success circle arrow medium" style="font-size:18px" ng-click="mostrarDivsInfo('Info1')">Siguiente<span class="lnr lnr-arrow-right"></span></a>
+						</div>
+
+					</div>
+
+					<div class="container" id="Info2" ng-hide="!showDiv2">
+						<div>
+							<h2>UBICACIÓN DE CONSULTA (1)</h2>
+
+							<br />
+							<div class="mt-10">
+								<h4>Nombre de la Clínica/Hospital (1)</h4>
+								<input type="text" name="nombre_clinica1" placeholder="" ng-model="nombre_clinica1"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+								<a style="font-size: 13px;">Incluir el número de consultorio / piso (solo si aplica).</a>
+							</div>
+							<br />
+							<div class="mt-10">
+								<h4>Dirección.</h4>
+								<input type="text" name="direccion_clinica1" placeholder="" ng-model="direccion_clinica1"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+								<a style="font-size: 13px;">Ejemplo: Av. Aleman, Calle 17, No. 336 X 10 Y 12 Col. San Esteban CP 97149 Mérida, Yucatán.</a>
+							</div>
+							<br />
+							<div class="mt-10">
+								<h4>Teléfono (s) de contacto.</h4>
+								<input type="text" name="telefono_clinica1" placeholder="" ng-model="telefono_clinica1"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+								<a style="font-size: 13px;">Si tienes más de uno, sepáralos por una diagonal (/). Ejem Citas 9992…. / WhatsApp 99954…. / Urgencias 9998..</a>
+							</div>
+							<br />
+							<div class="mt-10">
+								<h4>Horarios de Atención.</h4>
+								<input type="text" name="horarios_clinica1" placeholder="" ng-model="horarios_clinica1"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+								<a style="font-size: 13px;">Todos tus horarios separados por una (/). Ejemplo: Lunes-Viernes 9-13 y de 14-18 hrs / Sábados 9-14 hrs</a>
+							</div>
+							<br />
+							<br />
+							<a href="#" class="genric-btn success circle arrow medium" style="font-size:18px" ng-click="otradireccion = !otradireccion">Agregar otra dirección<span class="lnr lnr-arrow-right"></span></a>
+							<br />
+						</div>
+						<div ng-hide="!otradireccion">
+							<h2>UBICACIÓN DE CONSULTA (2)</h2>
+							<br />
+							<div class="mt-10">
+								<h4>Nombre de la Clínica/Hospital (2)</h4>
+								<input type="text" name="nombre_clinica2" placeholder="" ng-model="nombre_clinica2"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+								<a style="font-size: 13px;">Incluir el número de consultorio / piso (solo si aplica).</a>
+							</div>
+							<br />
+							<div class="mt-10">
+								<h4>Dirección.</h4>
+								<input type="text" name="direccion_clinica2" placeholder="" ng-model="direccion_clinica2"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+								<a style="font-size: 13px;">Ejemplo: Av. Aleman, Calle 17, No. 336 X 10 Y 12 Col. San Esteban CP 97149 Mérida, Yucatán.</a>
+							</div>
+							<br />
+							<div class="mt-10">
+								<h4>Teléfono (s) de contacto.</h4>
+								<input type="text" name="telefono_clinica2" placeholder="" ng-model="telefono_clinica2"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+								<a style="font-size: 13px;">Si tienes más de uno, sepáralos por una diagonal (/). Ejem Citas 9992…. / WhatsApp 99954…. / Urgencias 9998..</a>
+							</div>
+							<br />
+							<div class="mt-10">
+								<h4>Horarios de Atención.</h4>
+								<input type="text" name="horarios_clinica2" placeholder="" ng-model="horarios_clinica2"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+								<a style="font-size: 13px;">Todos tus horarios separados por una (/). Ejemplo: Lunes-Viernes 9-13 y de 14-18 hrs / Sábados 9-14 hrs</a>
+							</div>
+							<br />
+							<a href="#" class="genric-btn success circle arrow medium" style="font-size:18px" ng-click="otradireccion3 = !otradireccion3">Agregar otra dirección<span class="lnr lnr-arrow-right"></span></a>
+							<br />
+						</div>
+
+						<div ng-hide="!otradireccion3">
+							<h2>UBICACIÓN DE CONSULTA (3)</h2>
+							<br />
+							<div class="mt-10">
+								<h4>Nombre de la Clínica/Hospital (3)</h4>
+								<input type="text" name="nombre_clinica3" placeholder="" ng-model="nombre_clinica3"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+								<a style="font-size: 13px;">Incluir el número de consultorio / piso (solo si aplica).</a>
+							</div>
+							<br />
+							<div class="mt-10">
+								<h4>Dirección.</h4>
+								<input type="text" name="direccion_clinica3" placeholder="" ng-model="direccion_clinica3"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+								<a style="font-size: 13px;">Ejemplo: Av. Aleman, Calle 17, No. 336 X 10 Y 12 Col. San Esteban CP 97149 Mérida, Yucatán.</a>
+							</div>
+							<br />
+							<div class="mt-10">
+								<h4>Teléfono (s) de contacto.</h4>
+								<input type="text" name="telefono_clinica3" placeholder="" ng-model="telefono_clinica3"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+								<a style="font-size: 13px;">Si tienes más de uno, sepáralos por una diagonal (/). Ejem Citas 9992…. / WhatsApp 99954…. / Urgencias 9998..</a>
+							</div>
+							<br />
+							<div class="mt-10">
+								<h4>Horarios de Atención.</h4>
+								<input type="text" name="horarios_clinica3" placeholder="" ng-model="horarios_clinica3"
+									   onfocus="this.placeholder = ''" required
+									   class="single-input">
+								<a style="font-size: 13px;">Todos tus horarios separados por una (/). Ejemplo: Lunes-Viernes 9-13 y de 14-18 hrs / Sábados 9-14 hrs</a>
+							</div>
+							<br />
+						</div>
+						<br />
+						<div>
+							<a href="#" class="genric-btn success circle arrow medium" style="font-size:18px" ng-click="mostrarDivsInfoAnt('Info2')">Anterior<span class="lnr lnr-arrow-right"></span></a>
+							<br class="d-lg-none">
+							<br class="d-lg-none">
+							<a href="#" class="genric-btn success circle arrow medium" style="font-size:18px" ng-click="mostrarDivsInfo('Info2')">Siguiente<span class="lnr lnr-arrow-right"></span></a>
+						</div>
+
+					</div>
+
+					<div class="container" id="Info3" ng-hide="!showDiv3">
+						<h2>REDES SOCIALES / WEB</h2>
+						<br />
+						<div class="mt-10">
+							<h4>Facebook</h4>
+							<input type="text" name="facebook" placeholder="" ng-model="facebook"
+								   onfocus="this.placeholder = ''" required
+								   class="single-input">
+							<a style="font-size: 13px;">¿Como te encontramos?. Ejemplo @mevicaapp o nombre de la página.</a>
+						</div>
+						<br />
+						<div class="mt-10">
+							<h4>Instagram</h4>
+							<input type="text" name="instagram" placeholder="" ng-model="instagram"
+								   onfocus="this.placeholder = ''" required
+								   class="single-input">
+							<a style="font-size: 13px;">¿Como te encontramos?. Ejemplo @mevicaapp o nombre de la página.</a>
+						</div>
+						<br />
+						<div class="mt-10">
+							<h4>Otra</h4>
+							<input type="text" name="otra_red" placeholder="" ng-model="otra_red"
+								   onfocus="this.placeholder = ''" required
+								   class="single-input">
+							<a style="font-size: 13px;">Puedes escribir aqui si tienes otra red social.</a>
+						</div>
+						<br />
+						<div class="mt-10">
+							<h4>Pagina Web</h4>
+							<input type="text" name="paginaweb" placeholder="" ng-model="paginaweb"
+								   onfocus="this.placeholder = ''" required
+								   class="single-input">
+							<a style="font-size: 13px;">¿Tienes página web? Escribenos tu dirección. Ejemplo www.mevica.mx</a>
+						</div>
+						<br />
+
+						<div>
+							<a href="#" class="genric-btn success circle arrow medium" style="font-size:18px" ng-click="mostrarDivsInfoAnt('Info3')">Anterior<span class="lnr lnr-arrow-right"></span></a>
+							<br class="d-lg-none">
+							<br class="d-lg-none">
+							<a href="#" class="genric-btn success circle arrow medium" style="font-size:18px" ng-click="mostrarDivsInfo('Info3')">Siguiente<span class="lnr lnr-arrow-right"></span></a>
+						</div>
+					</div>
+
+					<div class="container" id="Info4" ng-hide="!showDiv4">
+						<h2>SERVICIOS / PROCEDIMIENTOS</h2>
+						<br />
+						<div class="mt-10">
+							<h4>Servicios o procedimientos que realizas</h4>
+							<textarea class="single-textarea" name="servicios" placeholder="" ng-model="servicios"
+									  required></textarea>
+							<a style="font-size: 13px;">Lista de Servicios que ofreces. También puedes incluir su descripción (opcional) y su precio aprox (opcional). Ejemplo: Aplicación de Ac. Hialuronico. Consiste en… Precio Aprox $ 1.00.</a>
+						</div>
+						<br />
+						<div class="mt-10">
+							<h4>Enfermedades tratadas o áreas en las que se considera experto. (Opcional)</h4>
+							<textarea class="single-textarea" name="enfermedadestratadas" placeholder="" ng-model="enfermedadestratadas"
+									  required></textarea>
+							<a style="font-size: 13px;">Puedes incluir una lista de las enfermedades o padecimientos más comunes que trata o áreas en las que se considera experto.</a>
+						</div>
+						<br />
+						<div>
+							<a href="#" class="genric-btn success circle arrow medium" style="font-size:18px" ng-click="mostrarDivsInfoAnt('Info4')">Anterior<span class="lnr lnr-arrow-right"></span></a>
+							<br class="d-lg-none">
+							<br class="d-lg-none">
+							<a href="#" class="genric-btn success circle arrow medium" style="font-size:18px" ng-click="mostrarDivsInfo('Info4')">Siguiente<span class="lnr lnr-arrow-right"></span></a>
+
+						</div>
+					</div>
+
+					<div class="container" id="Info5" ng-hide="!showDiv5">
+						<h2>ULTIMOS PASOS</h2>
+						<br />
+						<div class="mt-10">
+
+
+						</div>
+						<br />
+						<div class="mt-10">
+							<h4>Subir Archivos</h4>
+							<input type="file" ng-file-model="files" multiple />
+							<a style="font-size: 13px;">Envíanos tu Currículum (lo podremos en un elegante diseño).</a>
+							<br />
+
+						</div>
+						<br />
+						<div class="mt-10">
+							<h4>Número Celular</h4>
+							<input type="text" name="celular" placeholder="" ng-model="celular"
+								   onfocus="this.placeholder = ''" required
+								   class="single-input">
+							<a style="font-size: 13px;">Lo usaremos para estar en contacto directo contigo.</a>
+						</div>
+						<br />
+						<div class="mt-10">
+							<h2>¿ALGÚN COMENTARIO?</h2>
+							<textarea class="single-textarea" name="comentario" placeholder="" ng-model="comentario"
+									  required></textarea>
+							<a style="font-size: 13px;"></a>
+						</div>
+						<br />
+						
+						<div>
+							<a href="#" class="genric-btn success circle arrow medium" style="font-size:18px" ng-click="mostrarDivsInfoAnt('Info5')">Anterior<span class="lnr lnr-arrow-right"></span></a>
+
+							<br class="d-lg-none">
+							<br class="d-lg-none">
+
+							<a href="#" class="genric-btn success circle arrow medium" style="font-size:18px" ng-click="enviar()">Enviar<span class="lnr lnr-arrow-right"></span></a>
+
+						</div>
+
+					</div>
+
+					<div class="container" id="resultAction" ng-hide="!showDivResult">
+
+						<center>
+							<div id="result"></div>
+							<br />
+							<div class="col-lg-12 col-md-12" align="center" ng-hide="!showDivResult">
+								<a href="index.html" class="genric-btn success circle arrow e-large" style="font-size:23px" >Inicio<span class="lnr lnr-arrow-right"></span></a>
+								<br />
+								<br />
+							</div>
+							
+						</center>
+					</div>
+
+				</div>
+					
+				</div>
+
+					<div class="service_area" ng-hide="!mostrarOpcionesPago" style="padding-top:0% !important" >
+						<div class="container" id="Info1">
+							<div class="row">
+								<div ng-click="mostrarDivsInfo('mostrarPagoEmail')" class="col-lg-4 col-md-4" style="cursor:pointer;">
+									<div class="single_service text-center wow fadeInUp" data-wow-duration=".6s" data-wow-delay=".4s">
+										<div class="thumb" style="background: white">
+											<img src="img/iconoInfomedica.png" alt="" style="width: 99%; height:auto">
+										</div>
+										<h3>
+											Mevica App PRO 6
+										</h3>
+										<p>$3,999 mxn</p>
+									</div>
+								</div>
+								<div ng-click="mostrarDivsInfo('mostrarPagoEmail')" class="col-lg-4 col-md-4" style="cursor:pointer;">
+									<div class="single_service text-center wow fadeInUp" data-wow-duration=".7s" data-wow-delay=".5s">
+										<div class="thumb" style="background: white">
+											<img src="img/iconoblog.png" alt="" style="width: 99%; height:auto">
+										</div>
+										<h3>
+											Big Size Banner <br>
+										</h3>
+										<p> $1,999 mxn</p>
+									</div>
+								</div>
+								<div ng-click="mostrarDivsInfo('mostrarPagoEmail')" class="col-lg-4 col-md-4" style="cursor:pointer;">
+
+									<div class="single_service text-center wow fadeInUp " data-wow-duration=".8s" data-wow-delay=".6s">
+										<div class="thumb" style="background: white">
+											<img src="img/iconopromociones.png" alt="" style="width: 99%; height:auto">
+										</div>
+										<h3>
+											Wide Size Banner
+										</h3>
+										<p>
+											$1,499 mxn
+										</p>
+									</div>
+								</div>
+							</div>
+
+							<div class="row">
+								<div ng-click="mostrarDivsInfo('mostrarPagoEmail')" class="col-lg-4 col-md-4" style="cursor:pointer;">
+									<div class="single_service text-center wow fadeInUp" data-wow-duration=".6s" data-wow-delay=".4s">
+										<div class="thumb" style="background: white">
+											<img src="img/iconoInfomedica.png" alt="" style="width: 99%; height:auto">
+										</div>
+										<h3>
+											Standar Banner
+										</h3>
+										<p> $999 mxn</p>
+									</div>
+								</div>
+								<div ng-click="mostrarDivsInfo('mostrarPagoEmail')" class="col-lg-4 col-md-4" style="cursor:pointer;">
+									<div class="single_service text-center wow fadeInUp" data-wow-duration=".7s" data-wow-delay=".5s">
+										<div class="thumb" style="background: white">
+											<img src="img/iconoblog.png" alt="" style="width: 99%; height:auto">
+										</div>
+										<h3>
+											Blogger <br>
+										</h3>
+										<p> $999 mxn</p>
+									</div>
+								</div>
+								<div ng-click="mostrarDivsInfo('mostrarPagoEmail')" class="col-lg-4 col-md-4" style="cursor:pointer;">
+
+									<div class="single_service text-center wow fadeInUp " data-wow-duration=".8s" data-wow-delay=".6s">
+										<div class="thumb" style="background: white">
+											<img src="img/iconopromociones.png" alt="" style="width: 99%; height:auto">
+										</div>
+										<h3>
+											Premiun Doc Area
+										</h3>
+										<p>
+											$999 mxn
+										</p>
+									</div>
+								</div>
+							</div>
+
+
+						</div>
+						<div Align="center"><p><b>(Precios mas IVA)</b></p></div>
+					</div>
+
+			<div class="row" ng-hide="!mostrarPagoEmail">
+
+				<div class="col-lg-12 col-md-12" align="center">
+					<div class="container" id="Info1">
+						<h2>Ingrese el correo que utilizó para realizar el registro</h2>
+						<br />
+						<div class="mt-10 col-lg-6 col-md-6">
+							<h4>Email</h4>
+							<input type="text" name="email_pago" placeholder="" ng-model="emails" required class="single-input">
+						</div>
+						
+						<br />
+						<div class="mt-10 col-lg-6 col-md-6">
+							<h4>Ingrese cupón de descuento</h4>
+							<input type="text" name="descuento" placeholder="" ng-model="descuento" required class="single-input">
+						</div>
+						<br />
+						<div>
+							<a href="#" class="genric-btn success circle arrow e-large" style="font-size:23px" ng-click="getDoctor()">Realizar Pago<span class="lnr lnr-arrow-right"></span></a>
+							<br />
+							<br />
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</div>
+		</div>
+	</div>
+	<!-- End Align Area -->
+	<!-- footer start -->
+	<footer class="footer">
+		<div class="footer_top">
+			<div class="container">
+				<div class="row">
+					<div class="col-xl-12">
+						<div class="section_title text-center wow fadeInUp">
+							
+							<div class="socail_links">
+								<ul>
+									<li>
+										<a href="https://wa.me/5219991274537" target="_blank">
+											<i class="fa fa-whatsapp"></i>
+										</a>
+									</li>
+									<li>
+										<a href="https://www.facebook.com/mevicaapp/" target="_blank">
+											<i class="ti-facebook"></i>
+										</a>
+									</li>
+									<li>
+										<a href="https://www.instagram.com/mevica.app/?hl=es-la" target="_blank">
+											<i class="fa fa-instagram"></i>
+										</a>
+									</li>
+									<li>
+										<a href="https://www.youtube.com/channel/UCbf8Depw4ak2_VBLRjI8eyQ" target="_blank">
+											<i class="ti-youtube"></i>
+										</a>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
+	<!--/ footer end  -->
+	<!-- JS here -->
+	<script src="js/vendor/modernizr-3.5.0.min.js"></script>
+	<script src="js/vendor/jquery-1.12.4.min.js"></script>
+	<script src="js/popper.min.js"></script>
+	<script src="js/bootstrap.min.js"></script>
+	<script src="js/owl.carousel.min.js"></script>
+	<script src="js/isotope.pkgd.min.js"></script>
+	<script src="js/ajax-form.js"></script>
+	<script src="js/waypoints.min.js"></script>
+	<script src="js/jquery.counterup.min.js"></script>
+	<script src="js/imagesloaded.pkgd.min.js"></script>
+	<script src="js/scrollIt.js"></script>
+	<script src="js/jquery.scrollUp.min.js"></script>
+	<script src="js/wow.min.js"></script>
+	<script src="js/nice-select.min.js"></script>
+	<script src="js/jquery.slicknav.min.js"></script>
+	<script src="js/jquery.magnific-popup.min.js"></script>
+	<script src="js/plugins.js"></script>
+	<script src="js/gijgo.min.js"></script>
+
+	<!--contact js-->
+	<script src="js/contact.js"></script>
+	<script src="js/jquery.ajaxchimp.min.js"></script>
+	<script src="js/jquery.form.js"></script>
+	<script src="js/jquery.validate.min.js"></script>
+	<script src="js/mail-script.js"></script>
+
+	<script src="js/main.js"></script>
+	<script>
+		$('#datepicker').datepicker({
+			iconsLibrary: 'fontawesome',
+			icons: {
+				rightIcon: '<span class="fa fa-caret-down"></span>'
+			}
+		});
+		$('#datepicker2').datepicker({
+			iconsLibrary: 'fontawesome',
+			icons: {
+				rightIcon: '<span class="fa fa-caret-down"></span>'
+			}
+
+		});</script>
+</body>
+</html>

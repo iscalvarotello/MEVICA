@@ -1,0 +1,570 @@
+﻿<!doctype html>
+<html class="no-js" lang="zxx" ng-app="MevicaApp">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="x-ua-compatible" content="ie=edge">
+	<link rel="shortcut icon" type="image/x-icon" href="img/iconos/thumbnail_mevica.png">
+	<title>Mevicâ | Medical Smart Hub</title>
+	<meta name="description" content="">
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes">
+
+	<!-- <link rel="manifest" href="site.webmanifest"> -->
+	<!-- Place favicon.ico in the root directory -->
+	<!-- CSS here -->
+	<link rel="stylesheet" href="css/bootstrap.min.css">
+	<link rel="stylesheet" href="css/owl.carousel.min.css">
+	<link rel="stylesheet" href="css/magnific-popup.css">
+	<link rel="stylesheet" href="css/font-awesome.min.css">
+	<link rel="stylesheet" href="css/themify-icons.css">
+	<link rel="stylesheet" href="css/nice-select.css">
+	<link rel="stylesheet" href="css/flaticon.css">
+	<link rel="stylesheet" href="css/gijgo.css">
+	<link rel="stylesheet" href="css/animate.min.css">
+	<link rel="stylesheet" href="css/slick.css">
+	<link rel="stylesheet" href="css/slicknav.css">
+	<link rel="stylesheet" href="css/style.css">
+	<!-- <link rel="stylesheet" href="css/responsive.css"> -->
+
+	<script type="text/javascript" src="lib/angularjs/angular.min.js"></script>
+	<script type="text/javascript" src="lib/angularjs/angular-animate.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.5.5/angular-aria.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.5.5/angular-messages.min.js"></script>
+	<script type="text/javascript" src="lib/angularjs/angular-filter.js"></script>
+	<script type="text/javascript" src="lib/angularjs/angular-filter.min.js"></script>
+	<script src="assets/pdf.js"></script>
+	<script src="assets/angular-pdf.min.js"></script>
+
+	<script src="js/index.js"></script>
+	<script src="js/webpagedefault.js"></script>
+
+	<script src="lib/froala/froala-sanitize.js"></script>
+	<script src="lib/froala/angular-froala.js"></script>
+
+	<style>
+		#myBtn {
+			display: none;
+			position: fixed;
+			bottom: 10px;
+			right: 10px;
+			z-index: 99;
+			font-size: 42px;
+			border: none;
+			outline: none;
+			background-color: transparent;
+			color: white;
+			cursor: pointer;
+			padding: 3px;
+			border-radius: 2px;
+		}
+
+			#myBtn:hover {
+				background-color: #555;
+			}
+	</style>
+
+	<script>
+		// load Branch
+		(function (b, r, a, n, c, h, _, s, d, k) { if (!b[n] || !b[n]._q) { for (; s < _.length;)c(h, _[s++]); d = r.createElement(a); d.async = 1; d.src = "https://cdn.branch.io/branch-latest.min.js"; k = r.getElementsByTagName(a)[0]; k.parentNode.insertBefore(d, k); b[n] = h } })(window, document, "script", "branch", function (b, r) { b[r] = function () { b._q.push([r, arguments]) } }, { _q: [], _v: 1 }, "addListener applyCode autoAppIndex banner closeBanner closeJourney creditHistory credits data deepview deepviewCta first getCode init link logout redeem referrals removeListener sendSMS setBranchViewData setIdentity track validateCode trackCommerceEvent logEvent disableTracking".split(" "), 0);
+		// init Branch
+		branch.init('key_live_nbJVGNaaCgvHWffV75Wk7pdezujqsRs3');
+	</script>
+
+
+</head>
+
+<body ng-controller="mainCtrl">
+	<!--<button onclick="topFunction()" id="myBtn" title="Go to top">Top</button>-->
+	<a href="https://www.messenger.com/t/mevicaapp" id="myBtn" target="_blank">
+		<img src="img/messenger.png" />
+	</a>
+
+	<!--[if lte IE 9]>
+			<p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+		<![endif]-->
+	<!-- header-start -->
+	<header>
+		<div class="header-area ">
+			<div id="sticky-header" class="main-header-area">
+				<div class="container-fluid">
+					<div class="row align-items-center">
+						<div class="col-xl-2 col-lg-1">
+							<div class="logo">
+								<a href="index.html">
+									<img src="img/mevicaLogoIcon.png" alt="">
+								</a>
+							</div>
+						</div>
+						<div class="col-xl-6 col-lg-6">
+							<div class="main-menu  d-none d-lg-block">
+								<nav>
+									<ul id="navigation">
+										<li><a style="font-size: 25px !important; " class="active" href="index.html">Inicio</a></li>
+										<!--<li><a style="font-size: 25px !important; " href="blog.html">Blog</a></li>-->
+										<li><a style="font-size: 25px !important; " href="smartcard.html">Smart Card</a></li>
+										<li><a style="font-size: 25px !important; " href="contact.html">Contacto</a></li>
+										<!--<li class="d-lg-none"><a style="font-size: 25px !important; " href="registro.html">¿Eres Médico?</a></li>-->
+									</ul>
+								</nav>
+							</div>
+						</div>
+						<div class="col-xl-4 col-lg-3 d-none d-lg-block" ng-show="false">
+							<div class="Appointment">
+								<div class="book_btn d-lg-block e-large" style="font-size:23px">
+									<a style="font-size: 25px !important; " href="registro.html">¿Eres Médico?</a>
+								</div>
+							</div>
+						</div>
+						<div class="col-12">
+							<div class="mobile_menu d-block d-lg-none"></div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</header>
+	<!-- header-end -->
+	<!-- slider_area_start -->
+	<div class="slider_area">
+		<div class="single_slider  d-flex align-items-center slider_bg_1">
+			<div class="container">
+				<div class="row align-items-center">
+					<div class="col-xl-7 col-md-6">
+						<div class="slider_text ">
+							<h3 class="wow fadeInDown" data-wow-duration="1s" data-wow-delay=".1s">
+								<br>
+								Conoce Mevicâ
+							</h3>
+							<p class="wow fadeInLeft" data-wow-duration="1s" data-wow-delay=".1s">La plataforma tecnológica creada para ser el vinculo entre pacientes y profesionales de la salud de una forma 100% digital</p>
+							<!--<div class="video_service_btn wow fadeInLeft" data-wow-duration="1s" data-wow-delay=".1s">
+								<a href="#" class="boxed-btn3">Get Start Now</a>
+							</div>-->
+
+							<div class="app_download wow fadeInDown" data-wow-duration="1s" data-wow-delay=".1s" style="visibility: visible; animation-duration: 1s; animation-delay: 0.1s;">
+								<a href="https://apps.apple.com/es/app/mevica/id1198766362" target="_blank">
+									<img src="img/ilstrator/app.svg" alt="">
+								</a>
+								<a href="https://play.google.com/store/apps/details?id=com.dacodes.mevica" target="_blank">
+									<img src="img/ilstrator/play.svg" alt="">
+								</a>
+							</div>
+						</div>
+					</div>
+					<div class="col-xl-5 col-md-6">
+						<div class="phone_thumb wow fadeInDown" data-wow-duration="1.1s" data-wow-delay=".2s">
+							<img src="img/Portada-Web-Editable.png" alt="">
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<!-- slider_area_end -->
+	<!-- service_area  -->
+	<div class="service_area">
+		<div class="container">
+			<div class="row">
+				<div class="col-xl-12">
+					<div class="section_title text-center  wow fadeInUp" data-wow-duration=".5s" data-wow-delay=".3s">
+						<h3>
+							Descarga la app y conoce<br>
+							mas de nuestros servicios
+						</h3>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-4 col-md-4">
+					<div class="single_service text-center wow fadeInUp" data-wow-duration=".6s" data-wow-delay=".4s">
+						<div class="thumb" style="background: white">
+							<img src="img/iconoInfomedica.png" alt="" style="width: 99%; height:auto">
+						</div>
+						<h3>
+							Directorio Médico
+						</h3>
+						<p> Medicos Especialistas, Nutriologos, Odontólogos, Psicólogos y más.</p>
+					</div>
+				</div>
+				<div class="col-lg-4 col-md-4">
+					<div class="single_service text-center wow fadeInUp" data-wow-duration=".7s" data-wow-delay=".5s">
+						<div class="thumb" style="background: white">
+							<img src="img/iconoblog.png" alt="" style="width: 99%; height:auto">
+						</div>
+						<h3>
+							Información Médica. <br>
+						</h3>
+						<p> Un blog con información médica muy útil que te encantara.</p>
+					</div>
+				</div>
+				<div class="col-lg-4 col-md-4">
+
+					<div class="single_service text-center wow fadeInUp " data-wow-duration=".8s" data-wow-delay=".6s">
+						<div class="thumb" style="background: white">
+							<img src="img/iconopromociones.png" alt="" style="width: 99%; height:auto">
+						</div>
+						<h3>
+							Promociones Exclusivas
+						</h3>
+						<p>
+							Aquí encontraras increíbles y exclusivas promociones.
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="features_area ">
+		<div class="container">
+
+			<div class="features_main_wrap">
+				<div class="section_title text-center  wow fadeInUp" data-wow-duration=".5s" data-wow-delay=".3s">
+					<h3>
+						Vive la Experiencia
+					</h3>
+				</div>
+				<div class="row  align-items-center">
+
+					<div class="col-xl-4 col-lg-4 col-md-5" style="padding-right: 0px;">
+						<div class="single_service wow fadeInUp" data-wow-duration=".6s" data-wow-delay=".4s">
+							<h3>
+								Búsquedas Rápidas
+							</h3>
+							<p>
+								Creada para que sea fácil y rápido encontrar al médico que necesitas.
+							</p>
+							<br />
+							<h3>
+								Información Practica
+							</h3>
+							<p>
+								Encuentra toda la información de tu médico en su perﬁl profesional, desde cómo contactarlo,  servicios que ofrece, dónde encontrarlo y mucho mas.
+							</p>
+							<br />
+							<h3>
+								Experiencia Digital
+							</h3>
+							<p>Queremos hacer de tu experiencia con nosotros algo realmente increíble, es por eso hemos diseñado hasta el ultimo detalle en un formato 100% digital donde podrás comentar, compartir y darle like a tu médico favorito.</p>
+
+						</div>
+					</div>
+
+
+					<div class="col-xl-8 col-lg-8 offset-xl-1 offset-lg-1 col-md-9 " style="margin-left: 0px;">
+						<div class="about_draw wow fadeInUp" data-wow-duration=".7s" data-wow-delay=".5s" style="visibility: visible; animation-duration: 0.7s; animation-delay: 0.5s;">
+							<img src="img/seccion3_new.png" alt="">
+						</div>
+					</div>
+
+
+					<!--<div class="col-xl-5 col-lg-5 offset-xl-1 offset-lg-1 col-md-6 ">
+						<div class="about_draw wow fadeInUp" data-wow-duration=".7s" data-wow-delay=".5s">
+							<img src="img/seccion3_new.png" alt="">
+						</div>
+					</div>-->
+				</div>
+			</div>
+			<div class="features_main_wrap">
+				<div class="row  align-items-center">
+					<div class="col-xl-6 col-lg-6 offset-xl-1 offset-lg-1 col-md-7" style="margin-left: 0px;">
+						<!--<div class="about_image wow fadeInLeft" data-wow-duration=".4s" data-wow-delay=".3s">
+							<img src="img/todoenunsololugar_new.png" alt="">
+						</div>-->
+
+
+						<div class="about_draw wow fadeInUp" data-wow-duration=".7s" data-wow-delay=".5s" style="visibility: visible; animation-duration: 0.7s; animation-delay: 0.5s;">
+							<img src="img/todoenunsololugar_new.png" alt="">
+						</div>
+
+
+					</div>
+
+
+
+
+
+
+					<div class="col-xl-5 col-lg-5 col-md-5">
+						<div class="features_info">
+							<h3 class="wow fadeInUp" data-wow-duration=".5s" data-wow-delay=".3s">
+								Todo en un solo lugar
+							</h3>
+							<p class="wow fadeInUp" data-wow-duration=".6s" data-wow-delay=".4s">Perfectamente organizado en un diseño único y muy funcional, que te va a encantar.</p>
+							<ul>
+								<li class="wow fadeInUp" data-wow-duration=".7s" data-wow-delay=".5s"> Fácil Acceso a las principales categorías del directorio. </li>
+								<li class="wow fadeInUp" data-wow-duration=".8s" data-wow-delay=".6s"> Búsqueda avanzada de medicos por especialidad y por Código Qr. </li>
+								<li class="wow fadeInUp" data-wow-duration=".9s" data-wow-delay=".7s"> Secciones especiales de Medicos Recomendados, Blog y Promociones.</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--/ service_area  -->
+	<!-- service_area_2  -->
+	<div class="service_area_2">
+		<div class="container">
+			<div class="service_content_wrap">
+				<div class="section_title text-center  wow fadeInUp" data-wow-duration=".5s" data-wow-delay=".3s">
+					<h3>
+						Mas que un directorio
+					</h3>
+				</div>
+				<div class="row">
+					<div class="col-lg-4 col-md-4" align="center">
+						<div class="single_service  wow fadeInUp" data-wow-duration=".5s" data-wow-delay=".3s">
+							<img src="img/seccion5_1.png" alt="">
+							<br />
+							<h3>Todas las especialidades</h3>
+							<p>Contamos con todas las especialidades médicas y quirúrgicas.</p>
+						</div>
+					</div>
+					<div class="col-lg-4 col-md-4" align="center">
+						<div class="single_service  wow fadeInUp" data-wow-duration=".6s" data-wow-delay=".4s">
+							<img src="img/seccion5_2.png" alt="">
+							<br />
+							<h3> Perﬁles interactivos</h3>
+							<p>
+								Encontraras lo sencillo que es ponerte en contacto con el médico que estas buscando.
+							</p>
+						</div>
+					</div>
+					<div class="col-lg-4 col-md-4" align="center">
+						<div class="single_service  wow fadeInUp" data-wow-duration=".6s" data-wow-delay=".4s">
+							<img src="img/seccion5_3.png" alt="">
+							<br />
+							<h3>Descubre mas</h3>
+							<p>Nuestros perﬁles también incluyen galería de imagenes, artículos publicados por médicos así como videos interactivos que podrás comentar.</p>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--/ service_area_2  -->
+	<!-- about  -->
+	<!--/ about  -->
+	<!-- testmonial_area  -->
+	<div class="testmonial_area">
+		<div class="container">
+			<div class="col-xl-12">
+				<div class="testmonial_active owl-carousel">
+					<div class="single_testmonial text-center wow fadeInUp" data-wow-duration=".5s" data-wow-delay=".3s">
+						<div class="section_title">
+							<h3>
+								Algunas opiniones de nuestros usuarios
+							</h3>
+						</div>
+						<br />
+						<div class="thumb" align="center">
+							<img src="img/Sofia.png" alt="" style="width: 25%; height:auto">
+						</div>
+						<p>
+							Con mevicâ tengo toda mi información muy organizada <br>y mis pacientes pueden encontrarme fácilmente.
+						</p>
+						<div class="rating_author">
+							<i class="fa fa-star"></i>
+							<i class="fa fa-star"></i>
+							<i class="fa fa-star"></i>
+							<i class="fa fa-star"></i>
+							<i class="fa fa-star"></i>
+							<span>
+								-  Dra. Soﬁa Dominguez Aguilar. Dermatóloga.
+							</span>
+						</div>
+					</div>
+					<div class="single_testmonial text-center wow fadeInUp" data-wow-duration=".5s" data-wow-delay=".3s">
+						<div class="section_title">
+							<h3>
+								Algunas opiniones de nuestros usuarios
+							</h3>
+						</div>
+						<br />
+						<div class="thumb" align="center">
+							<img src="img/Alejandro Pasos.png" alt="" style="width: 25%; height:auto">
+						</div>
+						<div>
+							<p>
+								Mevicâ me permitió mostrar todos mis servicios <br>y mi información en un formato mas claro,<br> accesible y fácil de entender.
+							</p>
+						</div>
+						<div class="rating_author">
+							<i class="fa fa-star"></i>
+							<i class="fa fa-star"></i>
+							<i class="fa fa-star"></i>
+							<i class="fa fa-star"></i>
+							<i class="fa fa-star"></i>
+							<span>
+								-  Dr. Alejandro Pasos Mestre. Medicina Interna.
+							</span>
+						</div>
+					</div>
+					<div class="single_testmonial text-center wow fadeInUp" data-wow-duration=".5s" data-wow-delay=".3s">
+						<div class="section_title">
+							<h3>
+								Algunas opiniones de nuestros usuarios
+							</h3>
+						</div>
+						<br />
+						<div class="thumb" align="center">
+							<img src="img/MarthaLaura.png" alt="" style="width: 25%; height:auto">
+						</div>
+						<div>
+							<p>
+								Es muy fácil de usar y bastante completa, sin duda la recomiendo ampliamente.
+							</p>
+						</div>
+						<div class="rating_author">
+							<i class="fa fa-star"></i>
+							<i class="fa fa-star"></i>
+							<i class="fa fa-star"></i>
+							<i class="fa fa-star"></i>
+							<i class="fa fa-star"></i>
+							<span>
+								- Dra. Martha Laura Cerino A. Anestesióloga.
+							</span>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--/ testmonial_area  -->
+	<!-- prising_area  -->
+	<div class="prising_area">
+		<div class="container">
+			<div class="row">
+				<div class="col-xl-12">
+					<div class="section_title text-center wow fadeInUp" data-wow-duration=".5s" data-wow-delay=".5s">
+						<h3>Somos la forma más practica y sencilla de encontrar al medico que necesitas.</h3>
+
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+	<!--/ prising_area  -->
+	<!-- productivity_area  -->
+	<div class="productivity_area">
+		<div class="container">
+			<div class="row align-items-center">
+				<div class="col-xl-7 col-md-12 col-lg-6">
+					<h3 class="wow fadeInDown" data-wow-duration="1s" data-wow-delay=".1s">
+						Comienza ahora <br>
+						y descarga nuestra app
+					</h3>
+				</div>
+				<div class="col-xl-5 col-md-12 col-lg-6">
+					<div class="app_download wow fadeInDown" data-wow-duration="1s" data-wow-delay=".1s">
+						<a href="https://apps.apple.com/es/app/mevica/id1198766362" target="_blank">
+							<img src="img/ilstrator/app.svg" alt="">
+						</a>
+						<a href="https://play.google.com/store/apps/details?id=com.dacodes.mevica" target="_blank">
+							<img src="img/ilstrator/play.svg" alt="">
+						</a>
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--/ productivity_area  -->
+	<!-- footer start -->
+	<footer class="footer">
+		<div class="footer_top">
+			<div class="container">
+				<div class="row">
+					<div class="col-xl-12">
+						<div class="section_title text-center wow fadeInUp">
+							<div class="socail_links">
+								<ul>
+									<li>
+										<a href="https://wa.me/5219991274537" target="_blank">
+											<i class="fa fa-whatsapp"></i>
+										</a>
+									</li>
+									<li>
+										<a href="https://www.facebook.com/mevicaapp/" target="_blank">
+											<i class="ti-facebook"></i>
+										</a>
+									</li>
+									<li>
+										<a href="https://www.instagram.com/mevica.app/?hl=es-la" target="_blank">
+											<i class="fa fa-instagram"></i>
+										</a>
+									</li>
+									<li>
+										<a href="https://www.youtube.com/channel/UCbf8Depw4ak2_VBLRjI8eyQ" target="_blank">
+											<i class="ti-youtube"></i>
+										</a>
+									</li>
+								</ul>
+							</div>
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
+	<!--/ footer end  -->
+	<!-- JS here -->
+	<script src="js/vendor/modernizr-3.5.0.min.js"></script>
+	<script src="js/vendor/jquery-1.12.4.min.js"></script>
+	<script src="js/popper.min.js"></script>
+	<script src="js/bootstrap.min.js"></script>
+	<script src="js/owl.carousel.min.js"></script>
+	<script src="js/isotope.pkgd.min.js"></script>
+	<script src="js/ajax-form.js"></script>
+	<script src="js/waypoints.min.js"></script>
+	<script src="js/jquery.counterup.min.js"></script>
+	<script src="js/imagesloaded.pkgd.min.js"></script>
+	<script src="js/scrollIt.js"></script>
+	<script src="js/jquery.scrollUp.min.js"></script>
+	<script src="js/wow.min.js"></script>
+	<script src="js/nice-select.min.js"></script>
+	<script src="js/jquery.slicknav.min.js"></script>
+	<script src="js/jquery.magnific-popup.min.js"></script>
+	<script src="js/plugins.js"></script>
+	<script src="js/gijgo.min.js"></script>
+
+	<!--contact js-->
+	<script src="js/contact.js"></script>
+	<script src="js/jquery.ajaxchimp.min.js"></script>
+	<script src="js/jquery.form.js"></script>
+	<script src="js/jquery.validate.min.js"></script>
+	<script src="js/mail-script.js"></script>
+
+	<script src="js/main.js"></script>
+
+	<script>
+		//Get the button
+		var mybutton = document.getElementById("myBtn");
+
+		// When the user scrolls down 20px from the top of the document, show the button
+		window.onscroll = function () { scrollFunction() };
+
+		function scrollFunction() {
+			if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+				mybutton.style.display = "block";
+			} else {
+				mybutton.style.display = "none";
+			}
+		}
+
+		// When the user clicks on the button, scroll to the top of the document
+		function topFunction() {
+			//document.body.scrollTop = 0;
+			//document.documentElement.scrollTop = 0;
+		}
+	</script>
+</body>
+
+</html>

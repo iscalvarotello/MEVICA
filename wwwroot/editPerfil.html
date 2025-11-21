@@ -1,0 +1,3452 @@
+﻿<!doctype html>
+<html class="no-js" lang="zxx" ng-app="MevicaApp">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="x-ua-compatible" content="ie=edge">
+	<link rel="shortcut icon" type="image/x-icon" href="img/iconos/thumbnail_mevica.png">
+	<title>Mevicâ | Medical Smart Hub</title>
+	<meta name="description" content="">
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes">
+
+	<!-- <link rel="manifest" href="site.webmanifest"> -->
+	<!-- Place favicon.ico in the root directory -->
+	<!-- CSS here -->
+	<link rel="stylesheet" href="css/bootstrap.min.css">
+	<link rel="stylesheet" href="css/owl.carousel.min.css">
+	<link rel="stylesheet" href="css/magnific-popup.css">
+	<link rel="stylesheet" href="css/font-awesome.min.css">
+	<link rel="stylesheet" href="css/themify-icons.css">
+	<link rel="stylesheet" href="css/nice-select.css">
+	<link rel="stylesheet" href="css/flaticon.css">
+	<link rel="stylesheet" href="css/gijgo.css">
+	<link rel="stylesheet" href="css/animate.min.css">
+	<link rel="stylesheet" href="css/slicknav.css">
+	<link rel="stylesheet" href="css/style.css">
+	<!-- <link rel="stylesheet" href="css/responsive.css"> -->
+
+	<script type="text/javascript" src="lib/angularjs/angular.min.js"></script>
+	<script type="text/javascript" src="lib/angularjs/angular-animate.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.5.5/angular-aria.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.5.5/angular-messages.min.js"></script>
+	<script type="text/javascript" src="lib/angularjs/angular-filter.js"></script>
+	<script type="text/javascript" src="lib/angularjs/angular-filter.min.js"></script>
+	<script src="https://js.stripe.com/v3/"></script>
+
+	<script src="assets/pdf.js"></script>
+	<script src="assets/angular-pdf.min.js"></script>
+
+	<script src="js/index.js"></script>
+	<script src="js/editPerfil.js"></script>
+	<script src="js/Map.js"></script>
+
+	<script src="lib/froala/froala-sanitize.js"></script>
+	<script src="lib/froala/angular-froala.js"></script>
+
+
+	<!--<link rel="stylesheet" href="https://unpkg.com/bootstrap@4/dist/css/bootstrap.min.css" crossorigin="anonymous">-->
+	<!--<link rel="stylesheet" href="css/cropper.css">
+	<link rel="stylesheet" href="css/croppercustum.css">-->
+	<script src="https://unpkg.com/jquery@3/dist/jquery.min.js" crossorigin="anonymous"></script>
+	<!--<script src="https://unpkg.com/bootstrap@4/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>-->
+	<!--<script src="js/cropper.js"></script>-->
+	<!--<script src="js/croppercustum.js"></script>-->
+
+	<style>
+		.mostar {
+			display: block;
+		}
+
+		.ocultar {
+			display: none;
+		}
+	</style>
+
+
+	<style>
+		#myBtnwhats {
+			display: none;
+			position: fixed;
+			bottom: 10px;
+			right: 10px;
+			z-index: 99;
+			font-size: 42px;
+			border: none;
+			outline: none;
+			background-color: transparent;
+			color: white;
+			cursor: pointer;
+			padding: 3px;
+			border-radius: 2px;
+		}
+	</style>
+
+
+</head>
+
+<body ng-controller="editLinkCtrl">
+	<!--[if lte IE 9]>
+			<p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+		<![endif]-->
+	<!-- header-start -->
+	<div class="row" align="center">
+		<a href="https://api.whatsapp.com/send?phone=529993222155" id="myBtnwhats" target="_blank">
+			<img style="width:50px; margin-bottom:10px" src="img/iconos/new/40/whatsap_dudas.png" />
+		</a>
+	</div>
+
+	<header>
+		<div class="header-area ">
+			<div id="sticky-header" class="main-header-area">
+				<div class="container-fluid">
+					<div class="row align-items-center">
+						<div class="col-xl-2 col-lg-1">
+							<div class="logo">
+								<a href="index.html">
+									<img src="img/mevicaLogoIcon.png" alt="">
+								</a>
+							</div>
+						</div>
+						<div class="col-xl-6 col-lg-6">
+							<div class="main-menu  d-none d-lg-block">
+								<nav>
+									<ul id="navigation">
+										<li><a style="font-size: 25px !important; " class="active" href="index.html">Inicio</a></li>
+										<!--<li><a style="font-size: 25px !important; " href="blog.html">Blog</a></li>-->
+										<li><a style="font-size: 25px !important; " href="smartcard.html">Smart Card</a></li>
+										<li><a style="font-size: 25px !important; " href="contact.html">Contacto</a></li>
+										<!--<li class="d-lg-none"><a style="font-size: 25px !important; " href="registro.html">¿Eres Médico?</a></li>-->
+									</ul>
+								</nav>
+							</div>
+						</div>
+						<div class="col-xl-4 col-lg-3 d-none d-lg-block" ng-show="false">
+							<div class="Appointment">
+								<div class="book_btn d-lg-block e-large" style="font-size:23px">
+									<a style="font-size: 25px !important; " href="registro.html">¿Eres Médico?</a>
+								</div>
+							</div>
+						</div>
+						<div class="col-12">
+							<div class="mobile_menu d-block d-lg-none"></div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</header>
+	<!-- header-end -->
+	<!-- bradcam_area  -->
+	<div class="bradcam_area bradcam_bg_1" style="padding: 60px 0;">
+		<div class="container">
+			<div class="row">
+				<div class="col-xl-12">
+					<div class="bradcam_text">
+						<br />
+						<h4 style="color: white; padding-top: 2rem; font-weight: bold; text-align: center; ">Bienvenido a Smart Card.</h4>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- /bradcam_area  -->
+	<!-- Start Align Area -->
+
+
+
+
+	<section class="link_area section-padding" style="padding-top:20px;">
+		<div class="container">
+			<div>
+				<div class="row">
+					<div class="col-12 text-center">
+						<label class="label" data-toggle="tooltip" title="Cambiar Perfil">
+							<div ng-if="nuevoLink.imagen === null">
+								<img ng-click="openImgPicker()" class="img-fluidstretch" id="avatar" ng-src='../temp/link/mevica.jpg' alt="avatar" demo-file-model="myFile">
+							</div>
+							<div ng-if="nuevoLink.imagen !== null">
+								<img ng-click="openImgPicker()" class="img-fluidstretch" id="avatar" ng-src='../temp/link/{{nuevoLink.imagen}}?random={{random}}' alt="avatar" demo-file-model="myFile">
+							</div>
+						</label>
+						<p hidden id="linkIDImage">{{nuevoLink.ID}}</p>
+						<p hidden id="isPortada">{{isPortada}}</p>
+						<br />
+						<div class="">
+							<button ng-confirm-click="Estas seguro de eliminar la imagen de Perfil?" confirmed-click="deleteimage(nuevoLink)" style="font-size:small" class="fa fa-trash-o btn btn-info"> Perfil</button>
+						</div>
+					</div>
+
+
+					<div class="modal" id="ModalImgPicker" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" style="padding-left: 10px !important; padding-right: 10px !important; padding-bottom: 30px !important; padding-top: 50px !important ">
+						<div class="modal-dialog" role="document" style="width:100% !important; height:100% !important">
+							<div class="modal-content" style="width: 100% !important; height: 100% !important; padding-top: 0px; padding-bottom: 0px; padding-right: 0px; padding-left: 0px;">
+								<div class="modal-header" style="height:4px !important; margin:0px !important; padding-top:2px !important; padding-bottom:25px !important">
+									<h6 class="modal-title" id="exampleModalLabel">Selecciona una imagen</h6>
+									<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+										<span aria-hidden="true">&times;</span>
+									</button>
+								</div>
+								<div class="modal-body" style="width: 100% !important; height: 100% !important; padding-top: 2px; padding-left: 2px; padding-right: 2px; padding-bottom: 2px;">
+									<iframe style="width:100% !important; height:100% !important" ng-src='{{getIframeSrc(nuevoLink.ID)}}' id="image-picker-iframe"> </iframe>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="container" id="Info5">
+						<div id="AlertImage" class="alert" role="alert"></div>
+
+						<div class="modal fade" id="modal" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+							<div class="modal-dialog" role="document">
+								<div class="modal-content">
+									<div class="modal-header">
+										<h5 class="modal-title" id="modalLabel">Ajustar Imagen</h5>
+										<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+											<span aria-hidden="true">&times;</span>
+										</button>
+									</div>
+									<div class="modal-body grab">
+										<div class="img-container" id="modalImages">
+											<img id="image" src="https://avatars0.githubusercontent.com/u/3456749">
+										</div>
+									</div>
+									<div class="modal-footer">
+
+										<div class="d-flex justify-content" id="actions">
+											<div class="col-12 docs-buttons">
+
+												<button type="button" class="btn btn-primary" data-method="zoom" data-option="-0.1" title="Zoom Out">
+													<span class="docs-tooltip" data-toggle="tooltip" title="Disminuir Zoom">
+														<span class="fa fa-search-minus"></span>
+													</span>
+												</button>
+												<button type="button" class="btn btn-primary" data-method="zoom" data-option="0.1" title="Zoom In">
+													<span class="docs-tooltip" data-toggle="tooltip" title="Aumentar Zoom">
+														<span class="fa fa-search-plus"></span>
+													</span>
+												</button>
+											</div>
+
+											<div class="docs-toggles">
+												<!-- <h3>Toggles:</h3> -->
+											</div><!-- /.docs-toggles -->
+										</div>
+
+
+										<div class="">
+											<button type="button" class="btn btn-secondary" ng-click="CloseModalPortada()" data-dismiss="modal">Cancelar</button>
+											<button type="button" class="btn btn-primary" id="crop">Aceptar</button>
+										</div>
+
+									</div>
+								</div>
+							</div>
+						</div>
+
+
+						<br />
+
+						<div class="accordion" id="accordionExample">
+
+							<div class="mt-10" ng-show="false">
+								<h4>Correo</h4>
+								<input type="text" name="linkfacebook" placeholder="" ng-model="nuevoLink.correo"
+									   onfocus="" required
+									   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+
+							</div>
+							<br />
+
+							<div class="mt-10">
+								<h5>Nombre Completo</h5>
+								<input type="text" name="nombres" placeholder="" ng-model="nuevoLink.nombres"
+									   onfocus="" required
+									   class="single-input form-control ng-pristine ng-untouched">
+							</div>
+							<br />
+							<div class="mt-10">
+								<h5>Especialidades</h5>
+								<input type="text" name="especialidad" placeholder="Ej.- Medicina Interna/Cardiología/Hemodinamia" ng-model="nuevoLink.especialidad"
+									   onfocus="this.placeholder = 'ej.- Medicina Interna/Cardiología/Hemodinamia'" required
+									   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+							</div>
+							<br />
+
+							<h5 class="fa fa-plus-circle" aria-hidden="true" ng-click="showcedulas = !showcedulas"><span style="font-family:sans-serif"> Agregar Cédula Profesional</span></h5>
+
+							<div ng-show="showcedulas">
+								<div class="mt-10">
+									<h5>Cédula Profesional</h5>
+									<input type="text" name="linkMevicacedula" placeholder="Ej.- 2334567" ng-model="nuevoLink.cedula"
+										   onfocus="this.placeholder = 'ej.- 2334567'" required
+										   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+
+								</div>
+								<br />
+								<div class="mt-10">
+									<h5>Cédula (s) de Especialidad (es)</h5>
+									<input type="text" name="linkMevicacedesp" placeholder="Ej.- 2334567/1234566" ng-model="nuevoLink.cedulaesp"
+										   onfocus="this.placeholder = 'ej.- 2334567/1234566'" required
+										   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+
+								</div>
+							</div>
+							<br />
+							<div class="mt-10">
+								<h5>Bio</h5>
+								<textarea rows="5" class="single-textarea form-control ng-pristine ng-untouched" name="descripcion" placeholder="Cuéntanos un poco acerca de ti..." ng-model="nuevoLink.descripcion" ng-blur="saveLink(nuevoLink , false)"></textarea>
+							</div>
+							<br />
+							<div class="mt-10" ng-show="false">
+								<h5>Tel</h5>
+								<input type="text" name="telefono" placeholder="" ng-model="nuevoLink.tel"
+									   onfocus="" required
+									   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+							</div>
+							<br />
+							<div class="mt-10" ng-show="false">
+								<h4>Página Web</h4>
+
+								<input type="text" name="linkinstagram" placeholder="" ng-model="nuevoLink.paginaWeb"
+									   onfocus="" required
+									   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+								<p>Ingresa la URL completa incluyendo https o http, ejemplo: https://www.google.com/ </p>
+							</div>
+
+							<div class="card" style="border-radius:15px;">
+								<div class="card-header" data-toggle="collapse" data-target="#collapsetwo" aria-expanded="false" aria-controls="collapsetwo">
+									<div style="float: left;">
+										<h4 style="color: steelblue;"> Mis links</h4>
+									</div>
+									<!--<div style="float: right;">
+										<a align="right">
+											<img src="img/iconos/collapse.png" />
+										</a>
+									</div>-->
+								</div>
+								<div id="collapsetwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionExample">
+									<div class="card-body">
+										<div class="container" style="padding-left:0px; padding-right:0px;" align="center">
+											<div class="row">
+
+												<div class="col-4">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<span ng-click="OpenModalAddEditRedesSociales()">
+																<div style="height:60%;width:60%;">
+																	<img class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/add.png" />
+																</div>
+																<div style="font-size: xx-small !important" align="center">
+																	<h6>Agregar</h6>
+																</div>
+															</span>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.tel.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Telefono')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/Telefono.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.tel_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.tel2.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Telefono2')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/Telefono.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.tel2_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.whatsapp.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Whatsapp')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/Whatsapp.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.whatsapp_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.whatsapp2.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Whatsapp2')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/Whatsapp.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.whatsapp2_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.facebook.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Facebook')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/Facebook.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.facebook_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.facebook2.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Facebook2')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/Facebook.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.facebook2_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.instagram.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Instagram')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/instagram.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.instagram_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.instagram2.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Instagram2')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/instagram.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.instagram2_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.doctoralia.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Doctoralia')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/Doctoralia.png" />
+																</div>
+																<div style="font-size: xx-small !important" align="center">
+																	<h6>{{nuevoLink.doctoralia_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.doctoralia2.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Doctoralia2')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/Doctoralia.png" />
+																</div>
+																<div style="font-size: xx-small !important" align="center">
+																	<h6>{{nuevoLink.doctoralia2_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.messenger.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('messenger')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/Messenger.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.messenger_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.messenger2.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('messenger2')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/Messenger.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.messenger2_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.sms.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('sms')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/Mensaje.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.sms_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.sms2.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('sms2')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/Mensaje.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.sms2_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.correo2.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Email')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/Email.png" />
+																</div>
+																<div style="font-size: xx-small !important" align="center">
+																	<h6>{{nuevoLink.correo2_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.correo3.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Email2')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/Email.png" />
+																</div>
+																<div style="font-size: xx-small !important" align="center">
+																	<h6>{{nuevoLink.correo3_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.Youtube.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Youtube')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/Youtube.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.Youtube_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.Youtube2.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Youtube2')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/Youtube.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.Youtube2_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.Twitter.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Twitter')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/Twitter.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.Twitter_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.Twitter2.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Twitter2')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/Twitter.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.Twitter2_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.Linkedin.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Linkedin')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/Linkedin.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.Linkedin_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.Linkedin2.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Linkedin2')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/Linkedin.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.Linkedin2_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.Tiktok.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('TikTok')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/TikTok.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.Tiktok_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.Tiktok2.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('TikTok2')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/TikTok.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.Tiktok2_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.Telegram.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Telegram')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/Telegram.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.Telegram_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.Telegram2.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Telegram2')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/Telegram.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.Telegram2_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.Paypal.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Paypal')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/Paypal.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.Paypal_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.Paypal2.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Paypal2')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/Paypal.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.Paypal2_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.paginaWeb.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Mi Página Web')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/WEB.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.paginaWeb_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.paginaWeb2.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Mi Página Web2')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/WEB.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.paginaWeb2_title}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.cv.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a target="_blank">
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Curriculum')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/Curriculum.png" />
+																</div>
+																<div style="font-size: xx-small !important" align="center">
+																	<h6>Curriculum</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.archivo.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a target="_blank">
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Archivo')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/Documento.png" />
+																</div>
+																<div style="font-size: xx-small !important" align="center">
+																	<h6>Archivo</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.customlink.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Link')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/Link.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.customlink_tittle}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.customlink2.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Link2')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/Link.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.customlink2_tittle}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+												<div class="col-4" ng-if="nuevoLink.linkMevica.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('LinkMevica')" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/WEB.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>Mevica</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+
+												<div class="col-4" ng-repeat="linkResaltado in LinksResaltados">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<a>
+																<div style="height:60%;width:60%;">
+																	<img ng-click="OpenModalEditRedesSociales('Resaltado', linkResaltado)" class="img-fluid rounded d-block m-l-none" src="img/iconos/new/Link.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{linkResaltado.NOMBRE}}</h6>
+																</div>
+															</a>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+
+									</div>
+								</div>
+							</div>
+							<br />
+							<br />
+							<div class="card" style="border-radius:15px;">
+								<div class="card-header" data-toggle="collapse" data-target="#collapseservices" aria-expanded="false" aria-controls="collapseservices">
+									<div style="float: left;">
+										<h4 style="color: steelblue;">Mis Servicios</h4>
+									</div>
+									<!--<div style="float: right;">
+										<a align="right">
+											<img src="img/iconos/collapse.png" />
+										</a>
+									</div>-->
+								</div>
+								<div id="collapseservices" class="collapse" aria-labelledby="headingfive" data-parent="#accordionExample">
+									<div class="card-body">
+
+										<div id="editarServicio">
+											<!--<button style="font-size:small" class="btn btn-info" ng-click="agregarNuevo()"> Nuevo</button>-->
+
+											<div class="mt-10">
+												<input type="text" id="tituloservicio" name="tituloservicio" placeholder="Título" ng-model="serviceModel.SERVICIO"
+													   onfocus="" required
+													   class="single-input form-control ng-pristine ng-untouched">
+											</div>
+
+											<br />
+											<div class="mt-10">
+												<textarea rows="4" id="descripcionservicio" class="single-textarea form-control ng-pristine ng-untouched" name="descripcion" placeholder="Descripción" ng-model="serviceModel.DESCRIPCION"></textarea>
+											</div>
+											<br />
+
+											<button style="font-size:small" class="btn btn-info" ng-click="saveServicios(serviceModel)"> Guardar</button>
+											<button style="font-size:small" class="btn btn-danger" ng-confirm-click="Estas seguro de eliminar el servicio?" confirmed-click="deleteService(serviceModel)"> Eliminar</button>
+										</div>
+										<br />
+
+										<div id="tablaservicios" class="col-lg-8">
+											<table id="tabla123" class="table table-condensed">
+												<thead>
+													<tr>
+														<th>Servicio</th>
+														<th>Descripción</th>
+													</tr>
+
+												</thead>
+												<tbody ng-repeat="service in services">
+													<tr ng-style="rowStyle" ng-mouseover="rowStyle={'background-color': '#cbffd5'}" ng-mouseleave="rowStyle={}" ng-click="editService(service)">
+														<td>
+															<p>{{service.SERVICIO}}</p>
+														</td>
+														<td>
+															<p>{{service.DESCRIPCION}}</p>
+														</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+									</div>
+								</div>
+
+							</div>
+							<br />
+							<br />
+							<div class="card" style="border-radius:15px;">
+								<div class="card-header" data-toggle="collapse" data-target="#collapsethree" aria-expanded="false" aria-controls="collapsethree">
+									<div style="float: left;">
+										<h4 style="color: steelblue;">Mis Ubicaciones</h4>
+									</div>
+									<!--<div style="float: right;">
+										<a align="right">
+											<img src="img/iconos/collapse.png" />
+										</a>
+									</div>-->
+								</div>
+
+								<div id="collapsethree" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+									<div class="card-body">
+										<div class="container" style="padding-left:0px; padding-right:0px;" align="center">
+											<div class="row">
+
+												<div class="col-4" ng-disabled="link.ubicacion3title.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<span ng-click="addUbicacion(nuevoLink)">
+																<div style="height:60%;width:60%;">
+																	<img class="img-fluid rounded d-block m-l-none" src="img/iconos/new/redes/add.png" />
+																</div>
+																<div style="font-size: xx-small !important" align="center">
+																	<h6>Agregar</h6>
+																</div>
+															</span>
+														</div>
+													</div>
+												</div>
+
+												<div class="col-4" ng-if="nuevoLink.ubicacion1title.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<span ng-click="OpenModalUbicacion1()">
+																<div style="height:60%;width:60%;">
+																	<img class="img-fluid rounded d-block m-l-none" src="img/iconos/new/hospital.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.ubicacion1title}}</h6>
+																</div>
+															</span>
+														</div>
+													</div>
+												</div>
+
+												<div class="col-4" ng-if="nuevoLink.ubicacion2title.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<span ng-click="OpenModalUbicacion2()">
+																<div style="height:60%;width:60%;">
+																	<img class="img-fluid rounded d-block m-l-none" src="img/iconos/new/hospital.png" />
+																</div>
+																<div style="font-size: xx-small !important" align="center">
+																	<h6>{{nuevoLink.ubicacion2title}}</h6>
+																</div>
+															</span>
+														</div>
+													</div>
+												</div>
+
+												<div class="col-4" ng-if="nuevoLink.ubicacion3title.length">
+													<div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+														<div class="imagen_container">
+															<span ng-click="OpenModalUbicacion3()">
+																<div style="height:60%;width:60%;">
+																	<img class="img-fluid rounded d-block m-l-none" src="img/iconos/new/hospital.png" />
+																</div>
+																<div style="font-size: xx-small" align="center">
+																	<h6>{{nuevoLink.ubicacion3title}}</h6>
+																</div>
+															</span>
+														</div>
+													</div>
+												</div>
+
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<br />
+							<br />
+							<div class="card" style="border-radius:15px;">
+								<div class="card-header" data-toggle="collapse" data-target="#collapsegaleria" aria-expanded="false" aria-controls="collapsegaleria">
+									<div style="float: left;">
+										<h4 style="color: steelblue;">Galería</h4>
+									</div>
+									<!--<div style="float: right;">
+										<a align="right">
+											<img src="img/iconos/collapse.png" />
+										</a>
+									</div>-->
+								</div>
+								<div id="collapsegaleria" class="collapse" aria-labelledby="headingfour" data-parent="#accordionExample">
+									<div class="card-body">
+
+										<input type="file" ng-file-model="files" class="form-control" multiple id="myFileCarousel" />
+
+										<br />
+
+										<div class="container" style="padding-left:0px; padding-right:0px;" align="center">
+											<div class="row">
+
+
+												<div class="col-lg-4" ng-repeat="filetoshow in filesCarousel|filter: {IMAGEN :'' }">
+
+													<img ng-src="temp/link/perfiles/{{filetoshow.IDLINK}}/{{filetoshow.IMAGEN}}" class="img-responsive" alt="" style="width:100%; max-height:200px">
+													<!--<h6>{{filetoshow.IMAGEN}}</h6>-->
+													<button ng-click="eliminarimagenedit(filetoshow,nuevoLink)" type="button" class="btn btn-default" style="width:100%">
+														<i class="fa fa-trash fa-2x"></i>
+													</button>
+												</div>
+
+
+
+											</div>
+										</div>
+									</div>
+								</div>
+
+							</div>
+							<br />
+							<br />
+							<div class="card" style="border-radius:15px;">
+								<div class="card-header" data-toggle="collapse" data-target="#collapsevideo" aria-expanded="false" aria-controls="collapsevideo">
+									<div style="float: left;">
+										<h4 style="color: steelblue;">Videos de Youtube</h4>
+									</div>
+									<!--<div style="float: right;">
+										<a align="right">
+											<img src="img/iconos/collapse.png" />
+										</a>
+									</div>-->
+								</div>
+								<div id="collapsevideo" class="collapse" aria-labelledby="headingfive" data-parent="#accordionExample">
+									<div class="card-body">
+
+										<div class="mt-10">
+											<h4>Link Video 1</h4>
+											<input type="text" name="video1" placeholder="Ej. https://www.youtube.com/embeded/ksdbA85433nbf" ng-model="nuevoLink.video1"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-disabled="false" ng-blur="saveLink(nuevoLink , false)">
+
+										</div>
+										<div class="mt-10">
+											<h4>Link Video 2</h4>
+											<input type="text" name="video1" placeholder="Ej. https://www.youtube.com/embeded/ksdbA85433nbf" ng-model="nuevoLink.video2"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-disabled="false" ng-blur="saveLink(nuevoLink , false)">
+
+										</div>
+
+									</div>
+								</div>
+
+							</div>
+							<br />
+							<div class="mt-10" ng-if="false">
+								<h4>Ubicacion Perfil Mevica</h4>
+								<input type="text" name="linkMevica" placeholder="" ng-model="nuevoLink.ubicacionPerfil"
+									   onfocus="" required
+									   class="single-input form-control ng-pristine ng-untouched" ng-disabled="false">
+							</div>
+							<br />
+							<br />
+							<div class="mt-10">
+								<h4>Codigo QR</h4>
+								<div id="codigoQR"></div>
+								<a id="downloadQRlink" href="#" ng-click="DownloadQR()">Click para descargar</a>
+							</div>
+							<br />
+							<div class="mt-10" align="center">
+								<label ng-show="false">
+									<input type="checkbox" ng-model="checkboxModel.value"
+										   ng-true-value="'YES'" ng-false-value="'NO'">
+									Aceptar terminos y condiciones de privacidad
+								</label>
+							</div>
+							<!--<div class="mt-10" align="center">
+								<a href="aviso_de_privacidad.html"
+								   target="popup"
+								   onclick="window.open('aviso_de_privacidad.html','popup','width=600,height=600,scrollbars=no,resizable=no'); return false;">
+									Click para ver terminos y condiciones de privacidad
+								</a>
+							</div>-->
+						</div>
+						<br />
+						<div class="col-lg-12" align="center">
+							<button ng-click="saveLink(nuevoLink, true)" type="button" class="btn btn-primary btn-lg btn-block mb-4">Guardar Perfil</button>
+							<button ng-click="verperfil(nuevoLink.ID)" type="button" class="btn btn-primary btn-lg btn-block mb-4" style="background-color:#09023B">Ver Ejemplo de Perfil</button>
+							<button ng-click="cancelEditLink(nuevoLink.ID)" type="button" class="btn btn-primary btn-lg btn-block">Salir del Editor</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+
+
+			<div id="myModalEditRedesSociales" class="modal">
+
+				<div>
+					<div class="row">
+						<div class="modal-content" align="left">
+							<!-- The Close Button -->
+							<span style="color: black;" class="close" data-dismiss="modal" align="right">&times;</span>
+							<h5 id="labelitemsid" style="color:#09023B !important">Selecciona los items que desees agregar!!</h5>
+
+							<div class="dropdown" id="redesid">
+								<button class="btn btn-lg btn-block dropdown-toggle border border-secondary" style="width: 100% !important; text-align: right" type="button" data-toggle="dropdown" aria-expanded="false">
+								</button>
+								<ul class="dropdown-menu scrollable-menu mislinks_dropdowndefault">
+									<li class="textoDropdown" ng-click="setRedesValue('Telefono')" value="Telefono" ng-if="!nuevoLink.tel.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Telefono.png" /> Teléfono </a>  </li>
+									<li class="textoDropdown" ng-click="setRedesValue('Telefono2')" value="Telefono2" ng-if="nuevoLink.tel.length && !nuevoLink.tel2.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Telefono.png" /> Teléfono </a>  </li>
+
+									<li class="textoDropdown" ng-click="setRedesValue('Whatsapp')" value="Whatsapp" ng-if="!nuevoLink.whatsapp.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Whatsapp.png" /> Whatsapp </a>  </li>
+									<li class="textoDropdown" ng-click="setRedesValue('Whatsapp2')" value="Whatsapp2" ng-if="nuevoLink.whatsapp.length && !nuevoLink.whatsapp2.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Whatsapp.png" /> Whatsapp </a>  </li>
+
+									<li class="textoDropdown" ng-click="setRedesValue('Facebook')" value="Facebook" ng-if="!nuevoLink.facebook.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Facebook.png" /> Facebook </a>  </li>
+									<li class="textoDropdown" ng-click="setRedesValue('Facebook2')" value="Facebook2" ng-if="nuevoLink.facebook.length && !nuevoLink.facebook2.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Facebook.png" /> Facebook </a>  </li>
+
+									<li class="textoDropdown" ng-click="setRedesValue('Instagram')" value="Instagram" ng-if="!nuevoLink.instagram.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Instagram.png" /> Instagram </a>  </li>
+									<li class="textoDropdown" ng-click="setRedesValue('Instagram2')" value="Instagram2" ng-if="nuevoLink.instagram.length && !nuevoLink.instagram2.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Instagram.png" /> Instagram </a>  </li>
+
+									<li class="textoDropdown" ng-click="setRedesValue('Doctoralia')" value="Doctoralia" ng-if="!nuevoLink.doctoralia.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Doctoralia.png" /> Doctoralia </a>  </li>
+									<li class="textoDropdown" ng-click="setRedesValue('Doctoralia2')" value="Doctoralia2" ng-if="nuevoLink.doctoralia.length && !nuevoLink.doctoralia2.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Doctoralia.png" /> Doctoralia </a>  </li>
+
+									<li class="textoDropdown" ng-click="setRedesValue('messenger')" value="messenger" ng-if="!nuevoLink.messenger.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Messenger.png" /> Messenger </a>  </li>
+									<li class="textoDropdown" ng-click="setRedesValue('messenger2')" value="messenger2" ng-if="nuevoLink.messenger.length && !nuevoLink.messenger2.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Messenger.png" /> Messenger </a>  </li>
+
+									<li class="textoDropdown" ng-click="setRedesValue('sms')" value="sms" ng-if="!nuevoLink.sms.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Mensaje.png" /> SMS </a>  </li>
+									<li class="textoDropdown" ng-click="setRedesValue('sms2')" value="sms2" ng-if="nuevoLink.sms.length && !nuevoLink.sms2.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Mensaje.png" /> SMS </a>  </li>
+
+									<li class="textoDropdown" ng-click="setRedesValue('Email')" value="Email" ng-if="!nuevoLink.correo2.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Email.png" /> Email </a>  </li>
+									<li class="textoDropdown" ng-click="setRedesValue('Email2')" value="Email2" ng-if="nuevoLink.correo2.length && !nuevoLink.correo3.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Email.png" /> Email </a>  </li>
+
+									<li class="textoDropdown" ng-click="setRedesValue('Youtube')" value="Youtube" ng-if="!nuevoLink.Youtube.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Youtube.png" /> Youtube </a>  </li>
+									<li class="textoDropdown" ng-click="setRedesValue('Youtube2')" value="Youtube2" ng-if="nuevoLink.Youtube.length && !nuevoLink.Youtube2.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Youtube.png" /> Youtube </a>  </li>
+
+									<li class="textoDropdown" ng-click="setRedesValue('Twitter')" value="Twitter" ng-if="!nuevoLink.Twitter.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Twitter.png" /> Twitter </a>  </li>
+									<li class="textoDropdown" ng-click="setRedesValue('Twitter2')" value="Twitter2" ng-if="nuevoLink.Twitter.length && !nuevoLink.Twitter2.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Twitter.png" /> Twitter </a>  </li>
+
+									<li class="textoDropdown" ng-click="setRedesValue('Linkedin')" value="Linkedin" ng-if="!nuevoLink.Linkedin.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Linkedin.png" /> Linkedin </a>  </li>
+									<li class="textoDropdown" ng-click="setRedesValue('Linkedin2')" value="Linkedin2" ng-if="nuevoLink.Linkedin.length && !nuevoLink.Linkedin2.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Linkedin.png" /> Linkedin </a>  </li>
+
+									<li class="textoDropdown" ng-click="setRedesValue('TikTok')" value="TikTok" ng-if="!nuevoLink.Tiktok.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/TikTok.png" /> TikTok </a>  </li>
+									<li class="textoDropdown" ng-click="setRedesValue('TikTok2')" value="TikTok2" ng-if="nuevoLink.Tiktok.length && !nuevoLink.Tiktok2.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/TikTok.png" /> TikTok </a>  </li>
+
+									<li class="textoDropdown" ng-click="setRedesValue('Telegram')" value="Telegram" ng-if="!nuevoLink.Telegram.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Telegram.png" /> Telegram </a>  </li>
+									<li class="textoDropdown" ng-click="setRedesValue('Telegram2')" value="Telegram2" ng-if="nuevoLink.Telegram.length && !nuevoLink.Telegram2.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Telegram.png" /> Telegram </a>  </li>
+
+									<li class="textoDropdown" ng-click="setRedesValue('Paypal')" value="Paypal" ng-if="!nuevoLink.Paypal.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Paypal.png" /> Paypal </a>  </li>
+									<li class="textoDropdown" ng-click="setRedesValue('Paypal2')" value="Paypal2" ng-if="nuevoLink.Paypal.length && !nuevoLink.Paypal2.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Paypal.png" /> Paypal </a>  </li>
+
+									<li class="textoDropdown" ng-click="setRedesValue('Mi Página Web')" value="Mi Página Web" ng-if="!nuevoLink.paginaWeb.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/WEB.png" /> Página Web </a>  </li>
+									<li class="textoDropdown" ng-click="setRedesValue('Mi Página Web2')" value="Mi Página Web2" ng-if="nuevoLink.paginaWeb.length && !nuevoLink.paginaWeb2.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/WEB.png" /> Página Web </a>  </li>
+
+									<li class="textoDropdown" ng-click="setRedesValue('Link')" value="Link" ng-if="!nuevoLink.customlink.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Link.png" /> Link </a>  </li>
+									<li class="textoDropdown" ng-click="setRedesValue('Link2')" value="Link2" ng-if="nuevoLink.customlink.length && !nuevoLink.customlink2.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Link.png" /> Link </a>  </li>
+
+									<li class="textoDropdown" ng-click="setRedesValue('Curriculum')" value="Curriculum" ng-if="!nuevoLink.cv.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Curriculum.png" /> Curriculum </a>  </li>
+
+									<li class="textoDropdown" ng-click="setRedesValue('Archivo')" value="Archivo" ng-if="!nuevoLink.archivo.length"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Documento.png" /> Archivo </a>  </li>
+
+									<li class="textoDropdown" ng-click="setRedesValue('Resaltado')" value="Resaltado"><a class="dropdown-item" href="#"><img class="imagenDropdown" src="img/iconos/new/redes/Link.png" /> Link Resaltado </a>  </li>
+
+								</ul>
+							</div>
+
+
+							<!--<h3>{{red}}</h3>-->
+							<!--<select name="redes" id="redesidold" class="form-control ng-pristine ng-untouched" ng-model="red" ng-change="setRedesValue(red)">
+
+
+								<option value="Telefono" ng-if="!nuevoLink.tel.length">Telefono1</option>
+								<option value="Telefono2" ng-if="nuevoLink.tel.length && !nuevoLink.tel2.length">Telefono</option>
+
+								<option value="Whatsapp" ng-if="!nuevoLink.whatsapp.length">Whatsapp</option>
+								<option value="Whatsapp2" ng-if="nuevoLink.whatsapp.length && !nuevoLink.whatsapp2.length">Whatsapp</option>
+
+								<option value="Facebook" ng-if="!nuevoLink.facebook.length">Facebook</option>
+								<option value="Facebook2" ng-if="nuevoLink.facebook.length && !nuevoLink.facebook2.length">Facebook</option>
+
+								<option value="Instagram" ng-if="!nuevoLink.instagram.length">Instagram</option>
+								<option value="Instagram2" ng-if="nuevoLink.instagram.length && !nuevoLink.instagram2.length">Instagram</option>
+
+								<option value="Doctoralia" ng-if="!nuevoLink.doctoralia.length">Doctoralia</option>
+								<option value="Doctoralia2" ng-if="nuevoLink.doctoralia.length && !nuevoLink.doctoralia2.length">Doctoralia</option>
+
+								<option value="messenger" ng-if="!nuevoLink.messenger.length">Messenger</option>
+								<option value="messenger2" ng-if="nuevoLink.messenger.length && !nuevoLink.messenger2.length">Messenger</option>
+
+								<option value="sms" ng-if="!nuevoLink.sms.length">SMS</option>
+								<option value="sms2" ng-if="nuevoLink.sms.length && !nuevoLink.sms2.length">SMS</option>
+
+								<option value="Email" ng-if="!nuevoLink.correo2.length">Email</option>
+								<option value="Email2" ng-if="nuevoLink.correo2.length && !nuevoLink.correo3.length">Email </option>
+
+								<option value="Youtube" ng-if="!nuevoLink.Youtube.length">Youtube</option>
+								<option value="Youtube2" ng-if="nuevoLink.Youtube.length && !nuevoLink.Youtube2.length">Youtube</option>
+
+								<option value="Twitter" ng-if="!nuevoLink.Twitter.length">Twitter</option>
+								<option value="Twitter2" ng-if="nuevoLink.Twitter.length && !nuevoLink.Twitter2.length">Twitter</option>
+
+								<option value="Linkedin" ng-if="!nuevoLink.Linkedin.length">Linkedin</option>
+								<option value="Linkedin2" ng-if="nuevoLink.Linkedin.length && !nuevoLink.Linkedin2.length">Linkedin</option>
+
+								<option value="TikTok" ng-if="!nuevoLink.Tiktok.length">TikTok</option>
+								<option value="TikTok2" ng-if="nuevoLink.Tiktok.length && !nuevoLink.Tiktok2.length">TikTok</option>
+
+								<option value="Telegram" ng-if="!nuevoLink.Telegram.length">Telegram</option>
+								<option value="Telegram2" ng-if="nuevoLink.Telegram.length && !nuevoLink.Telegram2.length">Telegram</option>
+
+								<option value="Paypal" ng-if="!nuevoLink.Paypal.length">Paypal</option>
+								<option value="Paypal2" ng-if="nuevoLink.Paypal.length && !nuevoLink.Paypal2.length">Paypal</option>
+
+								<option value="Mi Página Web" ng-if="!nuevoLink.paginaWeb.length">Página Web</option>
+								<option value="Mi Página Web2" ng-if="nuevoLink.paginaWeb.length && !nuevoLink.paginaWeb2.length">Página Web</option>
+
+								<option value="Link" ng-if="!nuevoLink.customlink.length">Link</option>
+								<option value="Link2" ng-if="nuevoLink.customlink.length && !nuevoLink.customlink2.length">Link</option>
+
+								<option value="Curriculum" ng-if="!nuevoLink.cv.length">Curriculum</option>
+								<option value="Archivo" ng-if="!nuevoLink.archivo.length">Archivo</option>
+								<option value="Resaltado">Link Resaltado</option>
+
+							</select>-->
+
+							<div class="mt-10" ng-if="red=='Resaltado'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/Link.png" /></div>
+								<br />
+								<div class="container">
+									<div>
+										<h5>Nombre</h5>
+										<div>
+											<input type="text" name="facebook_title" placeholder="" ng-model="linkResaltadoEdit.NOMBRE"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched">
+										</div>
+									</div>
+									<br />
+									<div>
+										<h5>Descripción</h5>
+										<div>
+											<input type="text" name="facebook_title" placeholder="(Opcional)" ng-model="linkResaltadoEdit.DESCRIPCION"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched">
+										</div>
+									</div>
+									<br />
+									<div>
+										<h5>Link</h5>
+										<div>
+											<input type="text" name="facebook_title" placeholder="Ej.- https://www.mevica.mx" ng-model="linkResaltadoEdit.URL"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLinkResaltado(nuevoLink , linkResaltadoEdit , false)">
+										</div>
+									</div>
+									<br />
+									<!--<div>
+										<h5>Icono</h5>
+										<div>
+											<input type="file" resaltado-model="mylinkResaltado" class="form-control" id="myFileFieldResaltado" />
+										</div>
+									</div>-->
+									<br />
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="saveLinkResaltado(nuevoLink , linkResaltadoEdit , false)">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="deleteLinkResaltado(nuevoLink , linkResaltadoEdit , false); CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+
+								</div>
+							</div>
+
+							<br />
+
+							<div class="mt-10" ng-if="red=='Telefono'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Telefono.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="facebook_title" placeholder="" ng-model="nuevoLink.tel_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<div>
+										<h5>Escribe tu Número de Telefono 1</h5>
+										<div class="CodigoPais">
+											<div style="width:35%">
+												<select class="form-control ng-pristine ng-untouched" name="codigoladaTelefono" ng-model="nuevoLink.codigopais" ng-click="saveLink(nuevoLink , false)">
+													<option ng-repeat="pais in paises" value="{{pais.code}}">{{pais.code}}({{pais.name}})</option>
+												</select>
+											</div>
+											<div style="width:65%">
+												<input type="text" name="telefono" placeholder="" ng-model="nuevoLink.tel"
+													   onfocus="" required
+													   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+											</div>
+										</div>
+									</div>
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.tel = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='Telefono2'">
+								{{nuevoLink.tel.length}}
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Telefono.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="facebook_title" placeholder="" ng-model="nuevoLink.tel2_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<div>
+										<h5>Escribe tu Número de Telefono 2</h5>
+										<div class="CodigoPais">
+											<div style="width:35%">
+												<select class="form-control ng-pristine ng-untouched" name="codigoladaTelefono" ng-model="nuevoLink.codigopais" ng-click="saveLink(nuevoLink , false)">
+													<option ng-repeat="pais in paises" value="{{pais.code}}">{{pais.code}}({{pais.name}})</option>
+												</select>
+											</div>
+											<div style="width:65%">
+												<input type="text" name="telefono" placeholder="" ng-model="nuevoLink.tel2"
+													   onfocus="" required
+													   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+											</div>
+										</div>
+									</div>
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.tel2 = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='Whatsapp'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Whatsapp.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="facebook_title" placeholder="" ng-model="nuevoLink.whatsapp_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<h5>Número de  Whatsapp</h5>
+									<div class="CodigoPais">
+										<div style="width:35%">
+											<select class="form-control ng-pristine ng-untouched" name="codigoladaTelefono" ng-model="nuevoLink.codigopais" ng-click="saveLink(nuevoLink , false)">
+												<option ng-repeat="pais in paises" value="{{pais.code}}">{{pais.code}}({{pais.name}})</option>
+											</select>
+										</div>
+										<div style="width:65%">
+											<input type="text" name="linkwhatsapp" placeholder="" ng-model="nuevoLink.whatsapp"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.whatsapp = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='Whatsapp2'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Whatsapp.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="facebook_title" placeholder="" ng-model="nuevoLink.whatsapp2_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<h5>Número de  Whatsapp 2</h5>
+									<div class="CodigoPais">
+										<div style="width:35%">
+											<select class="form-control ng-pristine ng-untouched" name="codigoladaTelefono" ng-model="nuevoLink.codigopais" ng-click="saveLink(nuevoLink , false)">
+												<option ng-repeat="pais in paises" value="{{pais.code}}">{{pais.code}}({{pais.name}})</option>
+											</select>
+										</div>
+										<div style="width:65%">
+											<input type="text" name="linkwhatsapp" placeholder="" ng-model="nuevoLink.whatsapp2"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.whatsapp2 = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red) ">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='Facebook'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Facebook.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="facebook_title" placeholder="" ng-model="nuevoLink.facebook_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<div class="row">
+										<h5>Facebook Username</h5>
+									</div>
+									<div class="row">
+										<div class="col-.5" style="text-align:right">
+											@
+										</div>
+										<div class="col">
+											<input type="text" name="linkmevica" placeholder="" ng-model="nuevoLink.facebook"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-.5"></div>
+										<div class="col-11">
+											<p style="font-size:xx-small">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Coloca el nombre de usuario de {{nuevoLink.facebook_title}}</p>
+										</div>
+									</div>
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.facebook = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='Facebook2'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Facebook.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="facebook_title" placeholder="" ng-model="nuevoLink.facebook2_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<div class="row">
+										<h5>Facebook Username 2</h5>
+									</div>
+									<div class="row">
+										<div class="col-.5" style="text-align:right">
+											@
+										</div>
+										<div class="col">
+											<input type="text" name="linkmevica" placeholder="" ng-model="nuevoLink.facebook2"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-.5"></div>
+										<div class="col-11">
+											<p style="font-size:xx-small">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Coloca el nombre de usuario de {{nuevoLink.facebook2_title}}</p>
+										</div>
+									</div>
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.facebook2 = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='Instagram'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Instagram.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="facebook_title" placeholder="" ng-model="nuevoLink.instagram_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<div class="row">
+										<h5>Instagram Username</h5>
+									</div>
+									<div class="row">
+										<div class="col-.5" style="text-align:right">
+											@
+										</div>
+										<div class="col">
+											<input type="text" name="linkmevica" placeholder="" ng-model="nuevoLink.instagram"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-.5"></div>
+										<div class="col-11">
+											<p style="font-size:xx-small">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Coloca el nombre de usuario de {{nuevoLink.instagram_title}}</p>
+										</div>
+									</div>
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.instagram = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='Instagram2'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Instagram.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="facebook_title" placeholder="" ng-model="nuevoLink.instagram2_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<div class="row">
+										<h5>Instagram Username 2</h5>
+									</div>
+									<div class="row">
+										<div class="col-.5" style="text-align:right">
+											@
+										</div>
+										<div class="col">
+											<input type="text" name="linkmevica" placeholder="" ng-model="nuevoLink.instagram2"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-.5"></div>
+										<div class="col-11">
+											<p style="font-size:xx-small">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Coloca el nombre de usuario de {{nuevoLink.instagram2_title}}</p>
+										</div>
+									</div>
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.instagram2 = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='Doctoralia'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Doctoralia.png" /></div>
+								<br />
+
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="facebook_title" placeholder="" ng-model="nuevoLink.doctoralia_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<h5>Escribe aquí tu Link Web (URL) de tu Página de Doctoralia</h5>
+									<input type="text" name="linkMevica" placeholder="Ej.- https://wwww.docoralia.mx/doctor/especialista/yucatan" ng-model="nuevoLink.doctoralia"
+										   onfocus="" required
+										   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink, false)">
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.doctoralia = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='Doctoralia2'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Doctoralia.png" /></div>
+								<br />
+
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="facebook_title" placeholder="" ng-model="nuevoLink.doctoralia2_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<h5>Escribe aquí tu Link Web (URL) de tu Página de Doctoralia 2</h5>
+									<input type="text" name="linkMevica" placeholder="Ej.- https://wwww.docoralia.mx/doctor/especialista/yucatan" ng-model="nuevoLink.doctoralia2"
+										   onfocus="" required
+										   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink, false)">
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.doctoralia2 = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='messenger'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Messenger.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="messenger_title" placeholder="" ng-model="nuevoLink.messenger_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<div class="row">
+										<h5>Messenger Username</h5>
+									</div>
+									<div class="row">
+										<div class="col-.5" style="text-align:right">
+											@
+										</div>
+										<div class="col">
+											<input type="text" name="linkmevica" placeholder="" ng-model="nuevoLink.messenger"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-.5"></div>
+										<div class="col-11">
+											<p style="font-size:xx-small">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Coloca el nombre de usuario de {{nuevoLink.messenger_title}}</p>
+										</div>
+									</div>
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.messenger = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='messenger2'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Messenger.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="messenger_title" placeholder="" ng-model="nuevoLink.messenger2_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<div class="row">
+										<h5>Messenger Username 2</h5>
+									</div>
+									<div class="row">
+										<div class="col-.5" style="text-align:right">
+											@
+										</div>
+										<div class="col">
+											<input type="text" name="linkmevica" placeholder="" ng-model="nuevoLink.messenger2"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-.5"></div>
+										<div class="col-11">
+											<p style="font-size:xx-small">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Coloca el nombre de usuario de {{nuevoLink.messenger2_title}}</p>
+										</div>
+									</div>
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.messenger2 = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='sms'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Mensaje.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="messenger_title" placeholder="" ng-model="nuevoLink.sms_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<h5>Número de  SMS</h5>
+									<div class="CodigoPais">
+										<div style="width:35%">
+											<select class="form-control ng-pristine ng-untouched" name="codigoladaTelefono" ng-model="nuevoLink.codigopais" ng-click="saveLink(nuevoLink , false)">
+												<option ng-repeat="pais in paises" value="{{pais.code}}">{{pais.code}}({{pais.name}})</option>
+											</select>
+										</div>
+										<div style="width:65%">
+											<input type="text" name="linksms" placeholder="" ng-model="nuevoLink.sms"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.sms = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='sms2'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Mensaje.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="messenger_title" placeholder="" ng-model="nuevoLink.sms2_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<h5>Número de  SMS</h5>
+									<div class="CodigoPais">
+										<div style="width:35%">
+											<select class="form-control ng-pristine ng-untouched" name="codigoladaTelefono" ng-model="nuevoLink.codigopais" ng-click="saveLink(nuevoLink , false)">
+												<option ng-repeat="pais in paises" value="{{pais.code}}">{{pais.code}}({{pais.name}})</option>
+											</select>
+										</div>
+										<div style="width:65%">
+											<input type="text" name="linksms" placeholder="" ng-model="nuevoLink.sms2"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.sms2 = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='Email'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Email.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="correo2_title" placeholder="" ng-model="nuevoLink.correo2_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<h4>Escribe tu E-Mail</h4>
+									<input type="text" name="linkfacebook" placeholder="Ej.- contacto@mevica.mx" ng-model="nuevoLink.correo2"
+										   onfocus="" required
+										   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.correo2 = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='Email2'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Email.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="correo2_title" placeholder="" ng-model="nuevoLink.correo3_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<h4>Escribe tu E-Mail 2</h4>
+									<input type="text" name="linkfacebook" placeholder="Ej.- contacto@mevica.mx" ng-model="nuevoLink.correo3"
+										   onfocus="" required
+										   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.correo3 = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='Youtube'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Youtube.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="Youtube_title" placeholder="" ng-model="nuevoLink.Youtube_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<h5>Escribe aquí tu Link Web (URL) de Youtube</h5>
+									<input type="text" name="Youtube" placeholder="Ej.- https://youtube.com/channel/Ucbf8Depw4ak2" ng-model="nuevoLink.Youtube"
+										   onfocus="" required
+										   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.Youtube = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='Youtube2'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Youtube.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="Youtube_title" placeholder="" ng-model="nuevoLink.Youtube2_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<h5>Escribe aquí tu Link Web (URL) de Youtube 2</h5>
+									<input type="text" name="Youtube" placeholder="Ej.- https://youtube.com/channel/Ucbf8Depw4ak2" ng-model="nuevoLink.Youtube2"
+										   onfocus="" required
+										   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.Youtube2 = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='Twitter'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Twitter.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="messenger_title" placeholder="" ng-model="nuevoLink.Twitter_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<div class="row">
+										<h5>Twitter Username</h5>
+									</div>
+									<div class="row">
+										<div class="col-.5" style="text-align:right">
+											@
+										</div>
+										<div class="col">
+											<input type="text" name="linkmevica" placeholder="" ng-model="nuevoLink.Twitter"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-.5"></div>
+										<div class="col-11">
+											<p style="font-size:xx-small">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Coloca el nombre de usuario de {{nuevoLink.Twitter_title}}</p>
+										</div>
+									</div>
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.Twitter = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='Twitter2'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Twitter.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="messenger_title" placeholder="" ng-model="nuevoLink.Twitter2_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<div class="row">
+										<h5>Twitter Username 2</h5>
+									</div>
+									<div class="row">
+										<div class="col-.5" style="text-align:right">
+											@
+										</div>
+										<div class="col">
+											<input type="text" name="linkmevica" placeholder="" ng-model="nuevoLink.Twitter2"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-.5"></div>
+										<div class="col-11">
+											<p style="font-size:xx-small">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Coloca el nombre de usuario de {{nuevoLink.Twitter2_title}}</p>
+										</div>
+									</div>
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.Twitter2 = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='Linkedin'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Linkedin.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="messenger_title" placeholder="" ng-model="nuevoLink.Linkedin_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+
+									<h5>Escribe aquí tu Link Web (URL) de tu perfil de Linked In</h5>
+									<input type="text" name="Linkedin" placeholder="Ej.- https://www.linkedin.com/in/usuario-871226176/" ng-model="nuevoLink.Linkedin"
+										   onfocus="" required
+										   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.Linkedin = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='Linkedin2'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Linkedin.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="messenger_title" placeholder="" ng-model="nuevoLink.Linkedin2_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+
+									<h5>Escribe aquí tu Link Web (URL) de tu perfil de Linked In 2</h5>
+									<input type="text" name="Linkedin" placeholder="Ej.- https://www.linkedin.com/in/usuario-871226176/" ng-model="nuevoLink.Linkedin2"
+										   onfocus="" required
+										   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.Linkedin2 = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='TikTok'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/TikTok.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="messenger_title" placeholder="" ng-model="nuevoLink.Tiktok_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<div class="row">
+										<h5>TikTok Username</h5>
+									</div>
+									<div class="row">
+										<div class="col-.5" style="text-align:right">
+											@
+										</div>
+										<div class="col">
+											<input type="text" name="linkmevica" placeholder="" ng-model="nuevoLink.Tiktok"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-.5"></div>
+										<div class="col-11">
+											<p style="font-size:xx-small">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Coloca el nombre de usuario de {{nuevoLink.Tiktok_title}}</p>
+										</div>
+									</div>
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.Tiktok = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='TikTok2'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/TikTok.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="messenger_title" placeholder="" ng-model="nuevoLink.Tiktok2_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<div class="row">
+										<h5>TikTok Username 2</h5>
+									</div>
+									<div class="row">
+										<div class="col-.5" style="text-align:right">
+											@
+										</div>
+										<div class="col">
+											<input type="text" name="linkmevica" placeholder="" ng-model="nuevoLink.Tiktok2"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-.5"></div>
+										<div class="col-11">
+											<p style="font-size:xx-small">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Coloca el nombre de usuario de {{nuevoLink.Tiktok2_title}}</p>
+										</div>
+									</div>
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.Tiktok2 = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='Telegram'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Telegram.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="messenger_title" placeholder="" ng-model="nuevoLink.Telegram_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<div class="row">
+										<h5>Telegram Username</h5>
+									</div>
+									<div class="row">
+										<div class="col-.5" style="text-align:right">
+											@
+										</div>
+										<div class="col">
+											<input type="text" name="linkmevica" placeholder="" ng-model="nuevoLink.Telegram"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-.5"></div>
+										<div class="col-11">
+											<p style="font-size:xx-small">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Coloca el nombre de usuario de {{nuevoLink.Telegram_title}}</p>
+										</div>
+									</div>
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.Telegram = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='Telegram2'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Telegram.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="messenger_title" placeholder="" ng-model="nuevoLink.Telegram2_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<div class="row">
+										<h5>Telegram Username 2</h5>
+									</div>
+									<div class="row">
+										<div class="col-.5" style="text-align:right">
+											@
+										</div>
+										<div class="col">
+											<input type="text" name="linkmevica" placeholder="" ng-model="nuevoLink.Telegram2"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-.5"></div>
+										<div class="col-11">
+											<p style="font-size:xx-small">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Coloca el nombre de usuario de {{nuevoLink.Telegram2_title}}</p>
+										</div>
+									</div>
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.Telegram2 = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='Paypal'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Paypal.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="messenger_title" placeholder="" ng-model="nuevoLink.Paypal_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<div class="row">
+										<h5>Paypal Username</h5>
+									</div>
+									<div class="row">
+										<div class="col-.5" style="text-align:right">
+											@
+										</div>
+										<div class="col">
+											<input type="text" name="linkmevica" placeholder="" ng-model="nuevoLink.Paypal"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-.5"></div>
+										<div class="col-11">
+											<p style="font-size:xx-small">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Coloca el nombre de usuario de {{nuevoLink.Paypal_title}}</p>
+										</div>
+									</div>
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.Paypal = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='Paypal2'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Paypal.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="messenger_title" placeholder="" ng-model="nuevoLink.Paypal2_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<div class="row">
+										<h5>Paypal Username 2</h5>
+									</div>
+									<div class="row">
+										<div class="col-.5" style="text-align:right">
+											@
+										</div>
+										<div class="col">
+											<input type="text" name="linkmevica" placeholder="" ng-model="nuevoLink.Paypal2"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-.5"></div>
+										<div class="col-11">
+											<p style="font-size:xx-small">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Coloca el nombre de usuario de {{nuevoLink.Paypal2_title}}</p>
+										</div>
+									</div>
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.Paypal2 = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='Mi Página Web'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/WEB.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="messenger_title" placeholder="" ng-model="nuevoLink.paginaWeb_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<h5>Link (URL) de tu Página Web</h5>
+									<input type="text" name="linkinstagram" placeholder="Ej.- https://www.mevica.mx" ng-model="nuevoLink.paginaWeb"
+										   onfocus="" required
+										   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+									<p style="font-size:xx-small">Ingresa la URL completa incluyendo https o http, ejemplo:https://www.mevica.mx </p>
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.paginaWeb = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='Mi Página Web2'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/WEB.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="messenger_title" placeholder="" ng-model="nuevoLink.paginaWeb2_title"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<h5>Link (URL) de tu Página Web 2</h5>
+									<input type="text" name="linkinstagram" placeholder="Ej.- https://www.mevica.mx" ng-model="nuevoLink.paginaWeb2"
+										   onfocus="" required
+										   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+									<p style="font-size:xx-small">Ingresa la URL completa incluyendo https o http, ejemplo:https://www.mevica.mx </p>
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.paginaWeb2 = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='Curriculum'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Curriculum.png" /></div>
+								<br />
+
+								<h4>Subir CV</h4>
+								<input type="file" cv-model="myCv" class="form-control" id="myFileFieldcv" />
+
+								<div class="row" align="center">
+									<div class="mt-10 col" align="center">
+										<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+									</div>
+									<div class="mt-10 col" align="center">
+										<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.cv = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+									</div>
+								</div>
+
+							</div>
+
+							<div class="mt-10" ng-if="red=='Archivo'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Documento.png" /></div>
+								<br />
+
+								<h4>Subir Archivo</h4>
+								<input type="file" archivo-model="myArchivo" class="form-control" id="myFileFieldarchivo" />
+
+								<div class="row" align="center">
+									<div class="mt-10 col" align="center">
+										<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+									</div>
+									<div class="mt-10 col" align="center">
+										<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.archivo = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='Link'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Link.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="messenger_title" placeholder="" ng-model="nuevoLink.customlink_tittle"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<h5>Link (URL) de tu Link</h5>
+									<input type="text" name="linkinstagram" placeholder="Ej.- https://www.mevica.mx" ng-model="nuevoLink.customlink"
+										   onfocus="" required
+										   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+									<p style="font-size:xx-small">Ingresa la URL completa incluyendo https o http, ejemplo:https://www.mevica.mx </p>
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.customlink = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='Link2'">
+								<div align="center"><img class="imagenDropdown" src="img/iconos/new/redes/Link.png" /></div>
+								<br />
+								<div class="container">
+									<div class="row" align="left">
+										<div class="col-2.5">
+											<h5>Nombre</h5>
+										</div>
+										<div class="col">
+											<input type="text" name="messenger_title" placeholder="" ng-model="nuevoLink.customlink2_tittle"
+												   onfocus="" required
+												   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-2.5">
+											<h5>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+										</div>
+										<div class="col">
+											<p style="font-size:xx-small">Click en el texto para modificar</p>
+										</div>
+									</div>
+									<h5>Link (URL) de tu Link</h5>
+									<input type="text" name="linkinstagram" placeholder="Ej.- https://www.mevica.mx" ng-model="nuevoLink.customlink2"
+										   onfocus="" required
+										   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+									<p style="font-size:xx-small">Ingresa la URL completa incluyendo https o http, ejemplo:https://www.mevica.mx </p>
+
+									<div class="row" align="center">
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+										<div class="mt-10 col" align="center">
+											<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.customlink2 = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mt-10" ng-if="red=='Mevica'">
+
+								<h5>Link Mevica</h5>
+								<input type="text" name="linkMevica" placeholder="" ng-model="nuevoLink.linkMevica"
+									   onfocus="" required
+									   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+
+								<div class="row" align="center">
+									<div class="mt-10 col" align="center">
+										<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalRed(red) ">Guardar<span class="lnr lnr-arrow-right"></span></a>
+									</div>
+									<div class="mt-10 col" align="center">
+										<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="nuevoLink.linkMevica = '' ; saveLink(nuevoLink , false) ; CloseModalRed(red)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+			</div>
+
+		</div>
+
+		<div id="myModalUbicacion1" class="modal">
+			<div class="modal-content" align="left">
+				<!-- The Close Button -->
+				<span style="color: black;" class="close" data-dismiss="modal" align="right">&times;</span>
+				<br />
+				<h5 style="		color:#09023B !important">Ubicación de Trabajo</h5>
+				<br />
+				<div class="mt-10">
+					<h5>Nombre del lugar</h5>
+					<input type="text" name="ubicacion1" placeholder="" ng-model="nuevoLink.ubicacion1title"
+						   onfocus="" required
+						   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+
+				</div>
+				<br />
+				<div class="mt-10">
+					<h5>Dirección</h5>
+					<input type="text" name="ubicacion1direccion" placeholder="Ej.- calle 13 x 48 y 56 #570" ng-model="nuevoLink.ubicacion1direccion"
+						   onfocus="" required
+						   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+
+				</div>
+				<br />
+				<div class="mt-10">
+					<h5 style="display:inline">Link Google Maps </h5><a style="margin-bottom: 0.5rem; font-size:1.3rem; line-height: 1.2;" href="https://www.google.com/maps/" target="_blank">Abrir Maps</a>
+					<input type="text" name="ubicacion1" placeholder="Ej.-https://goo.gl/maps/TVipVH5xuRkaDFWh8 " ng-model="nuevoLink.ubicacion1"
+						   onfocus="" required
+						   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+
+
+					<div id="map"></div>
+
+				</div>
+				<br />
+
+				<!--<div class="mt-10">
+					<h5>24 Horas</h5>
+					<label><input type="checkbox" id="cbox1" value="first_checkbox" ng-model="nuevoLink.horasubicacion1" ng-checked="nuevoLink.horasubicacion1 == 'true'" ng-true-value="true" ng-false-value="false" ng-change="saveLink(nuevoLink , false)" ng-blur="saveLink(nuevoLink , false)"> 24 Horas</label>
+				</div>-->
+				<div class="mt-10">
+					<h4>Horarios</h4>
+					<textarea class="single-textarea form-control ng-pristine ng-untouched" name="horarios3" placeholder="Ej.- Lunes a Viernes de 9:00 +15 hrs. Sábados de 9:00 -14 hrs" ng-model="nuevoLink.horarios" ng-blur="saveLink(nuevoLink , false)"></textarea>
+				</div>
+				<br />
+				<h5 class="fa fa-plus-circle" aria-hidden="true" ng-click="showtelsubi1 = !showtelsubi1"><span style="font-family:sans-serif"> Agregar Telefono / Whatsapp</span></h5>
+
+				<div ng-show="showtelsubi1">
+
+					<div class="mt-10">
+						<h5>Telefono (opcional)</h5>
+						<div class="CodigoPais">
+							<div style="width:20%">
+								<select class="form-control ng-pristine ng-untouched" name="codigoladaTelefono" ng-model="nuevoLink.codigopais" ng-click="saveLink(nuevoLink , false)">
+									<option ng-repeat="pais in paises" value="{{pais.code}}">{{pais.code}}({{pais.name}})</option>
+								</select>
+							</div>
+							<div style="width:60%">
+								<input type="text" name="telubicacion1" placeholder="" ng-model="nuevoLink.telubicacion1"
+									   onfocus="" required
+									   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+							</div>
+							<div style="width:20%">
+								<input type="text" name="telubicacion1ext" placeholder="ext." ng-model="nuevoLink.telubicacion1ext"
+									   onfocus="" required
+									   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+							</div>
+						</div>
+					</div>
+					<br />
+					<div class="mt-10">
+						<h5>Telefono 2 (opcional)</h5>
+						<div class="CodigoPais">
+							<div style="width:20%">
+								<select class="form-control ng-pristine ng-untouched" name="codigoladaTelefono" ng-model="nuevoLink.codigopais" ng-click="saveLink(nuevoLink , false)">
+									<option ng-repeat="pais in paises" value="{{pais.code}}">{{pais.code}}({{pais.name}})</option>
+								</select>
+							</div>
+							<div style="width:60%">
+								<input type="text" name="tel2ubicacion1" placeholder="" ng-model="nuevoLink.tel2ubicacion1"
+									   onfocus="" required
+									   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+							</div>
+							<div style="width:20%">
+								<input type="text" name="telubicacion1ext" placeholder="ext." ng-model="nuevoLink.tel2ubicacion1ext"
+									   onfocus="" required
+									   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+							</div>
+						</div>
+					</div>
+					<br />
+					<div class="mt-10">
+						<h5>Whatsapp (opcional)</h5>
+						<div class="CodigoPais">
+							<div style="width:35%">
+								<select class="form-control ng-pristine ng-untouched" name="codigoladaTelefono" ng-model="nuevoLink.codigopais" ng-click="saveLink(nuevoLink , false)">
+									<option ng-repeat="pais in paises" value="{{pais.code}}">{{pais.code}}({{pais.name}})</option>
+								</select>
+							</div>
+							<div style="width:65%">
+								<input type="text" name="tel2ubicacion1" placeholder="" ng-model="nuevoLink.whatsubicacion1"
+									   onfocus="" required
+									   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+							</div>
+						</div>
+
+
+					</div>
+					<br />
+
+				</div>
+
+				<br />
+				<div class="row" align="center">
+					<div class="mt-10 col" align="center">
+						<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalUbicacion(1) ">Aceptar<span class="lnr lnr-arrow-right"></span></a>
+					</div>
+					<div class="mt-10 col" align="center">
+						<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="CleanUbicacion1(nuevoLink);CloseModalUbicacion(1);saveLink(nuevoLink, true)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div id="myModalUbicacion2" class="modal">
+			<div class="modal-content" align="left">
+				<!-- The Close Button -->
+				<span style="color: black;" class="close" data-dismiss="modal" align="right">&times;</span>
+				<br />
+				<h5 style="		color:#09023B !important">Ubicación de Trabajo</h5>
+				<br />
+
+				<div class="mt-10">
+					<h5>Nombre del lugar</h5>
+					<input type="text" name="ubicacion2title" placeholder="" ng-model="nuevoLink.ubicacion2title"
+						   onfocus="" required
+						   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+
+				</div>
+				<br />
+				<div class="mt-10">
+					<h5>Direccion</h5>
+					<input type="text" name="ubicacion2direccion" placeholder="Ej.- calle 13 x 48 y 56 #570" ng-model="nuevoLink.ubicacion2direccion"
+						   onfocus="" required
+						   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+
+				</div>
+				<br />
+				<div class="mt-10">
+					<h5 style="display:inline">Link Google Maps </h5><a style="margin-bottom: 0.5rem; font-size:1.3rem; line-height: 1.2;" href="https://www.google.com/maps/" target="_blank">Abrir Maps</a>
+					<input type="text" name="ubicacion2" placeholder="Ej.-https://goo.gl/maps/TVipVH5xuRkaDFWh8" ng-model="nuevoLink.ubicacion2"
+						   onfocus="" required
+						   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+
+					<div id="map2"></div>
+				</div>
+
+				<br />
+
+				<div class="mt-10">
+					<h5>24 Horas</h5>
+					<label><input type="checkbox" id="cbox2" value="first_checkbox" ng-model="nuevoLink.horasubicacion2" ng-checked="nuevoLink.horasubicacion2 == 'true'" ng-true-value="true" ng-false-value="false" ng-change="saveLink(nuevoLink , false)" ng-blur="saveLink(nuevoLink , false)"> 24 Horas</label>
+				</div>
+
+				<div class="mt-10">
+					<h5>Horarios</h5>
+					<textarea class="single-textarea form-control ng-pristine ng-untouched" name="horarios3" placeholder="Ej.- Lunes a Viernes de 9:00 +15 hrs. Sábados de 9:00 -14 hrs" ng-model="nuevoLink.horarios2" ng-blur="saveLink(nuevoLink , false)"></textarea>
+
+				</div>
+
+				<br />
+
+				<h5 class="fa fa-plus-circle" aria-hidden="true" ng-click="showtelsubi2 = !showtelsubi2"><span style="font-family:sans-serif"> Agregar Telefono / Whatsapp</span></h5>
+
+				<div ng-show="showtelsubi2">
+
+					<div class="mt-10">
+						<h5>Telefono (opcional)</h5>
+						<div class="CodigoPais">
+							<div style="width:20%">
+								<select class="form-control ng-pristine ng-untouched" name="codigoladaTelefono" ng-model="nuevoLink.codigopais" ng-click="saveLink(nuevoLink , false)">
+									<option ng-repeat="pais in paises" value="{{pais.code}}">{{pais.code}}({{pais.name}})</option>
+								</select>
+							</div>
+							<div style="width:60%">
+								<input type="text" name="telubicacion2" placeholder="" ng-model="nuevoLink.telubicacion2"
+									   onfocus="" required
+									   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+							</div>
+							<div style="width:20%">
+								<input type="text" name="telubicacion1ext" placeholder="ext." ng-model="nuevoLink.telubicacion2ext"
+									   onfocus="" required
+									   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+							</div>
+						</div>
+
+
+					</div>
+					<br />
+					<div class="mt-10">
+						<h5>Telefono 2 (opcional)</h5>
+						<div class="CodigoPais">
+							<div style="width:20%">
+								<select class="form-control ng-pristine ng-untouched" name="codigoladaTelefono" ng-model="nuevoLink.codigopais" ng-click="saveLink(nuevoLink , false)">
+									<option ng-repeat="pais in paises" value="{{pais.code}}">{{pais.code}}({{pais.name}})</option>
+								</select>
+							</div>
+							<div style="width:60%">
+								<input type="text" name="tel2ubicacion2" placeholder="" ng-model="nuevoLink.tel2ubicacion2"
+									   onfocus="" required
+									   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+							</div>
+							<div style="width:20%">
+								<input type="text" name="telubicacion1ext" placeholder="ext." ng-model="nuevoLink.tel2ubicacion2ext"
+									   onfocus="" required
+									   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+							</div>
+						</div>
+
+
+					</div>
+					<br />
+					<div class="mt-10">
+						<h5>Whatsapp (opcional)</h5>
+						<div class="CodigoPais">
+							<div style="width:35%">
+								<select class="form-control ng-pristine ng-untouched" name="codigoladaTelefono" ng-model="nuevoLink.codigopais" ng-click="saveLink(nuevoLink , false)">
+									<option ng-repeat="pais in paises" value="{{pais.code}}">{{pais.code}}({{pais.name}})</option>
+								</select>
+							</div>
+							<div style="width:65%">
+								<input type="text" name="whatsubicacion2" placeholder="" ng-model="nuevoLink.whatsubicacion2"
+									   onfocus="" required
+									   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+							</div>
+						</div>
+
+
+					</div>
+
+				</div>
+
+				<br />
+				<div class="row" align="center">
+					<div class="mt-10 col" align="center">
+						<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalUbicacion(2) ">Aceptar<span class="lnr lnr-arrow-right"></span></a>
+					</div>
+					<div class="mt-10 col" align="center">
+						<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="CleanUbicacion2(nuevoLink);CloseModalUbicacion(2);saveLink(nuevoLink, true)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+					</div>
+				</div>
+
+			</div>
+		</div>
+
+		<div id="myModalUbicacion3" class="modal">
+			<div class="modal-content" align="left">
+				<!-- The Close Button -->
+				<span style="color: black;" class="close" data-dismiss="modal" align="right">&times;</span>
+				<br />
+				<h5 style="		color:#09023B !important">Ubicación de Trabajo </h5>
+				<br />
+				<div class="mt-10">
+					<h5>Nombre del lugar</h5>
+					<input type="text" name="ubicacion3title" placeholder="" ng-model="nuevoLink.ubicacion3title"
+						   onfocus="" required
+						   class="single-input form-control ng-pristine ng-untouched">
+
+				</div>
+				<br />
+
+				<div class="mt-10">
+					<h5>Dirección</h5>
+					<input type="text" name="ubicacion3direccion" placeholder="Ej.- calle 13 x 48 y 56 #570" ng-model="nuevoLink.ubicacion3direccion"
+						   onfocus="" required
+						   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+
+				</div>
+				<br />
+				<div class="mt-10">
+					<h5 style="display:inline">Link Google Maps </h5><a style="margin-bottom: 0.5rem; font-size:1.3rem; line-height: 1.2;" href="https://www.google.com/maps/" target="_blank">Abrir Maps</a>
+					<input type="text" name="ubicacion3" placeholder="Ej.-https://goo.gl/maps/TVipVH5xuRkaDFWh8 " ng-model="nuevoLink.ubicacion3"
+						   onfocus="" required
+						   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+					<div id="map3"></div>
+				</div>
+				<br />
+				<div class="mt-10">
+					<h5>24 Horas</h5>
+					<label><input type="checkbox" id="cbox3" value="first_checkbox" ng-model="nuevoLink.horasubicacion3" ng-checked="nuevoLink.horasubicacion3 == 'true'" ng-true-value="true" ng-false-value="false" ng-change="saveLink(nuevoLink , false)" ng-blur="saveLink(nuevoLink , false)"> 24 Horas</label>
+				</div>
+				<div class="mt-10">
+					<h5>Horarios</h5>
+					<textarea class="single-textarea form-control ng-pristine ng-untouched" name="horarios3" placeholder="Ej.- Lunes a Viernes de 9:00 +15 hrs. Sábados de 9:00 -14 hrs" ng-model="nuevoLink.horarios3" ng-blur="saveLink(nuevoLink , false)"></textarea>
+				</div>
+				<br />
+
+				<h5 class="fa fa-plus-circle" aria-hidden="true" ng-click="showtelsubi3 = !showtelsubi3"><span style="font-family:sans-serif"> Agregar Telefono / Whatsapp</span></h5>
+
+				<div ng-show="showtelsubi3">
+					<div class="mt-10">
+						<h5>Telefono (opcional)</h5>
+						<div class="CodigoPais">
+							<div style="width:20%">
+								<select class="form-control ng-pristine ng-untouched" name="codigoladaTelefono" ng-model="nuevoLink.codigopais" ng-click="saveLink(nuevoLink , false)">
+									<option ng-repeat="pais in paises" value="{{pais.code}}">{{pais.code}}({{pais.name}})</option>
+								</select>
+							</div>
+							<div style="width:60%">
+								<input type="text" name="telubicacion3" placeholder="" ng-model="nuevoLink.telubicacion3"
+									   onfocus="" required
+									   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+							</div>
+							<div style="width:20%">
+								<input type="text" name="telubicacion1ext" placeholder="ext." ng-model="nuevoLink.telubicacion3ext"
+									   onfocus="" required
+									   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+							</div>
+						</div>
+					</div>
+					<br />
+					<br />
+					<div class="mt-10">
+						<h5>Telefono 2 (opcional)</h5>
+						<div class="CodigoPais">
+							<div style="width:20%">
+								<select class="form-control ng-pristine ng-untouched" name="codigoladaTelefono" ng-model="nuevoLink.codigopais" ng-click="saveLink(nuevoLink , false)">
+									<option ng-repeat="pais in paises" value="{{pais.code}}">{{pais.code}}({{pais.name}})</option>
+								</select>
+							</div>
+							<div style="width:60%">
+								<input type="text" name="tel2ubicacion3" placeholder="" ng-model="nuevoLink.tel2ubicacion3"
+									   onfocus="" required
+									   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+							</div>
+							<div style="width:20%">
+								<input type="text" name="telubicacion1ext" placeholder="ext." ng-model="nuevoLink.tel3ubicacion2ext"
+									   onfocus="" required
+									   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+							</div>
+						</div>
+					</div>
+					<br />
+					<div class="mt-10">
+						<h5>Whatsapp (opcional)</h5>
+						<div class="CodigoPais">
+							<div style="width:35%">
+								<select class="form-control ng-pristine ng-untouched" name="codigoladaTelefono" ng-model="nuevoLink.codigopais" ng-click="saveLink(nuevoLink , false)">
+									<option ng-repeat="pais in paises" value="{{pais.code}}">{{pais.code}}({{pais.name}})</option>
+								</select>
+							</div>
+							<div style="width:65%">
+								<input type="text" name="whatsubicacion3" placeholder="" ng-model="nuevoLink.whatsubicacion3"
+									   onfocus="" required
+									   class="single-input form-control ng-pristine ng-untouched" ng-blur="saveLink(nuevoLink , false)">
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<br />
+				<div class="row" align="center">
+					<div class="mt-10 col" align="center">
+						<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="CloseModalUbicacion(3) ">Aceptar<span class="lnr lnr-arrow-right"></span></a>
+					</div>
+					<div class="mt-10 col" align="center">
+						<a href="#" class="genric-btn danger circle arrow medium" style="font-size:18px" ng-click="CleanUbicacion3(nuevoLink);CloseModalUbicacion(3);saveLink(nuevoLink, true)">Eliminar<span class="lnr lnr-arrow-right"></span></a>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div id="myModalIniciarSesion" class="modal">
+			<div class="modal-content" align="center">
+				<!-- The Close Button-->
+				<span style="color: black;" class="close" data-dismiss="modal">&times;</span>
+
+				<div>
+					<img src="img/iconos/new/logos/Logo_SmartCard_Azul.png" />
+				</div>
+				<br />
+				<h1 style="		color:#09023B !important">Welcome!</h1>
+				<br />
+				<div class="mt-10" align="left">
+					<h4>Usuario (Correo)</h4>
+					<input type="text" name="usuario" placeholder="" ng-model="usuario"
+						   onfocus="" required
+						   class="single-input" STYLE="background-color: #e1dfdf;">
+
+				</div>
+				<br />
+				<div class="mt-10" align="left">
+					<h4>Password</h4>
+					<input type="password" name="password" placeholder="" ng-model="password"
+						   onfocus="" required
+						   class="single-input" STYLE="background-color: #e1dfdf;">
+
+				</div>
+				<br />
+				<div class="mt-10" align="center">
+					<a href="#" class="genric-btn success circle arrow medium" style="font-size:18px" ng-click="loginperfil(usuario,password)">Iniciar Sesion<span class="lnr lnr-arrow-right"></span></a>
+				</div>
+				<div class="mt-10" id="outputinicio"></div>
+				<div class="mt-10" align="center">
+					<a href="">¿Olvidaste tu contraseña?</a>
+				</div>
+				<div class="mt-10" align="center">
+					<div class="col-12 separador"> </div>
+				</div>
+				<div class="mt-10" align="center" ng-if="!isactivado">
+
+					<div class="mt-10" align="center">
+						<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="OpenModalActivarPerfil()">Activa tu perfil<span class="lnr lnr-arrow-right"></span></a>
+					</div>
+				</div>
+			</div>
+			<!-- Modal Content (The Image)
+			<img class="modal-content" id="img01" ng-src="{{imageModal}}" style="max-height:100vh; width:auto;"> -->
+			<!-- Modal Caption (Image Text) -->
+		</div>
+
+		<div id="myModalActivarPerfil" class="modal">
+			<div class="modal-content" align="center">
+				<!-- The Close Button
+				<span style="color: black;" class="close" data-dismiss="modal">&times;</span> -->
+				<div>
+					<img src="img/iconos/new/logos/Logo_SmartCard_Azul.png" />
+				</div>
+				<br />
+				<h1 style="		color:#09023B !important">
+					Crea tu Cuenta!
+					<
+				</h1>
+				a!
+				<
+				<br />
+				<br />
+				<div class="mt-10" align="left">
+					<h4>Usuario (Correo)</h4>
+					<input type="text" name="usuario" placeholder="" ng-model="usuario"
+						   onfocus="" required
+						   class="single-input" STYLE="background-color: #e1dfdf;">
+
+				</div>
+				<br />
+				<div class="mt-10" align="left">
+					<h4>Contraseña</h4>
+					<input type="password" name="password" placeholder="" ng-model="password"
+						   onfocus="" required
+						   class="single-input" STYLE="background-color: #e1dfdf;">
+				</div>
+				<br />
+				<div class="mt-10" align="left">
+					<h4>Confirma tu contraseña</h4>
+					<input type="password" name="password" placeholder="" ng-model="password2"
+						   onfocus="" required
+						   class="single-input" STYLE="background-color: #e1dfdf;">
+				</div>
+				<br />
+				<div class="mt-10" align="left">
+					<h4>Código activación</h4>
+					<input type="text" name="usuario" placeholder="" ng-model="codigo"
+						   onfocus="" required
+						   class="single-input" STYLE="background-color: #e1dfdf;">
+
+				</div>
+				<br />
+				<div class="mt-10" align="center">
+
+					<div class="mt-10" align="center">
+						<a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="activateperfil(codigo,usuario,password, password2)">Activa tu perfil<span class="lnr lnr-arrow-right"></span></a>
+					</div>
+				</div>
+				<div id="output"></div>
+			</div>
+		</div>
+	</section>
+	<!-- End Align Area -->
+	<!-- footer start -->
+	<footer class="footer">
+		<div class="footer_top">
+			<div class="container">
+				<div class="row">
+					<div class="col-xl-12">
+						<div class="section_title text-center wow fadeInUp">
+
+							<div class="socail_links">
+								<ul>
+									<li>
+										<a href="https://wa.me/5219991274537" target="_blank">
+											<i class="fa fa-whatsapp"></i>
+										</a>
+									</li>
+									<li>
+										<a href="https://www.facebook.com/mevicaapp/" target="_blank">
+											<i class="ti-facebook"></i>
+										</a>
+									</li>
+									<li>
+										<a href="https://www.instagram.com/mevica.app/?hl=es-la" target="_blank">
+											<i class="fa fa-instagram"></i>
+										</a>
+									</li>
+									<li>
+										<a href="https://www.youtube.com/channel/UCbf8Depw4ak2_VBLRjI8eyQ" target="_blank">
+											<i class="ti-youtube"></i>
+										</a>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
+	<!--/ footer end  -->
+	<!-- JS here -->
+	<script src="js/vendor/modernizr-3.5.0.min.js"></script>
+	<!--<script src="js/vendor/jquery-1.12.4.min.js"></script>-->
+	<script src="js/popper.min.js"></script>
+	<script src="js/bootstrap.min.js"></script>
+	<script src="js/owl.carousel.min.js"></script>
+	<script src="js/isotope.pkgd.min.js"></script>
+	<script src="js/ajax-form.js"></script>
+	<script src="js/waypoints.min.js"></script>
+	<script src="js/jquery.counterup.min.js"></script>
+	<script src="js/imagesloaded.pkgd.min.js"></script>
+	<script src="js/scrollIt.js"></script>
+	<script src="js/jquery.scrollUp.min.js"></script>
+	<script src="js/wow.min.js"></script>
+	<script src="js/nice-select.min.js"></script>
+	<script src="js/jquery.slicknav.min.js"></script>
+	<script src="js/jquery.magnific-popup.min.js"></script>
+	<script src="js/plugins.js"></script>
+	<script src="js/gijgo.min.js"></script>
+
+	<!--contact js-->
+	<script src="js/contact.js"></script>
+	<script src="js/jquery.ajaxchimp.min.js"></script>
+	<script src="js/jquery.form.js"></script>
+	<script src="js/jquery.validate.min.js"></script>
+	<script src="js/mail-script.js"></script>
+
+	<script src="js/qrcode.js"></script>
+	<script src="js/main.js"></script>
+
+	<script>
+		//Get the button
+		var mybutton = document.getElementById("myBtnwhats");
+
+		// When the user scrolls down 20px from the top of the document, show the button
+		window.onscroll = function () { scrollFunction() };
+
+		function scrollFunction() {
+			if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+				mybutton.style.display = "block";
+			} else {
+				mybutton.style.display = "none";
+			}
+		}
+
+		// When the user clicks on the button, scroll to the top of the document
+		function topFunction() {
+			//document.body.scrollTop = 0;
+			//document.documentElement.scrollTop = 0;
+		}
+	</script>
+	<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCdpuv5glKvlGwHRoAw&callback=initMap&v=weekly"
+			defer></script>
+
+
+	<script>
+        $(ModalImgPicker).on('hidden.bs.modal', function () {
+            location.reload();
+		})
+
+        $(ModalImgPicker).on('show.bs.modal', function (e) {
+
+			const iframe = document.getElementById('image-picker-iframe');
+
+            if (iframe) {
+                iframe.contentWindow?.document?.getElementById('image-picker-change-input')?.addEventListener('change2', () => {
+                    $(ModalImgPicker).modal('hide');
+                })
+            }
+            
+            if (!iframe) return
+			iframe.contentWindow?.document?.getElementById('image-picker-file-input')?.click()
+
+		});
+
+	</script>
+
+	
+
+</body>
+</html>

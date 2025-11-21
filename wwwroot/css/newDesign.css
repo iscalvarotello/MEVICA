@@ -1,0 +1,318 @@
+﻿.myubicacion {
+	background-image: url(../img//iconos/new/FranjaAzul.png);
+	background-repeat: repeat;
+	background-size: contain;
+	border: 0px solid gray;
+	width: 100%;
+	height: 100%;
+	background-size: 100% 100%;
+	color: white;
+	text-align: left;
+}
+
+.myservicio {
+	background-size: contain;
+	border: 0px solid gray;
+	width: 100%;
+	height: 100%;
+	background-size: 100% 100%;
+	color: #0C1E7F;
+	text-align: right;
+}
+
+.separadorCollapsable {
+	width: 100%;
+	height: 100%;
+	color: transparent;
+	background-color: #0099CC;	
+	margin: 10px,10px,10px,0px;
+	font-size: 1rem;
+	line-height: 1;
+	height: 10px;
+	border-radius:3px;
+}
+
+.myservicioPanel {
+	background-size: contain;
+	width: 100%;
+	height: 100%;
+	background-size: 100% 100%;
+	color: gray;
+	text-align: left;
+	/* background-color: #333399; */
+	background-color: #D6E5FA;	
+	border-radius:30px;
+	margin-bottom;10px;
+}
+
+.btn.btn-primary2{
+	background-color: #3399FF;
+	color: white !important;
+	width: 100%;
+	height: 100%;
+	background-size: 100% 100%;
+	color: white !important;
+	text-align: center;
+	background-color: #3399FF;	
+	border-radius:30px;
+	margin:10px,10px,0px,0px;
+	border-radius: 20px !important; 
+}
+
+.btn.btn-primary3{
+	background-color: #3399FF;
+	color: white !important;
+	width: 100%;
+	height: 2.0rem;
+	text-align: center;
+	background-color: #3399FF;	
+	border-radius: 10px !important; 
+	font-size: .75rem;
+	line-height: 1;
+}
+
+#left {
+    float:left;
+    width:100px;
+    height: 20px;
+    background: #ff0000;
+}
+
+.card-header:first-child[aria-expanded="true"]{
+  	background-color: #333399;
+	color:white;
+}
+
+.img-perfil {
+	width: 240px;
+	height: 240px;
+	background-image: url(http://i.stack.imgur.com/2OrtT.jpg);
+	background-size: contain;
+	background-repeat: no-repeat;
+	background-position: 50% 50%;
+	border-radius: 200px;
+	border: 5px solid white;
+	margin-top: -0.2rem;
+}
+
+.carousel-indicators {
+	bottom:-30px !important;
+}
+.myindicators {
+	background-color: gray !important;
+}
+
+.headerFranja {
+	background-image: url(../img/iconos/FranjaNombresmall.png);
+	background-repeat: repeat;
+	background-size: contain;
+	border: 0px solid gray;
+	width: 100%;
+	height: 40px;
+	background-size: 100% 100%;
+	color: white;
+	text-align: left;
+}
+
+.headerPortada {
+	/*background-image: url(../temp/link/portadaperfillink1.jpg);*/
+	background-repeat: repeat;
+	background-size: contain;
+	border: 0px solid gray;
+	height: 165px;
+	background-size: 100% 100%;
+	color: white;
+	text-align: left;
+	margin: 15px;
+	margin-bottom: 10px;
+	border-radius: 20px;
+	filter: drop-shadow(8px 8px 10px gray);
+}
+
+.imagenPerfilfinal {
+	filter: drop-shadow(8px 8px 10px gray);
+}
+
+.separador {
+	background-image: url(../img//iconos/new/LineaAzul.png);
+	background-repeat: repeat;
+	background-size: contain;
+	border: 0px solid gray;
+	width: 80%;
+	height: 15px;
+	background-size: 100% 100%;
+	color: white;
+	text-align: left;
+}
+
+.divIconUbicacion {
+	padding-left: 10px;
+	padding-right: 10px;
+}
+
+.containerNDesing {
+	width: 100%;
+	padding-right: 2px;
+	padding-left: 2px;
+	margin-right: 0;
+	margin-left: 0;
+	margin-top: 0px;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+	/* line 6, ../../Arafath/CL/CL October/214. App Landing Page/HTML/scss/_footer.scss */
+	.footerperfil .footer_topperfil {
+		padding-top: 30px;
+		padding-bottom: 10px;
+	}
+}
+
+@media (max-width: 767px) {
+	/* line 18, ../../Arafath/CL/CL October/214. App Landing Page/HTML/scss/_footer.scss */
+	.footerperfil .footer_topperfil .footer_widget {
+		margin-bottom: 10px;
+	}
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+	/* line 18, ../../Arafath/CL/CL October/214. App Landing Page/HTML/scss/_footer.scss */
+	.footerperfil .footer_topperfil .footer_widget {
+		margin-bottom: 30px;
+	}
+}
+
+/* line 25, ../../Arafath/CL/CL October/214. App Landing Page/HTML/scss/_footer.scss */
+.footerperfil .footer_topperfil .footer_widget .footer_title {
+	font-size: 22px;
+	font-weight: 400;
+	color: #fff;
+	text-transform: capitalize;
+	margin-bottom: 40px;
+}
+
+@media (max-width: 767px) {
+	/* line 25, ../../Arafath/CL/CL October/214. App Landing Page/HTML/scss/_footer.scss */
+	.footerperfil .footer_topperfil .footer_widget .footer_title {
+		margin-bottom: 20px;
+	}
+}
+
+/* line 35, ../../Arafath/CL/CL October/214. App Landing Page/HTML/scss/_footer.scss */
+.footerperfil .footer_topperfil .footer_widget .footer_logo {
+	font-size: 22px;
+	font-weight: 400;
+	color: #fff;
+	text-transform: capitalize;
+	margin-bottom: 40px;
+}
+
+@media (max-width: 767px) {
+	/* line 35, ../../Arafath/CL/CL October/214. App Landing Page/HTML/scss/_footer.scss */
+	.footerperfil .footer_topperfil .footer_widget .footer_logo {
+		margin-bottom: 20px;
+	}
+}
+
+/* line 45, ../../Arafath/CL/CL October/214. App Landing Page/HTML/scss/_footer.scss */
+.footerperfil .footer_topperfil .footer_widget p {
+	color: #C7C7C7;
+}
+
+	/* line 48, ../../Arafath/CL/CL October/214. App Landing Page/HTML/scss/_footer.scss */
+	.footerperfil .footer_topperfil .footer_widget p.footer_text {
+		font-size: 16px;
+		color: #B2B2B2;
+		margin-bottom: 23px;
+		font-weight: 400;
+		line-height: 28px;
+	}
+
+		/* line 54, ../../Arafath/CL/CL October/214. App Landing Page/HTML/scss/_footer.scss */
+		.footerperfil .footer_topperfil .footer_widget p.footer_text a.domain {
+			color: #B2B2B2;
+			font-weight: 400;
+		}
+
+			/* line 57, ../../Arafath/CL/CL October/214. App Landing Page/HTML/scss/_footer.scss */
+			.footerperfil .footer_topperfil .footer_widget p.footer_text a.domain:hover {
+				color: #5DB2FF;
+				border-bottom: 1px solid #5DB2FF;
+			}
+
+		/* line 63, ../../Arafath/CL/CL October/214. App Landing Page/HTML/scss/_footer.scss */
+		.footerperfil .footer_topperfil .footer_widget p.footer_text.doanar a {
+			font-weight: 500;
+			color: #B2B2B2;
+		}
+
+			/* line 67, ../../Arafath/CL/CL October/214. App Landing Page/HTML/scss/_footer.scss */
+			.footerperfil .footer_topperfil .footer_widget p.footer_text.doanar a:hover {
+				color: #5DB2FF;
+				border-bottom: 1px solid #5DB2FF;
+			}
+
+			/* line 71, ../../Arafath/CL/CL October/214. App Landing Page/HTML/scss/_footer.scss */
+			.footerperfil .footer_topperfil .footer_widget p.footer_text.doanar a.first {
+				margin-bottom: 10px;
+			}
+
+/* line 79, ../../Arafath/CL/CL October/214. App Landing Page/HTML/scss/_footer.scss */
+.footerperfil .footer_topperfil .footer_widget ul li {
+	color: #C7C7C7;
+	font-size: 13px;
+	line-height: 42px;
+}
+
+	/* line 83, ../../Arafath/CL/CL October/214. App Landing Page/HTML/scss/_footer.scss */
+	.footerperfil .footer_topperfil .footer_widget ul li a {
+		color: #C7C7C7;
+	}
+
+		/* line 85, ../../Arafath/CL/CL October/214. App Landing Page/HTML/scss/_footer.scss */
+		.footerperfil .footer_topperfil .footer_widget ul li a:hover {
+			color: #5DB2FF;
+		}
+
+/* line 91, ../../Arafath/CL/CL October/214. App Landing Page/HTML/scss/_footer.scss */
+.footerperfil .footer_topperfil .footer_widget .newsletter_form {
+	position: relative;
+	margin-bottom: 20px;
+}
+
+	/* line 94, ../../Arafath/CL/CL October/214. App Landing Page/HTML/scss/_footer.scss */
+	.footerperfil .footer_topperfil .footer_widget .newsletter_form input {
+		width: 100%;
+		height: 45px;
+		background: #fff;
+		padding-left: 20px;
+		font-size: 16px;
+		color: #000;
+		border: none;
+	}
+
+		/* line 102, ../../Arafath/CL/CL October/214. App Landing Page/HTML/scss/_footer.scss */
+		.footerperfil .footer_topperfil .footer_widget .newsletter_form input::placeholder {
+			font-size: 16px;
+			color: #919191;
+		}
+
+	/* line 107, ../../Arafath/CL/CL October/214. App Landing Page/HTML/scss/_footer.scss */
+	.footerperfil .footer_topperfil .footer_widget .newsletter_form button {
+		position: absolute;
+		top: 0;
+		right: 0;
+		height: 100%;
+		border: none;
+		font-size: 14px;
+		color: #fff;
+		background: #5DB2FF;
+		padding: 10px;
+		padding: 0 22px;
+		cursor: pointer;
+	}
+
+/* line 121, ../../Arafath/CL/CL October/214. App Landing Page/HTML/scss/_footer.scss */
+.footerperfil .footer_topperfil .footer_widget .newsletter_text {
+	font-size: 16px;
+	color: #BABABA;
+}

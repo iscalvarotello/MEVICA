@@ -1,0 +1,1506 @@
+﻿<!doctype html>
+<html class="no-js" lang="zxx" ng-app="MevicaApp">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <link rel="shortcut icon" type="image/x-icon" href="img/iconos/thumbnail_mevica.png">
+    <title>Mevicâ | Medical Smart Hub</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes">
+    <link href="img/iconos/iconoaddtohome.jpg" rel="apple-touch-icon" />
+    <link href="img/iconos/iconoaddtohome.jpg" rel="icon" sizes="192x192" />
+    <link href="img/iconos/iconoaddtohome.jpg" rel="icon" sizes="128x128" />
+
+    <!-- CSS here -->
+
+    <link rel="stylesheet" href="css/bootstrap.min4.3.css">
+    <link rel="stylesheet" href="css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/themify-icons.css">
+    <link rel="stylesheet" href="css/flaticon.css">
+    <link rel="stylesheet" href="css/gijgo.css">
+    <link rel="stylesheet" href="css/animate.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/newDesign.css" />
+
+    <script type="text/javascript" src="lib/jquery/jquery.min.js"></script>
+    <script type="text/javascript" src="lib/angularjs/angular.min.js"></script>
+    <script type="text/javascript" src="lib/angularjs/angular-aria.min.js"></script>
+    <script type="text/javascript" src="lib/angularjs/angular-filter.min.js"></script>
+    <script src="js/bootstrap.min4.3.js"></script>
+    <script src="js/index.js"></script>
+    <script src="js/linkSingle.js"></script>
+    <script src="assets/pdf.js"></script>
+    <script src="assets/angular-pdf.min.js"></script>
+    <script src="js/qrcode.js"></script>
+
+
+
+    <meta property="og:url" content="https://www.mevica.mx" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Mevicâ | Medical Smart Hub" />
+    <meta property="og:description" content="Te comparto mi Smart Card" />
+    <meta property="og:image" content="https://www.mevica.mx/img/todoenunsololugar_new.png" />
+
+    <script src="lib/froala/froala-sanitize.js"></script>
+    <script src="lib/froala/angular-froala.js"></script>
+
+</head>
+
+<body ng-controller="linkSingleCtrl">
+    <div class="">
+        <div class="headerMyPerfil">
+            <br />
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 justify-content-center">
+                        <div align="center" class="contenedor-div">
+                            <div ng-show="!isiphone">
+                                <div class="img-perfil imagenPerfilfinal" style="background-image: url('../temp/link/{{Links[0].imagen}}?random={{random}}'); ">
+                                    <div>
+                                        <img id="myImgQR" class="mi-imagen-abajo-derecha" src="../img/mevicaqr.png" align="right" width="50px" height="50px" />
+                                    </div>
+                                    <div>
+                                        <a class="mi-imagen-abajo-izquierda" ng-click="Share(Links[0].dynamiclink , Links[0].nombres, Links[0].especialidad )">
+                                            <i class="fa fa-share-alt" style="font-size:24px; color:black"></i>
+                                        </a>
+                                    </div>
+                                    <div class="mi-imagen-eye">
+                                        <img src="../img/eye_icon.png" class="iconMargin" />
+                                    </div>
+                                    <div class="mi-imagen-eye-numbers ">
+                                        <span style="font-size:small;font-weight:bold; color:black">{{Links[0].views}}</span>
+                                    </div>
+                                </div>
+                                </div>
+                                <div ng-show="isiphone">
+                                    <div class="img-perfil imagenPerfilfinal" style="background-image: url('../temp/link/{{Links[0].imagen}}');">
+                                        <div>
+                                            <img id="myImgQRIP" class="mi-imagen-abajo-derechaiphone" src="../img/mevicaqr.png" align="right" width="50px" height="50px" />
+                                        </div>
+                                        <div class="mi-imagen-eye">
+                                            <img src="../img/eye_icon.png" class="iconMargin" />
+                                        </div>
+                                        <div class="mi-imagen-eye-numbers ">
+                                            <span style="font-size:small;font-weight:bold; color:black">{{Links[0].views}}</span>
+                                        </div>
+                                        <div>
+                                            <a class="mi-imagen-abajo-izquierdaiphone" ng-click="Share(Links[0].dynamiclink , Links[0].nombres, Links[0].especialidad )">
+                                                <i class="fa fa-share-alt" style="font-size:24px; color:black"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--<div class="div_absoluteMyperfil">
+            <div class="headerPortada" style="background-image: url('../temp/link/{{Links[0].imagenportada}}');"></div>
+        </div>-->
+    </div>
+    <!--<div class="headerMyPerfil"></div>
+    <div class="headerPortada" style="background-image: url('../temp/link/{{Links[0].imagenportada}}');"></div>-->
+    <!-- /bradcam_area  -->
+    <!-- Start Align Area -->
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <section class="">
+        <div class="container">
+            <div class="link_area section-paddingPerfil" style="padding-top:0px;">
+                <div id="fb-root"></div>
+                <script>
+                    window.fbAsyncInit = function () {
+                        FB.init({
+                            appId: '2437128653190546',
+                            autoLogAppEvents: true,
+                            xfbml: true,
+                            version: 'v8.0'
+                        });
+                    };
+                </script>
+                <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js"></script>
+
+                <!--<script async defer crossorigin="anonymous" src="https://connect.facebook.net/es_LA/sdk.js#xfbml=1&version=v8.0&appId=2437128653190546&autoLogAppEvents=1" nonce="OO7VxGfb"></script>-->
+
+                <div id="myModal" class="modal">
+                    <!-- Modal content -->
+                    <div class="modal-contentPerfil">
+                        <span style="color: black;" class="close">×</span>
+                        <div align="center">
+                            <a href="https://www.mevica.mx" target="_blank">
+                                <img src="../img/linkheader.png" />
+                            </a>
+                        </div>
+                        <div align="center" ng-click="">
+                            <div class="img-perfil" style="background-image: url('../temp/link/{{Links[0].imagen}}');">
+                            </div>
+                        </div>
+
+                        <br />
+                        <div align="center">
+                            <h4 style="color:#2c154b !important">
+                                {{Links[0].nombres}} {{Links[0].apellidoPaterno}} {{Links[0].apellidoMaterno}}
+                            </h4>
+                            <h4 ng-show="Links[0].especialidad.length" style="color:#1088d7 !important">
+                                {{Links[0].especialidad}}
+                            </h4>
+
+                            <!--<h4 ng-show="Links[0].cedula.length" style="color:#1088d7 !important">
+                                Ced Prof {{Links[0].cedula}}
+                            </h4>
+                            <h4 ng-show="Links[0].cedulaesp.length" style="color:#1088d7 !important">
+                                Ced Esp {{Links[0].cedulaesp}}
+                            </h4>-->
+
+                        </div>
+                        <div align="center">
+                            <div id="codigoQR"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-12">
+                    <!--<div class="headerPortada" style="background-image: url('../temp/link/{{Links[0].imagenportada}}');"></div>-->
+
+
+                    <div align="center" style="padding-top:10px;">
+                        <h4 style="color:#2c154b ; padding-top:10px; !important ">
+                            {{Links[0].nombres}} {{Links[0].apellidoPaterno}} {{Links[0].apellidoMaterno}}
+                        </h4>
+                        <h4 ng-show="Links[0].especialidad.length" style="color:#1088d7 !important">
+                            {{Links[0].especialidad}}
+                        </h4>
+                        <h4 ng-show="Links[0].cedula.length" style="color: #888888 !important ; font-size:small !important;">
+                            <span>Ced Prof</span> {{Links[0].cedula}} <span ng-show="Links[0].cedulaesp.length">Ced Esp</span> {{Links[0].cedulaesp}}
+                        </h4>
+                        <!--<div align="center"><span class="divTextarea">{{Links[0].descripcion}}</span></div>-->
+                        <div ng-init="more = false">
+                            <p class="divTextarea" ng-class="{'showMore': more, 'showLess': !more}">{{Links[0].descripcion}}</p>
+                            <h6 style="color:#1088d7 !important" align="right" ng-click="more = !more">{{more ? 'Ver Menos' : 'Ver mas'}}</h6>
+                        </div>
+                        <!--<div class="button-group-area align-center">
+                            <a href="../links/vcfs/{{vCardLink}}" class="genric-btn info circle arrow large" style="font-size:20px" ng-click="">Agregar a contacto<span class="lnr lnr-arrow-right"></span></a>
+                            <br />
+                            <br />
+                        </div>-->
+                    </div>
+
+                    <div class="container" style="padding-left:0px; padding-right:0px;" align="center">
+
+                        <br />
+
+                        <h2 class="mb-0">
+                            <button class="btn btn-primary2">
+                                Links
+                            </button>
+                        </h2>
+                        <br />
+                        <div class="row">
+
+                            <!--Agregar a contactos-->
+                            <div class="col-4" ng-if="Links[0].tel.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="../links/vcfs/{{vCardLink}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Contacto.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>Agregar a contacto</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <!--Telefono-->
+                            <div class="col-4" ng-if="Links[0].tel.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="Tel:{{Links[0].tel}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Telefono.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].tel_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Telefono2-->
+                            <div class="col-4" ng-if="Links[0].tel2.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="Tel:{{Links[0].tel2}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Telefono.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].tel2_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Whatsapp-->
+                            <div class="col-4" ng-if="Links[0].whatsapp.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="https://api.whatsapp.com/send?phone={{Links[0].codigopais}}{{Links[0].whatsapp}}" target="_blank">
+                                            <div style="height:100%;width:100%; ">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Whatsapp.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].whatsapp_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Whatsapp2-->
+                            <div class="col-4" ng-if="Links[0].whatsapp2.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="https://api.whatsapp.com/send?phone={{Links[0].codigopais}}{{Links[0].whatsapp2}}" target="_blank">
+                                            <div style="height:100%;width:100%; ">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Whatsapp.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].whatsapp2_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <!--Facebook-->
+                            <div class="col-4" ng-if="Links[0].facebook.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="https://www.facebook.com/{{Links[0].facebook}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Facebook.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].facebook_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Facebook2-->
+                            <div class="col-4" ng-if="Links[0].facebook2.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="https://www.facebook.com/{{Links[0].facebook2}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Facebook.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].facebook2_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Instagram-->
+                            <div class="col-4" ng-if="Links[0].instagram.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="https://www.instagram.com/{{Links[0].instagram}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Instagram.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].instagram_title}}</h6>
+                                            </div>
+                                        </a>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Instagram 2-->
+                            <div class="col-4" ng-if="Links[0].instagram2.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="https://www.instagram.com/{{Links[0].instagram2}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Instagram.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].instagram2_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Doctoralia-->
+                            <div class="col-4" ng-if="Links[0].doctoralia.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="{{Links[0].doctoralia}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Doctoralia.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].doctoralia_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Doctoralia2-->
+                            <div class="col-4" ng-if="Links[0].doctoralia2.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="{{Links[0].doctoralia2}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Doctoralia.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].doctoralia2_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Messenger-->
+                            <div class="col-4" ng-if="Links[0].messenger.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="https://m.me/{{Links[0].messenger}}" target="_blank">
+                                            <div style="height:100%;width:100%; ">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Messenger.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].messenger_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Messenger2-->
+                            <div class="col-4" ng-if="Links[0].messenger2.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="https://m.me/{{Links[0].messenger2}}" target="_blank">
+                                            <div style="height:100%;width:100%; ">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Messenger.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].messenger2_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--SMS-->
+                            <div class="col-4" ng-if="Links[0].sms.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="sms://{{Links[0].codigopais}}{{Links[0].sms}}" target="_blank">
+                                            <div style="height:100%;width:100%; ">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Mensaje.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].sms_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--SMS2-->
+                            <div class="col-4" ng-if="Links[0].sms2.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="sms://{{Links[0].codigopais}}{{Links[0].sms2}}" target="_blank">
+                                            <div style="height:100%;width:100%; ">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Mensaje.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].sms2_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Correo-->
+                            <div class="col-4" ng-if="Links[0].correo2.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="mailto:{{Links[0].correo2}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Email.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].correo2_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Correo2-->
+                            <div class="col-4" ng-if="Links[0].correo3.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="mailto:{{Links[0].correo3}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Email.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].correo3_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Youtube-->
+                            <div class="col-4" ng-if="Links[0].Youtube.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="{{Links[0].Youtube}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Youtube.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].Youtube_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Youtube2-->
+                            <div class="col-4" ng-if="Links[0].Youtube2.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="{{Links[0].Youtube2}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Youtube.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].Youtube2_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Twitter-->
+                            <div class="col-4" ng-if="Links[0].Twitter.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="https://twitter.com/{{Links[0].Twitter}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Twitter.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].Twitter_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Twitter2-->
+                            <div class="col-4" ng-if="Links[0].Twitter2.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="https://twitter.com/{{Links[0].Twitter2}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Twitter.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].Twitter2_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Linkedin-->
+                            <div class="col-4" ng-if="Links[0].Linkedin.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="{{Links[0].Linkedin}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Linkedin.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].Linkedin_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Linkedin2-->
+                            <div class="col-4" ng-if="Links[0].Linkedin2.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="{{Links[0].Linkedin2}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Linkedin.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].Linkedin2_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--TikTok-->
+                            <div class="col-4" ng-if="Links[0].Tiktok.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="https://www.tiktok.com/@{{Links[0].Tiktok}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/TikTok.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].Tiktok_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--TikTok2-->
+                            <div class="col-4" ng-if="Links[0].Tiktok2.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="https://www.tiktok.com/@{{Links[0].Tiktok2}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/TikTok.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].Tiktok2_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Telegram-->
+                            <div class="col-4" ng-if="Links[0].Telegram.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="https://t.me/{{Links[0].Telegram}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Telegram.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].Telegram_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Telegram2-->
+                            <div class="col-4" ng-if="Links[0].Telegram2.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="https://t.me/{{Links[0].Telegram2}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Telegram.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].Telegram2_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--PayPal-->
+                            <div class="col-4" ng-if="Links[0].Paypal.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="https://paypal.me/{{Links[0].Paypal}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Paypal.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].Paypal_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--PayPal2-->
+                            <div class="col-4" ng-if="Links[0].Paypal2.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="https://paypal.me/{{Links[0].Paypal2}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Paypal.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].Paypal2_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Web-->
+                            <div class="col-4" ng-if="Links[0].paginaWeb.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="{{Links[0].paginaWeb}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/WEB.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].paginaWeb_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Web2-->
+                            <div class="col-4" ng-if="Links[0].paginaWeb2.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="{{Links[0].paginaWeb2}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/WEB.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].paginaWeb2_title}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--CV-->
+                            <div class="col-4" ng-if="Links[0].cv.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="{{Links[0].cv}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Curriculum.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>Curriculum</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                            <!--customlink-->
+                            <div class="col-4" ng-if="Links[0].customlink.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="{{Links[0].customlink}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Link.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].customlink_tittle}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--customlink2-->
+                            <div class="col-4" ng-if="Links[0].customlink2.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="{{Links[0].customlink2}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Link.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>{{Links[0].customlink2_tittle}}</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--ARCHIVO-->
+                            <div class="col-4" ng-if="Links[0].archivo.length">
+                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px">
+                                    <div class="imagen_container">
+                                        <a href="{{Links[0].archivo}}" target="_blank">
+                                            <div style="height:100%;width:100%;">
+                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Documento.png" />
+                                            </div>
+                                            <div style="font-size: xx-small" align="center">
+                                                <h6>Archivo</h6>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--ARCHIVO-->
+                            <div class="col-12" ng-repeat="linkResaltado in LinksResaltados" style="padding-top:1rem;  padding-left:5px; padding-right:5px; position: relative; height:5rem; width:100%">
+                                <a href="{{linkResaltado.URL}}" class="btn btn-primary2" target="_blank" style="background-color: #ECECEC; display: block;" >
+                                    <img style="position: absolute; top:1.25rem; left: 1rem; width:3.5rem" src='../img/iconos/new/Link.png' />
+                                    <div style="width: 100%; height: 100%; display: block; color:black;">
+                                        {{linkResaltado.NOMBRE}} 
+                                        <br />
+                                       {{linkResaltado.DESCRIPCION}}
+                                       
+                                            <!--<span style="position: absolute; top:1.75rem; left: 6rem; color:black">{{linkResaltado.NOMBRE}}</span>
+        <span style="position: absolute; top:2.75rem; left: 6rem; color:black"> {{linkResaltado.DESCRIPCION}}</span>-->
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                    <br />
+                    <div class="row justify-content-center" ng-if="services.length">
+                        <br />
+                        <button class="btn btn-primary2" ng-if="services.length">
+                            Servicios
+                        </button>
+                        <br />
+                        <br />
+                        <span class="glyphicon glyphicon-minus"></span>
+                        <div ng-if="!ShowBasicServices" class="accordion" id="accordion" role="tablist" style="min-width: 100%;">
+                            <div class="" ng-repeat="service in services">
+                                <div ng-click="isCollapsed = !isCollapsed" class="card-header myservicioPanel" style="border-radius: 20px; margin-bottom: 10px;" data-toggle="collapse" id="headingOne_{{$index}}" href="#collapseOne_{{$index}}" aria-expanded="false" aria-controls="collapseOne">
+                                    <span class="fa fa-circle"></span>
+                                    {{service.SERVICIO}}<i ng-if="service.DESCRIPCION.length" ng-class="{'fa fa-angle-down': isCollapsed, 'fa fa-angle-right': !isCollapsed}" style="float: right;"></i>
+                                </div>
+                                <div ng-if="service.DESCRIPCION.length" id="collapseOne_{{$index}}" class="panel-collapse collapse" role="tabpanel">
+                                    <div><span class="divTextarea">{{service.DESCRIPCION}}</span>                                   
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div ng-if="ShowBasicServices" class="accordion" id="accordion" role="tablist" style="min-width: 100%;">
+                            <div class="" ng-repeat="service in services | limitTo:6">
+                                <div ng-click="isCollapsed = !isCollapsed" class="card-header myservicioPanel" style="border-radius: 20px; margin-bottom: 10px;" data-toggle="collapse" id="headingOne_{{$index}}" href="#collapseOne_{{$index}}" aria-expanded="false" aria-controls="collapseOne">
+                                    <span class="fa fa-circle"></span>
+                                    {{service.SERVICIO}}<i ng-if="service.DESCRIPCION.length" ng-class="{'fa fa-angle-down': isCollapsed, 'fa fa-angle-right': !isCollapsed}" style="float: right;"></i>
+                                </div>
+                                <div ng-if="service.DESCRIPCION.length" id="collapseOne_{{$index}}" class="panel-collapse collapse" role="tabpanel">
+                                    <div>
+                                        <span class="divTextarea">{{service.DESCRIPCION}}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div ng-if="ShowButtonMore" class="col-12 myservicio">
+                            <button ng-if="ShowBasicServices" type="button" class="btn btn-link" ng-click="exampleShowMoreServices()">Ver más</button>
+                            <button ng-if="!ShowBasicServices" type="button" class="btn btn-link" ng-click="exampleShowMoreServices()">Ver Menos</button>
+                        </div>
+                    </div>
+
+                    <br />
+                    <!--Ubicaciones-->
+                    <div class="accordion" id="accordionExample" style="min-width: 100%;" ng-if="Links[0].ubicacion1title.length || Links[0].ubicacion2title.length || Links[0].ubicacion3title.length" aria-expanded="true">
+                        <div class="row justify-content-center">
+                            <button class="btn btn-primary2 collapsed" type="button" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                Ubicaciones
+                            </button>
+
+                            <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordionExample">
+                                <div class="card-body">
+                                    <div class="container" style="padding-left:0px; padding-right:0px; margin-bottom:0px;" align="center">
+                                        <!--Ubicacion 1-->
+                                        <div class="row justify-content-center">
+                                            <div class="col-4 divIconUbicacion" ng-if="Links[0].ubicacion1title.length && (Links[0].ubicacion2title.length || Links[0].ubicacion3title.length) ">
+                                                <button class="btn btn-primary3" ng-click="exampleShowUbicacion1()">Ubicación 1</button>
+                                                <p ng-if="Links[0].ubicacion1title.length && ShowUbicacion1" style="margin-top: 10px; height: 2px; border: solid; background-color: #3399FF; color: #3399FF; width:85%"></p>
+                                            </div>
+
+                                            <div class="col-4 divIconUbicacion" ng-if="Links[0].ubicacion2title.length && (Links[0].ubicacion1title.length || Links[0].ubicacion3title.length) ">
+                                                <button class="btn btn-primary3" ng-click="exampleShowUbicacion2()">Ubicación 2</button>
+                                                <p ng-if="Links[0].ubicacion2title.length && ShowUbicacion2" style="margin-top: 10px; height: 2px; border: solid; background-color: #3399FF; color: #3399FF; width:85%"></p>
+                                            </div>
+
+                                            <div class="col-4 divIconUbicacion" ng-if="Links[0].ubicacion3title.length && (Links[0].ubicacion1title.length || Links[0].ubicacion2title.length)">
+                                                <button class="btn btn-primary3" ng-click="exampleShowUbicacion3()">Ubicación 3</button>
+                                                <p ng-if="Links[0].ubicacion3title.length && ShowUbicacion3" style="margin-top: 10px; height: 2px; border: solid; background-color: #3399FF; color: #3399FF; width:85%"></p>
+                                            </div>
+                                        </div>
+
+                                        <div class="row justify-content-center" ng-if="Links[0].ubicacion1title.length && ShowUbicacion1">
+                                            <br />
+                                            <br />
+                                            <div class="col-12 myubicacion"> {{Links[0].ubicacion1title}}</div>
+                                            <div class="col-12" style="height:100%; width:100%">
+                                                <a href="{{Links[0].ubicacion1}}" target="_blank"><img class="img-fluid rounded d-block m-l-none" src="../img/mapa.png" /></a>
+                                            </div>
+                                            <!--Ubicacion -->
+                                            <div class="col-2" ng-if="Links[0].ubicacion1direccion.length">
+                                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px;">
+                                                    <a href="{{Links[0].ubicacion1}}" target="_blank">
+                                                        <div style="height:100%;width:100%">
+                                                            <img src="../img/iconos/new/Ubicacion_Gris.png" />
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <div class="col-10 col-10text" align="left" ng-if="Links[0].ubicacion1direccion.length">
+                                                <a href="{{Links[0].ubicacion1}}" target="_blank">
+                                                    <div style="height:100%;width:100%">
+                                                        <span ng-show="Links[0].ubicacion1direccion.length">{{Links[0].ubicacion1direccion}}</span>
+                                                    </div>
+                                                </a>
+                                            </div>
+                                            <!--Horario -->
+                                            <div class="col-2" ng-if="Links[0].horarios.length">
+                                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px;">
+                                                    <a href="{{Links[0].ubicacion3}}" target="_blank">
+                                                        <div style="height:100%;width:100%">
+                                                            <img src="../img/iconos/new/horario.png" />
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <div class="col-10 col-10text" align="left" ng-if="Links[0].horarios.length">
+                                                <a href="{{Links[0].ubicacion3}}" target="_blank">
+                                                    <div style="height:100%;width:100%">
+                                                        <span ng-show="Links[0].horarios.length">{{Links[0].horarios}}</span>
+                                                    </div>
+                                                </a>
+                                            </div>
+                                            <!--Ubicacion 24 horas -->
+                                            <div class="col-2" ng-if="Links[0].horasubicacion1 == 'true'">
+                                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px;">
+                                                    <div style="height:100%;width:100%">
+                                                        <img src="../img/iconos/new/24Horas.png" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-10 col-10text" align="left" ng-if="Links[0].horasubicacion1 == 'true'">
+                                                <div style="height:100%;width:100%">
+                                                    <p>Urgencias 24 Horas</p>
+                                                </div>
+                                            </div>
+                                            <!--Telefono-->
+                                            <div class="col-3 divIconUbicacion" ng-if="Links[0].telubicacion1.length">
+                                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px; ">
+                                                    <div class="imagen_container">
+                                                        <a href="Tel:{{Links[0].telubicacion1}}" target="_blank">
+                                                            <div style="height:100%;width:100%;">
+                                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Telefono.png" />
+                                                            </div>
+                                                            <div style="font-size: xx-small" align="center">
+                                                                {{Links[0].telubicacion1}}
+                                                            </div>
+                                                            <div style="font-size: xx-small" align="center" ng-if="Links[0].telubicacion1ext.length">
+                                                                ext.{{Links[0].telubicacion1ext}}
+                                                            </div>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!--Telefono2-->
+                                            <div class="col-3 divIconUbicacion" ng-if="Links[0].tel2ubicacion1.length">
+                                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px; ">
+                                                    <div class="imagen_container">
+                                                        <a href="Tel:{{Links[0].tel2ubicacion1}}" target="_blank">
+                                                            <div style="height:100%;width:100%">
+                                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Telefono.png" />
+                                                            </div>
+                                                            <div style="font-size: xx-small" align="center">
+                                                                {{Links[0].tel2ubicacion1}}
+                                                            </div>
+                                                            <div style="font-size: xx-small" align="center" ng-if="Links[0].tel2ubicacion1ext.length">
+                                                                ext.{{Links[0].tel2ubicacion1ext}}
+                                                            </div>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!--whats-->
+                                            <div class="col-3 divIconUbicacion" ng-if="Links[0].whatsubicacion1.length">
+                                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px ;">
+                                                    <div class="imagen_container">
+                                                        <a href="https://api.whatsapp.com/send?phone={{Links[0].codigopais}}{{Links[0].whatsubicacion1}}" target="_blank">
+                                                            <div style="height:100%;width:100%; ">
+                                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Whatsapp.png" />
+                                                            </div>
+                                                            <div style="font-size: xx-small" align="center">
+                                                                Whatsapp
+                                                            </div>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!--ubicacion1-->
+                                            <!-- <div class="col-3 divIconUbicacion" ng-if="Links[0].ubicacion1.length">
+                                                 <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px;">
+                                                     <div class="imagen_container">
+                                                         <a href="{{Links[0].ubicacion1}}" target="_blank">
+                                                             <div style="height:100%;width:100%;">
+                                                                 <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Ubicacion.png" />
+                                                             </div>
+                                                             <div style="font-size: xx-small" align="center">
+                                                                 Ubicación
+                                                             </div>
+                                                         </a>
+                                                     </div>
+                                                 </div>
+                                             </div>-->
+                                        </div>
+                                        <!--Ubicacion 2-->
+                                        <div class="row justify-content-center" ng-if="Links[0].ubicacion2title.length && ShowUbicacion2">
+                                            <br />
+                                            <br />
+                                            <div class="col-12 myubicacion"> {{Links[0].ubicacion2title}}</div>
+                                            <div class="col-12" style="height:100%; width:100%">
+                                                <a href="{{Links[0].ubicacion2}}" target="_blank"><img class="img-fluid rounded d-block m-l-none" src="../img/mapa.png" /></a>
+                                            </div>
+                                            <!--Ubicacion -->
+                                            <div class="col-2" ng-if="Links[0].ubicacion2direccion.length">
+                                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px;">
+                                                    <a href="{{Links[0].ubicacion1}}" target="_blank">
+                                                        <div style="height:100%;width:100%">
+                                                            <img src="../img/iconos/new/Ubicacion_Gris.png" />
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <div class="col-10 col-10text" align="left" ng-if="Links[0].ubicacion2direccion.length">
+                                                <a href="{{Links[0].ubicacion2}}" target="_blank">
+                                                    <div style="height:100%;width:100%">
+                                                        <span ng-show="Links[0].ubicacion2direccion.length">{{Links[0].ubicacion2direccion}}</span>
+                                                    </div>
+                                                </a>
+                                            </div>
+                                            <!--Horario -->
+                                            <div class="col-2" ng-if="Links[0].horarios2.length">
+                                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px;">
+                                                    <a href="{{Links[0].ubicacion3}}" target="_blank">
+                                                        <div style="height:100%;width:100%">
+                                                            <img src="../img/iconos/new/horario.png" />
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <div class="col-10 col-10text" align="left" ng-if="Links[0].horarios2.length">
+                                                <a href="{{Links[0].ubicacion3}}" target="_blank">
+                                                    <div style="height:100%;width:100%">
+                                                        <span ng-show="Links[0].horarios2.length">{{Links[0].horarios2}}</span>
+                                                    </div>
+                                                </a>
+                                            </div>
+                                            <!--Ubicacion 24 horas -->
+                                            <div class="col-2" ng-if="Links[0].horasubicacion2 == 'true'">
+                                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px;">
+                                                    <div style="height:100%;width:100%">
+                                                        <img src="../img/iconos/new/24Horas.png" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-10 col-10text" align="left" ng-if="Links[0].horasubicacion2 == 'true'">
+                                                <div style="height:100%;width:100%">
+                                                    <p>Urgencias 24 Horas</p>
+                                                </div>
+
+                                            </div>
+                                            <!--Telefono-->
+                                            <div class="col-3 divIconUbicacion" ng-if="Links[0].telubicacion2.length">
+                                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px; ">
+                                                    <div class="imagen_container">
+                                                        <a href="Tel:{{Links[0].telubicacion2}}" target="_blank">
+                                                            <div style="height:100%;width:100%;">
+                                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Telefono.png" />
+                                                            </div>
+                                                            <div style="font-size: xx-small" align="center">
+                                                                {{Links[0].telubicacion2}}
+                                                            </div>
+                                                            <div style="font-size: xx-small" align="center" ng-if="Links[0].telubicacion2ext.length">
+                                                                ext.{{Links[0].telubicacion2ext}}
+                                                            </div>
+
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-3 divIconUbicacion" ng-if="Links[0].tel2ubicacion2.length">
+                                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px; ">
+                                                    <div class="imagen_container">
+                                                        <a href="Tel:{{Links[0].tel2ubicacion2}}" target="_blank">
+                                                            <div style="height:100%;width:100%">
+                                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Telefono.png" />
+                                                            </div>
+                                                            <div style="font-size: xx-small" align="center">
+                                                                Tel:{{Links[0].tel2ubicacion2}}
+                                                            </div>
+                                                            <div style="font-size: xx-small" align="center" ng-if="Links[0].tel2ubicacion2ext.length">
+                                                                ext.{{Links[0].tel2ubicacion2ext}}
+                                                            </div>
+
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-3 divIconUbicacion" ng-if="Links[0].whatsubicacion2.length">
+                                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px ;">
+                                                    <div class="imagen_container">
+                                                        <a href="https://api.whatsapp.com/send?phone={{Links[0].codigopais}}{{Links[0].whatsubicacion2}}" target="_blank">
+                                                            <div style="height:100%;width:100%; ">
+                                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Whatsapp.png" />
+                                                            </div>
+                                                            <div style="font-size: xx-small" align="center">
+                                                                Whatsapp
+                                                            </div>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!--<div class="col-3 divIconUbicacion" ng-if="Links[0].ubicacion2.length">
+                                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px;">
+                                                    <div class="imagen_container">
+                                                        <a href="{{Links[0].ubicacion2}}" target="_blank">
+                                                            <div style="height:100%;width:100%;">
+                                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Ubicacion.png" />
+                                                            </div>
+                                                            <div style="font-size: xx-small" align="center">
+                                                                Ubicación
+                                                            </div>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>-->
+                                        </div>
+                                        <!--Ubicacion 3-->
+                                        <div class="row justify-content-center" ng-if="Links[0].ubicacion3title.length && ShowUbicacion3">
+                                            <br />
+                                            <br />
+                                            <div class="col-12 myubicacion"> {{Links[0].ubicacion3title}}</div>
+                                            <div class="col-12" style="height:100%; width:100%">
+                                                <a href="{{Links[0].ubicacion3}}" target="_blank"><img class="img-fluid rounded d-block m-l-none" src="../img/mapa.png" /></a>
+                                            </div>
+                                            <!--Ubicacion -->
+                                            <div class="col-2" ng-if="Links[0].ubicacion3direccion.length">
+                                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px;">
+                                                    <a href="{{Links[0].ubicacion3}}" target="_blank">
+                                                        <div style="height:100%;width:100%">
+                                                            <img src="../img/iconos/new/Ubicacion_Gris.png" />
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <div class="col-10 col-10text" align="left" ng-if="Links[0].ubicacion3direccion.length">
+                                                <a href="{{Links[0].ubicacion3}}" target="_blank">
+                                                    <div style="height:100%;width:100%">
+                                                        <span ng-show="Links[0].ubicacion3direccion.length">{{Links[0].ubicacion3direccion}}</span>
+                                                    </div>
+                                                </a>
+                                            </div>
+                                            <!--Horario -->
+                                            <div class="col-2" ng-if="Links[0].horarios3.length">
+                                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px;">
+                                                    <a href="{{Links[0].ubicacion3}}" target="_blank">
+                                                        <div style="height:100%;width:100%">
+                                                            <img src="../img/iconos/new/horario.png" />
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <div class="col-10 col-10text" align="left" ng-if="Links[0].horarios3.length">
+                                                <a href="{{Links[0].ubicacion3}}" target="_blank">
+                                                    <div style="height:100%;width:100%">
+                                                        <span ng-show="Links[0].horarios3.length">{{Links[0].horarios3}}</span>
+                                                    </div>
+                                                </a>
+                                            </div>
+                                            <!--Ubicacion 24 horas -->
+                                            <div class="col-2" ng-if="Links[0].horasubicacion3 == 'true'">
+                                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px;">
+                                                    <div style="height:100%;width:100%">
+                                                        <img src="../img/iconos/new/24Horas.png" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-10 col-10text" align="left" ng-if="Links[0].horasubicacion3 == 'true'">
+                                                <div style="height:100%;width:100%">
+                                                    <p>Urgencias 24 Horas</p>
+                                                </div>
+                                            </div>
+                                            <!--Telefono-->
+                                            <div class="col-3 divIconUbicacion" ng-if="Links[0].telubicacion3.length">
+                                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px; ">
+                                                    <div class="imagen_container">
+                                                        <a href="Tel:{{Links[0].telubicacion3}}" target="_blank">
+                                                            <div style="height:100%;width:100%;">
+                                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Telefono.png" />
+                                                            </div>
+                                                            <div style="font-size: xx-small" align="center">
+                                                                {{Links[0].telubicacion3}}
+                                                            </div>
+                                                            <div style="font-size: xx-small" align="center" ng-if="Links[0].telubicacion3ext.length">
+                                                                ext.{{Links[0].telubicacion3ext}}
+                                                            </div>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-3 divIconUbicacion" ng-if="Links[0].tel2ubicacion3.length">
+                                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px; ">
+                                                    <div class="imagen_container">
+                                                        <a href="Tel:{{Links[0].tel2ubicacion3}}" target="_blank">
+                                                            <div style="height:100%;width:100%">
+                                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Telefono.png" />
+                                                            </div>
+                                                            <div style="font-size: xx-small" align="center">
+                                                                {{Links[0].tel2ubicacion3}}
+                                                            </div>
+                                                            <div style="font-size: xx-small" align="center" ng-if="Links[0].tel2ubicacion3ext.length">
+                                                                ext.{{Links[0].tel2ubicacion3ext}}
+                                                            </div>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-3 divIconUbicacion" ng-if="Links[0].whatsubicacion3.length">
+                                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px ;">
+                                                    <div class="imagen_container">
+                                                        <a href="https://api.whatsapp.com/send?phone={{Links[0].codigopais}}{{Links[0].whatsubicacion3}}" target="_blank">
+                                                            <div style="height:100%;width:100%; ">
+                                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Whatsapp.png" />
+                                                            </div>
+                                                            <div style="font-size: xx-small" align="center">
+                                                                Whatsapp
+                                                            </div>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!--<div class="col-3 divIconUbicacion" ng-if="Links[0].ubicacion3.length">
+                                                <div class="thumbnail" style="margin-right:0px; margin-left:0px; margin-top:5px;">
+                                                    <div class="imagen_container">
+                                                        <a href="{{Links[0].ubicacion3}}" target="_blank">
+                                                            <div style="height:100%;width:100%;">
+                                                                <img class="img-fluid rounded d-block m-l-none" src="../img/iconos/new/Ubicacion.png" />
+                                                            </div>
+                                                            <div style="font-size: xx-small" align="center">
+                                                                Ubicación
+                                                            </div>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div> -->
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <br />
+                    <div class="row justify-content-center" ng-if="filesCarousel.length">
+                        <button class="btn btn-primary2">
+                            Galeria
+                        </button>
+                    </div>
+
+                    <div class="form-group align-left">
+                        <div class="containerNDesing">
+                            <br />
+                            <div id="carouselExampleSlidesOnly" class="carousel slide" data-ride="carousel">
+                                <br />
+                                <ul class="carousel-indicators">
+                                    <li class="myindicators" data-target="#carouselExampleSlidesOnly" ng-class="{active:!$index}" ng-repeat="images in filesCarousel" data-slide-to="{{$index+1}}"></li>
+                                </ul>
+                                <div class="carousel-inner" style="margin-bottom:30px !important">
+                                    <div class="carousel-item" ng-class="{active:!$index}" ng-repeat="images in filesCarousel">
+                                        <div class="parent d-flex justify-content-center" ng-click="OpenModal(IMAGES)">
+                                            <img class="img-fluid rounded d-block m-l-none" ng-src="temp/link/perfiles/{{images.IDLINK}}/{{images.IMAGEN}}">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br />
+                            <div ng-if="Links[0].video1.length">
+                                <h4 ng-if="Links[0].video1.length">Videos</h4>
+                                <div style="width: 100%; height: 100%; display:flex; justify-content:center" ng-if="Links[0].video1.length">
+                                    <iframe class="img-fluid rounded d-block m-l-none" style="width: 440px; height: 300px; border: none;" ng-src="{{Links[0].video1}}"></iframe>
+                                </div>
+                                <br />
+                                <div style="width: 100%; height: 100%; display:flex; justify-content:center" ng-if="Links[0].video2.length">
+                                    <iframe class="img-fluid rounded d-block m-l-none" style="width: 440px; height: 300px; border: none;" ng-src="{{Links[0].video2}}"></iframe>
+                                </div>
+                            </div>
+
+                            <!--<div class="row">
+                                <div class="container">
+                                    <div class="row">
+                                        <div class="col-xl-12">
+                                            <br />
+                                            <br />
+                                            <div class="section_title text-center wow fadeInUp" style="font-size:x-large">
+                                                <p style="padding-bottom:10px">Comparte tu e-SmartCard</p>
+                                                <div class="social_links">
+                                                    <a href="https://wa.me/?text=¡Te comparto esta e-SmartCard! {{Links[0].nombres}} / {{Links[0].especialidad}}: {{Links[0].dynamiclink}}" target="_blank">
+                                                        <i class="fa fa-whatsapp text-lg-center"></i>
+                                                    </a>
+                                                    &nbsp;&nbsp;
+
+                                                    <a id="faceicon223" ng-click="sharelink(Links[0].dynamiclink ,Links[0].nombres, Links[0].especialidad )">
+                                                        <i class="fa fa-facebook-square"></i>
+                                                    </a>
+                                                    &nbsp;&nbsp;
+                                                    <a href="mailto:?subject=¡Te comparto esta e-SmartCard! {{Links[0].nombres}} / {{Links[0].especialidad}} : {{Links[0].dynamiclink}}&body={{Links[0].dynamiclink}}" target="_blank">
+                                                        <i class="ti-email"></i>
+                                                    </a>
+                                                    &nbsp;&nbsp;
+                                                    <a ng-click="Share(Links[0].dynamiclink , Links[0].nombres, Links[0].especialidad )">
+                                                        <i class="fa fa-share-alt"></i>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>-->
+                        </div>
+                    </div>
+                    <br />
+                </div>
+            </div>
+        </div>
+
+        <div id="myModalIniciarSesion" class="modal">
+            <div class="modal-content" align="center">
+                <!-- The Close Button
+                <span style="color: black;" class="close" data-dismiss="modal">&times;</span>-->
+
+                <div>
+                    <img src="img/iconos/new/logos/Logo_SmartCard_Azul.png" />
+                </div>
+                <br />
+                <h1 style="		color:#09023B !important">Welcome!</h1>
+                <br />
+                <div class="mt-10" align="left">
+                    <h4>Usuario (Correo)</h4>
+                    <input type="text" name="usuario" placeholder="" ng-model="usuario"
+                           onfocus="this.placeholder = ''" required
+                           class="single-input" STYLE="background-color: #e1dfdf;">
+
+                </div>
+                <br />
+                <div class="mt-10" align="left">
+                    <h4>Password</h4>
+                    <input type="password" name="password" placeholder="" ng-model="password"
+                           onfocus="this.placeholder = ''" required
+                           class="single-input" STYLE="background-color: #e1dfdf;">
+
+                </div>
+                <br />
+                <div class="mt-10" align="center">
+                    <a href="#" class="genric-btn success circle arrow medium" style="font-size:18px" ng-click="loginperfil(usuario,password)">Iniciar Sesion<span class="lnr lnr-arrow-right"></span></a>
+                </div>
+                <div class="mt-10" id="outputinicio"></div>
+                <div class="mt-10" align="center">
+                    <a href="">¿Olvidaste tu contraseña?</a>
+                </div>
+                <div class="mt-10" align="center">
+                    <div class="col-12 separador"> </div>
+                </div>
+                <div class="mt-10" align="center" ng-if="!isactivado">
+
+                    <div class="mt-10" align="center">
+                        <a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="OpenModalActivarPerfil()">Activa tu perfil<span class="lnr lnr-arrow-right"></span></a>
+                    </div>
+                </div>
+            </div>
+            <!-- Modal Content (The Image)
+            <img class="modal-content" id="img01" ng-src="{{imageModal}}" style="max-height:100vh; width:auto;"> -->
+            <!-- Modal Caption (Image Text) -->
+        </div>
+
+        <div id="myModalActivarPerfil" class="modal">
+            <div class="modal-content col-12" align="center">
+                <!-- The Close Button -->
+                <div>
+                    <img src="img/iconos/new/logos/Logo_SmartCard_Azul.png" />
+                </div>
+                <br />
+                <h1 style="		color:#09023B !important">Crea tu Cuenta!</h1>
+
+                <div class="mainActivation">
+                    <div class="boxActivation">
+
+                        <div class="container" align="center">
+                            <div class="row justify-content-center">
+                                <div class="col-9">
+                                    <h4 align="left" class="ActivacionName">Código activación</h4>
+                                </div>
+                                <div class="col-3">
+                                    <img align="left" id="codigookid" ng-show="codigook" src="img/iconos/activacioncorrecta.png" />
+                                    <img align="left" id="codigobadid" ng-hide="codigook" src="img/iconos/activacionincorrecta.png" />
+                                </div>
+                            </div>
+                        </div>
+                        <br />
+                        <input type="text" class="codeActivation" tabindex="1" maxlength="1" ng-keyup="validateCode()">
+                        <input type="text" class="codeActivation" tabindex="2" maxlength="1" ng-keyup="validateCode()">
+                        <input type="text" class="codeActivation" tabindex="3" maxlength="1" ng-keyup="validateCode()">
+                        <input type="text" class="codeActivation" tabindex="4" maxlength="1" ng-keyup="validateCode()">
+                        <br />
+                        <input type="text" class="codeActivationLine" readonly>
+                        <input type="text" class="codeActivationLine" readonly>
+                        <input type="text" class="codeActivationLine" readonly>
+                        <input type="text" class="codeActivationLine" readonly>
+                    </div>
+                </div>
+
+                <br />
+                <div class="mt-10" align="left">
+                    <h4>Usuario (Correo)</h4>
+                    <input type="text" name="usuario" placeholder="" ng-model="usuario"
+                           onfocus="this.placeholder = ''" required
+                           class="single-input activateusuario" STYLE="background-color: #e1dfdf;">
+
+                </div>
+                <br />
+                <div class="mt-10" align="left">
+                    <h4>Contraseña</h4>
+                    <input type="password" name="password" placeholder="" ng-model="password"
+                           onfocus="this.placeholder = ''" required
+                           class="single-input activateusuario" STYLE="background-color: #e1dfdf;">
+                </div>
+                <br />
+                <div class="mt-10" align="left">
+                    <h4>Confirma tu contraseña</h4>
+                    <input type="password" name="password" placeholder="" ng-model="password2"
+                           onfocus="this.placeholder = ''" required
+                           class="single-input activateusuario" STYLE="background-color: #e1dfdf;">
+                </div>
+
+
+                <div class="mainActivation">
+                    <div class="boxActivation">
+                        <input type="text" class="codeActivationLine" readonly>
+                        <input type="text" class="codeActivationLine" readonly>
+                    </div>
+                </div>
+
+
+                <br />
+                <div class="activateusuario">
+                    <div class="mt-10" align="center" style="font-size:large !important">
+                        <label>
+                            <input type="checkbox" class="activateusuario" ng-model="checkboxModel.value"
+                                   ng-true-value="'YES'" ng-false-value="'NO'">
+                            Aceptar terminos y condiciones de privacidad
+                        </label>
+                    </div>
+
+                    <div class="mt-10" align="center">
+                        <a href="aviso_de_privacidad.html" class="activateusuario"
+                           target="popup"
+                           onclick="window.open('aviso_de_privacidad.html','popup','width=600,height=600,scrollbars=no,resizable=no'); return false;">
+                            Click para ver terminos y condiciones de privacidad
+                        </a>
+
+                    </div>
+                    <br />
+                    <div id="output"></div>
+                    <br />
+                    <!--<div class="mt-10" align="center">
+
+                        <div class="mt-10" align="center">
+                            <a href="#" class="genric-btn info circle arrow medium" style="font-size:18px" ng-click="activateperfil(codigo,usuario,password, password2)">Activa tu perfil<span class="lnr lnr-arrow-right"></span></a>
+                        </div>
+                    </div>-->
+
+                    <div class="mt-10" align="center">
+                        <div class="mt-10" align="center">
+                            <input class="activateusuario" style="font-size:19px; color:#fff; background:#38a4ff; border:1px solid transparent; border-radius:20px; padding: 0 30px; height:35px" ng-click="activateperfil(usuario,password, password2)" type="button" value="Activa tu perfil">
+                        </div>
+                    </div>
+
+
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+    <!-- End Align Area -->
+    <!-- footer start -->
+    <footer class="footer">
+        <div class="footer_top">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="text-center">
+                            <div class="col-12">
+                                <h3 style="color:white !important">Smart Card</h3>
+                                <h3 style="color:white !important">Powered By Mevica</h3>
+                                <h6 style="color:gray !important">Marca Registrada.</h6>
+                            </div>
+                            <br />
+
+                            <div class="col-6" style="float: left; text-align:center!important;">
+                                <!-- <h6 style="color:white !important">Terminos y Condiciones</h6>-->
+                                <a style="color:white !important" href="aviso_de_privacidad.html" class="activateusuario"
+                                   target="_blank"
+                                   onclick="window.open('smartcard.html'); return false;">
+                                    Adquirir <br /> SmartCard
+                                </a>
+                            </div>
+                            <div class="col-6" style="float:left;">
+                                <button ng-click="singin()" type="button" class="btn btn-primary btn-sm px-3">Inicia Sesión</button>
+                                <!--<span ng-click="singin()">-->
+                                    <!--<i class="fa fa-facebook-square"></i>-->
+                                    <!--<img src="../img/iconos/creaperfil.png" />
+                                </span>-->
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </footer>
+
+    <script src="js/codigoactivacion.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html class="no-js" lang="zxx" ng-app="MevicaApp">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="x-ua-compatible" content="ie=edge">
+	<link rel="shortcut icon" type="image/x-icon" href="img/iconos/thumbnail_mevica.png">
+	<title>Mevicâ | Medical Smart Hub</title>
+	<meta name="description" content="">
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes">
+
+
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+	<script type="text/javascript" src="../lib/angularjs/angular.min.js"></script>
+	<script type="text/javascript" src="../lib/angularjs/angular-animate.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.5.5/angular-aria.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.5.5/angular-messages.min.js"></script>
+	<script type="text/javascript" src="../lib/angularjs/angular-filter.js"></script>
+	<script type="text/javascript" src="../lib/angularjs/angular-filter.min.js"></script>
+	<script src="assets/pdf.js"></script>
+	<script src="assets/angular-pdf.min.js"></script>
+	<script src="js/index.js"></script>
+	<script src="js/pdfviewer.js"></script>
+	<style>
+		* {
+			box-sizing: border-box;
+		}
+
+		.wrapper {
+			margin: 0 auto;
+			width: 960px;
+		}
+
+		.pdf-controls {
+			width: 100%;
+			display: block;
+			background: #eee;
+			padding: 1em;
+		}
+
+		.rotate0 {
+			-webkit-transform: rotate(0deg);
+			transform: rotate(0deg);
+		}
+
+		.rotate90 {
+			-webkit-transform: rotate(90deg);
+			transform: rotate(90deg);
+		}
+
+		.rotate180 {
+			-webkit-transform: rotate(180deg);
+			transform: rotate(180deg);
+		}
+
+		.rotate270 {
+			-webkit-transform: rotate(270deg);
+			transform: rotate(270deg);
+		}
+
+		.fixed {
+			position: fixed;
+			top: 0;
+			left: calc(50% - 480px);
+			z-index: 100;
+			width: 100%;
+			padding: 1em;
+			background: rgba(238, 238, 238,.9);
+			width: 960px;
+		}
+	</style>
+</head>
+<body ng-app="MevicaApp" ng-controller="pdfViewerController">
+	<div class="container">
+		<div class="row">
+			<div class="col-lg-12 col-md-6">
+
+				<div class="wrapper" ng-show="ispdf">
+				<ng-pdf template-url="viewer.html" canvasid="pdf" scale="page-fit" page=1></ng-pdf>
+				</div>
+
+	<div ng-show="!ispdf">
+		<img ng-src="{{pdfUrl}}" />
+	</div>
+		
+			</div>
+		</div>
+	</div>
+</body>
+</html>

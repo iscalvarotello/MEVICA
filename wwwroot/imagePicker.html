@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <link rel="stylesheet" href="stylepick.css" />
+    <title>Profile picture</title>
+</head>
+<body>
+    <div class="contanier">
+        <div class="profile-container">
+            <span class="tooltip">Editar foto de perfil</span>
+            <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=600" />
+        </div>
+        <div class="iframe-container">
+            <button>
+                Cerrar
+            </button>
+            <iframe src="lib/imagepicker/index.html?linkid=1" id="image-picker-iframe">
+            </iframe>
+        </div>
+    </div>
+    <script src="mainpick.js"></script>
+</body>
+</html>

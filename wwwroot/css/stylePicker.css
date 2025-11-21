@@ -1,0 +1,82 @@
+*, html, body {
+    background-color: white;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    padding: 12px;
+}
+
+.profile-container {
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 120px;
+    cursor: pointer;
+    position: relative;
+}
+
+    .profile-container .tooltip {
+        display: none;
+        position: absolute;
+        top: 0px;
+        transition: top 0.3s linear;
+    }
+
+    .profile-container:hover .tooltip {
+        display: inline-block;
+        top: -60px;
+        background-color: rgba(10,11,12, 0.7);
+        padding: 8px;
+        border-radius: 6px;
+        color: white;
+        width: 100px;
+        left: 100px;
+        text-align: center;
+        font-size: 12px;
+    }
+
+    .profile-container img {
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+    }
+
+.iframe-container {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: 100vh;
+    display: none;
+    background-color: rgba(240,241,242,0.9);
+    overflow: hidden;
+    justify-content: center;
+}
+
+    .iframe-container iframe {
+        min-width: 370px;
+        height: 100%;
+        margin: auto;
+        background: transparent;
+        border: none;
+        overflow-y: hidden;
+    }
+
+    .iframe-container button {
+        position: absolute;
+        right: 10px;
+        top: 10px;
+        border: none;
+        border-radius: 6px;
+        padding: 8px;
+        background-color: rgb(220,221,222);
+        color: black;
+        cursor: pointer;
+    }
+
+        .iframe-container button:hover {
+            background-color: rgb(240,241,242);
+        }

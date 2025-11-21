@@ -1,0 +1,595 @@
+﻿<!doctype html>
+<html class="no-js" lang="zxx" ng-app="MevicaApp">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="x-ua-compatible" content="ie=edge">
+	<link rel="shortcut icon" type="image/x-icon" href="img/iconos/thumbnail_mevica.png">
+	<title>Mevicâ | Medical Smart Hub</title>
+	<meta name="description" content="">
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes">
+
+	<!-- <link rel="manifest" href="site.webmanifest"> -->
+	<!-- Place favicon.ico in the root directory -->
+	<!-- CSS here -->
+	<link rel="stylesheet" href="../css/bootstrap.min.css">
+	<link rel="stylesheet" href="../css/owl.carousel.min.css">
+	<link rel="stylesheet" href="../css/magnific-popup.css">
+	<link rel="stylesheet" href="../css/font-awesome.min.css">
+	<link rel="stylesheet" href="../css/themify-icons.css">
+	<link rel="stylesheet" href="../css/nice-select.css">
+	<link rel="stylesheet" href="../css/flaticon.css">
+	<link rel="stylesheet" href="../css/gijgo.css">
+	<link rel="stylesheet" href="../css/animate.min.css">
+	<link rel="stylesheet" href="../css/slicknav.css">
+	<link rel="stylesheet" href="../css/style.css">
+	<!-- <link rel="stylesheet" href="css/responsive.css"> -->
+
+	<script type="text/javascript" src="../lib/angularjs/angular.min.js"></script>
+	<script type="text/javascript" src="../lib/angularjs/angular-animate.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.5.5/angular-aria.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.5.5/angular-messages.min.js"></script>
+	<script type="text/javascript" src="../lib/angularjs/angular-filter.js"></script>
+	<script type="text/javascript" src="../lib/angularjs/angular-filter.min.js"></script>
+	<script src="https://js.stripe.com/v3/"></script>
+
+	<script src="../js/index.js"></script>
+	<script src="../js/linkSingle2.js"></script>
+
+	<!--<meta property="og:url" content="http://mevica.mx" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="Mevicâ | Medical Smart Hub" />
+	<meta property="og:description" content="Te comparto mi Smart Card" />
+	<meta property="og:image" content="http://mevica.mx/img/todoenunsololugar_new.png" />-->
+
+</head>
+
+<body ng-controller="linkSingleCtrl">
+
+	<div class="bradcam_area bradcam_cel">
+
+
+
+	</div>
+	<!-- /bradcam_area  -->
+	<!-- Start Align Area -->
+	<section class="">
+		<div class="container">
+			<div class="row">
+				<div id="fb-root"></div>
+				<script>
+					window.fbAsyncInit = function () {
+						FB.init({
+							appId: '758059891637517',
+							autoLogAppEvents: true,
+							xfbml: true,
+							version: 'v8.0'
+						});
+					};
+				</script>
+				<script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js"></script>
+
+				<!--<script async defer crossorigin="anonymous" src="https://connect.facebook.net/es_LA/sdk.js#xfbml=1&version=v8.0&appId=758059891637517&autoLogAppEvents=1" nonce="OO7VxGfb"></script>-->
+
+
+				<div class="col-lg-12 col-md-6">
+					<div align="center">
+						<a href="https://mevica.mx" target="_blank">
+							<!--<i class="fa fa-facebook-square"></i>-->
+							<img src="../img/linkheader.png" />
+						</a>
+					</div>
+					<br />
+					<div align="center" ng-click="">
+						<div class="img-fluidstretch" style="background-image: url('../temp/link/{{Links[0].imagen}}');"></div>
+					</div>
+					<!--<div class="feature-img" align="center">
+		<div>
+		<img class="img-fluidstretch" src="../temp/link/{{Links[0].imagen}}" alt="" style="height:200px!important; width:200px!important; border-radius: 50%;">
+		</div>
+		</div>-->
+					<br />
+					<div align="center">
+						<h4 style="color:#2c154b !important">
+							{{Links[0].nombres}} {{Links[0].apellidoPaterno}} {{Links[0].apellidoMaterno}}
+						</h4>
+						<h4 ng-show="Links[0].especialidad.length" style="color:#1088d7 !important">
+							{{Links[0].especialidad}}
+						</h4>
+						<div style="text-align: justify; white-space: normal; ">
+							<h6 ng-show="Links[0].descripcion.length">
+								{{Links[0].descripcion}}
+							</h6>
+						</div>
+						<div class="button-group-area align-center">
+
+
+							<a href="../links/vcfs/{{vCardLink}}" class="genric-btn info arrow" style="font-size:20px" ng-click="">Agregar a contacto<span class="lnr lnr-arrow-right"></span></a>
+
+							<!--<a href=" ../links/vcfs/{{Links[0].vcf}}" class="genric-btn info arrow" style="font-size:20px" ng-click="">Agregar a contacto<span class="lnr lnr-arrow-right"></span></a>-->
+							<br />
+							<a href="//{{Links[0].linkMevica}}" target="_blank" class="genric-btn info arrow" style="font-size:20px" ng-click="" ng-show="Links[0].linkMevica.length">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Perfil PRO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="lnr lnr-arrow-right"></span></a>
+							<br />
+							<br />
+						</div>
+					</div>
+					<div class="form-group align-left">
+						<div class="container">
+							<div class="row">
+								<table style="table-layout: fixed;" width="100%">
+									<tbody>
+										<tr style="margin:3px" ng-show="Links[0].tel.length">
+											<td width="13%">
+												<a href="Tel:{{Links[0].tel}}" target="_blank">
+													<img src="../img/iconos/thumbnail_icono tel.png" />
+												</a>
+											</td>
+											<td width="77%" align="left">
+												<a href="Tel:{{Links[0].tel}}" target="_blank">
+													{{Links[0].tel}}
+												</a>
+											</td>
+										</tr>
+										<tr ng-show="Links[0].tel.length">
+											<td colspan="2">
+												<hr>
+											</td>
+										</tr>
+
+										<!--FACEBOOK-->
+										<tr style="margin:3px" ng-show="Links[0].facebook.length">
+											<td width="10%">
+												<a href="{{Links[0].facebook}}" target="_blank">
+													<img src="../img/iconos/thumbnail_icono facebook.png" />
+												</a>
+											</td>
+											<td width="90%" align="left">
+												<a href="{{Links[0].facebook}}" target="_blank">
+													Facebook
+												</a>
+											</td>
+										</tr>
+										<tr ng-show="Links[0].facebook.length">
+											<td colspan="2">
+												<hr>
+											</td>
+										</tr>
+
+										<!--INSTAGRAM-->
+										<tr style="margin:3px" ng-show="Links[0].instagram.length">
+											<td width="10%">
+												<a href="{{Links[0].instagram}}" target="_blank">
+													<img src="../img/iconos/thumbnail_icono instagram.png" />
+												</a>
+											</td>
+											<td width="90%" align="left">
+												<a href="{{Links[0].instagram}}" target="_blank">
+													Instagram
+												</a>
+											</td>
+										</tr>
+										<tr ng-show="Links[0].instagram.length">
+											<td colspan="2">
+												<hr>
+											</td>
+										</tr>
+
+										<!--WHATSAPP-->
+										<tr style="margin:3px" ng-show="Links[0].whatsapp.length">
+											<td width="10%">
+												<a href="https://api.whatsapp.com/send?phone=52{{Links[0].whatsapp}}" target="_blank">
+													<img src="../img/iconos/thumbnail_icono whatsapp.png" />
+												</a>
+											</td>
+											<td width="90%" align="left">
+												<a href="https://api.whatsapp.com/send?phone=52{{Links[0].whatsapp}}" target="_blank">
+													Whatsapp
+												</a>
+											</td>
+										</tr>
+										<tr ng-show="Links[0].whatsapp.length">
+											<td colspan="2">
+												<hr>
+											</td>
+										</tr>
+
+										<!--Twitter-->
+										<tr style="margin:3px" ng-show="Links[0].Twitter.length">
+											<td width="10%">
+												<a href="{{Links[0].Twitter}}" target="_blank">
+													<img src="../img/iconos/thumbnail_icono Twitter.png" />
+												</a>
+											</td>
+											<td width="90%" align="left">
+												<a href="{{Links[0].Twitter}}" target="_blank">
+													Twitter
+												</a>
+											</td>
+										</tr>
+										<tr ng-show="Links[0].Twitter.length">
+											<td colspan="2">
+												<hr>
+											</td>
+										</tr>
+
+										<!--Youtube-->
+										<tr style="margin:3px" ng-show="Links[0].Youtube.length">
+											<td width="10%">
+												<a href="{{Links[0].Youtube}}" target="_blank">
+													<img src="../img/iconos/thumbnail_icono Youtube.png" />
+												</a>
+											</td>
+											<td width="90%" align="left">
+												<a href="{{Links[0].Youtube}}" target="_blank">
+													Youtube
+												</a>
+											</td>
+										</tr>
+										<tr ng-show="Links[0].Youtube.length">
+											<td colspan="2">
+												<hr>
+											</td>
+										</tr>
+
+										<!--Linkedin-->
+										<tr style="margin:3px" ng-show="Links[0].Linkedin.length">
+											<td width="10%">
+												<a href="{{Links[0].Linkedin}}" target="_blank">
+													<img src="../img/iconos/thumbnail_icono Linkedin.png" />
+												</a>
+											</td>
+											<td width="90%" align="left">
+												<a href="{{Links[0].Linkedin}}" target="_blank">
+													Linkedin
+												</a>
+											</td>
+										</tr>
+										<tr ng-show="Links[0].Linkedin.length">
+											<td colspan="2">
+												<hr>
+											</td>
+										</tr>
+
+										<!--Tiktok-->
+										<tr style="margin:3px" ng-show="Links[0].Tiktok.length">
+											<td width="10%">
+												<a href="{{Links[0].Tiktok}}" target="_blank">
+													<img src="../img/iconos/thumbnail_icono Tiktok.png" />
+												</a>
+											</td>
+											<td width="90%" align="left">
+												<a href="{{Links[0].Tiktok}}" target="_blank">
+													Tiktok
+												</a>
+											</td>
+										</tr>
+										<tr ng-show="Links[0].Tiktok.length">
+											<td colspan="2">
+												<hr>
+											</td>
+										</tr>
+
+										<!--CORREO-->
+										<tr style="margin:3px" ng-show="Links[0].correo.length">
+											<td width="10%">
+												<a href="Mailto:{{Links[0].correo}}" target="_blank">
+													<img src="../img/iconos/thumbnail_icono mail.png" />
+												</a>
+											</td>
+											<td width="90%" align="left" style="word-wrap: break-word">
+												<a href="Mailto:{{Links[0].correo}}" target="_blank">
+													{{Links[0].correo}}
+												</a>
+											</td>
+										</tr>
+										<tr ng-show="Links[0].correo.length">
+											<td colspan="2">
+												<hr>
+											</td>
+										</tr>
+
+										<!--PAGINA WEB-->
+										<tr style="margin:3px" ng-show="Links[0].paginaWeb.length">
+											<td width="10%">
+												<a href="//{{Links[0].paginaWeb}}" target="_blank">
+													<img src="../img/iconos/thumbnail_icono web.png" />
+												</a>
+											</td>
+											<td width="90%" align="left" style="word-wrap: break-word">
+												<a href="//{{Links[0].paginaWeb}}" target="_blank">
+													{{Links[0].paginaWeb}}
+												</a>
+											</td>
+										</tr>
+										<tr ng-show="Links[0].paginaWeb.length">
+											<td colspan="2">
+												<hr>
+											</td>
+										</tr>
+
+										<tr ng-show="Links[0].ubicacion1.length">
+											<td colspan="2">
+												<p>Ubicación:</p>
+											</td>
+										</tr>
+
+										<!--UBICACION 1-->
+										<tr style="margin:3px" ng-show="Links[0].ubicacion1.length">
+											<td width="10%">
+												<a href="{{Links[0].ubicacion1}}" target="_blank">
+													<img src="../img/iconos/Icono Ubicacion.png" />
+												</a>
+											</td>
+											<td width="90%" align="left">
+												<a href="{{Links[0].ubicacion1}}" target="_blank">
+													{{Links[0].ubicacion1title}}
+												</a>
+											</td>
+										</tr>
+										<tr ng-show="Links[0].ubicacion1.length">
+											<td colspan="2">
+												<hr>
+											</td>
+										</tr>
+										<tr style="margin:3px" ng-show="Links[0].telubicacion1.length">
+											<td width="10%">
+												<a href="tel:{{Links[0].telubicacion1}}" target="_blank">
+													<img src="../img/iconos/thumbnail_icono tel.png" />
+												</a>
+											</td>
+											<td width="90%" align="left">
+												<a href="tel:{{Links[0].telubicacion1}}" target="_blank">
+													{{Links[0].telubicacion1}}
+												</a>
+											</td>
+										</tr>
+										<tr ng-show="Links[0].telubicacion1.length">
+											<td colspan="2">
+												<hr>
+											</td>
+										</tr>
+										<tr style="margin:3px" ng-show="Links[0].horarios.length">
+											<td width="10%">
+												<a href="{{Links[0].horarios}}" target="_blank">
+													<img src="../img/iconos/thumbnail_Icono horarios.png" />
+												</a>
+											</td>
+											<td width="90%" align="left">
+												<a href="tel:{{Links[0].horarios}}" target="_blank">
+													{{Links[0].horarios}}
+												</a>
+											</td>
+										</tr>
+
+										<tr ng-show="Links[0].ubicacion1.length">
+											<td colspan="2">
+												<hr style="border:1px solid lightgray">
+											</td>
+										</tr>
+
+										<tr ng-show="Links[0].ubicacion2.length">
+											<td colspan="2">
+												<p>Ubicación:</p>
+											</td>
+										</tr>
+
+										<!--UBICACION 2-->
+										<tr style="margin:3px" ng-show="Links[0].ubicacion2.length">
+											<td width="10%">
+												<a href="{{Links[0].ubicacion2}}" target="_blank">
+													<img src="../img/iconos/Icono Ubicacion.png" />
+												</a>
+											</td>
+											<td width="90%" align="left">
+												<a href="{{Links[0].ubicacion2}}" target="_blank">
+													{{Links[0].ubicacion2title}}
+												</a>
+											</td>
+										</tr>
+										<tr ng-show="Links[0].ubicacion2.length">
+											<td colspan="2">
+												<hr>
+											</td>
+										</tr>
+										<tr style="margin:3px" ng-show="Links[0].telubicacion2.length">
+											<td width="10%">
+												<a href="tel:{{Links[0].telubicacion2}}" target="_blank">
+													<img src="../img/iconos/thumbnail_icono tel.png" />
+												</a>
+											</td>
+											<td width="90%" align="left">
+												<a href="tel:{{Links[0].telubicacion2}}" target="_blank">
+													{{Links[0].telubicacion2}}
+												</a>
+											</td>
+										</tr>
+										<tr ng-show="Links[0].telubicacion2.length">
+											<td colspan="2">
+												<hr>
+											</td>
+										</tr>
+										<tr style="margin:3px" ng-show="Links[0].horarios2.length">
+											<td width="10%">
+												<a href="{{Links[0].horarios2}}" target="_blank">
+													<img src="../img/iconos/thumbnail_Icono horarios.png" />
+												</a>
+											</td>
+											<td width="90%" align="left">
+												<a href="tel:{{Links[0].horarios2}}" target="_blank">
+													{{Links[0].horarios2}}
+												</a>
+											</td>
+										</tr>
+
+										<tr ng-show="Links[0].ubicacion2.length">
+											<td colspan="2">
+												<hr style="border:1px solid lightgray">
+											</td>
+										</tr>
+
+										<tr ng-show="Links[0].ubicacion3.length">
+											<td colspan="2">
+												<p>Ubicación:</p>
+											</td>
+										</tr>
+
+										<!--UBICACION 3-->
+										<tr style="margin:3px" ng-show="Links[0].ubicacion3.length">
+											<td width="10%">
+												<a href="{{Links[0].ubicacion3}}" target="_blank">
+													<img src="../img/iconos/Icono Ubicacion.png" />
+												</a>
+											</td>
+											<td width="90%" align="left">
+												<a href="{{Links[0].ubicacion3}}" target="_blank">
+													{{Links[0].ubicacion3title}}
+												</a>
+											</td>
+										</tr>
+										<tr ng-show="Links[0].ubicacion3.length">
+											<td colspan="2">
+												<hr>
+											</td>
+										</tr>
+										<tr style="margin:3px" ng-show="Links[0].telubicacion3.length">
+											<td width="10%">
+												<a href="tel:{{Links[0].telubicacion3}}" target="_blank">
+													<img src="../img/iconos/thumbnail_icono tel.png" />
+												</a>
+											</td>
+											<td width="90%" align="left">
+												<a href="tel:{{Links[0].telubicacion3}}" target="_blank">
+													{{Links[0].telubicacion3}}
+												</a>
+											</td>
+										</tr>
+										<tr ng-show="Links[0].telubicacion3.length">
+											<td colspan="2">
+												<hr>
+											</td>
+										</tr>
+										<tr style="margin:3px" ng-show="Links[0].horarios3.length">
+											<td width="10%">
+												<a href="{{Links[0].horarios3}}" target="_blank">
+													<img src="../img/iconos/thumbnail_Icono horarios.png" />
+												</a>
+											</td>
+											<td width="90%" align="left">
+												<a href="tel:{{Links[0].horarios3}}" target="_blank">
+													{{Links[0].horarios3}}
+												</a>
+											</td>
+										</tr>
+										<tr ng-show="Links[0].ubicacion3.length">
+											<td colspan="2">
+												<hr style="border:1px solid lightgray">
+											</td>
+										</tr>
+									</tbody>
+								</table>
+								<div class="container">
+									<div class="row">
+										<div class="col-xl-12">
+
+											<div class="section_title text-center wow fadeInUp" style="font-size:x-large">
+												<p style="padding-bottom:10px">Comparte tu e-SmartCard</p>
+												<div class="social_links">
+													<a href="https://wa.me/?text=¡Te comparto esta e-SmartCard! {{Links[0].nombres}} / {{Links[0].especialidad}}: {{Links[0].dynamiclink}}" target="_blank">
+														<i class="fa fa-whatsapp text-lg-center"></i>
+													</a>
+													&nbsp;&nbsp;&nbsp;
+													<a id="faceicon223" ng-click="sharelink(Links[0].dynamiclink ,Links[0].nombres, Links[0].especialidad )">
+														<i class="fa fa-facebook-square"></i>
+													</a>
+													&nbsp;&nbsp;&nbsp;
+													<a href="mailto:{{Links[0].correo}}?subject=¡Te comparto esta e-SmartCard! {{Links[0].nombres}} / {{Links[0].especialidad}} : {{Links[0].dynamiclink}}&body={{Links[0].dynamiclink}}" target="_blank">
+														<i class="ti-email"></i>
+													</a>
+													&nbsp;&nbsp;&nbsp;
+													<a ng-click="Share(Links[0].dynamiclink , Links[0].nombres, Links[0].especialidad )">
+														<i class="fa fa-share-alt"></i>
+													</a>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<br />
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- End Align Area -->
+	<!-- footer start -->
+	<footer class="footer">
+		<div class="footer_top">
+			<div class="container">
+				<div class="row">
+					<div class="col-xl-12">
+						<div class="section_title text-center wow fadeInUp">
+							<p style="color:white !important">¿Médicos?</p>
+							<p style="color:white !important">Conoce Mevica</p>
+							<a href="https://apps.apple.com/es/app/mevica/id1198766362" target="_blank">
+								<!--<i class="fa fa-facebook-square"></i>-->
+								<img src="../img/iconos/appstore.png" />
+							</a>
+							<a href="https://play.google.com/store/apps/details?id=com.dacodes.mevica" target="_blank">
+								<!--<i class="fa fa-facebook-square"></i>-->
+								<img src="../img/iconos/playstore.png" />
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
+	<!--/ footer end  -->
+	<!-- JS here -->
+	<script src="../js/vendor/modernizr-3.5.0.min.js"></script>
+	<script src="../js/vendor/jquery-1.12.4.min.js"></script>
+	<script src="../js/popper.min.js"></script>
+	<script src="../js/bootstrap.min.js"></script>
+	<script src="../js/owl.carousel.min.js"></script>
+	<script src="../js/isotope.pkgd.min.js"></script>
+	<script src="../js/ajax-form.js"></script>
+	<script src="../js/waypoints.min.js"></script>
+	<script src="../js/jquery.counterup.min.js"></script>
+	<script src="../js/imagesloaded.pkgd.min.js"></script>
+	<script src="../js/scrollIt.js"></script>
+	<script src="../js/jquery.scrollUp.min.js"></script>
+	<script src="../js/wow.min.js"></script>
+	<script src="../js/nice-select.min.js"></script>
+	<script src="../js/jquery.slicknav.min.js"></script>
+	<script src="../js/jquery.magnific-popup.min.js"></script>
+	<script src="../js/plugins.js"></script>
+	<script src="../js/gijgo.min.js"></script>
+
+	<!--contact js-->
+	<script src="../js/contact.js"></script>
+	<script src="../js/jquery.ajaxchimp.min.js"></script>
+	<script src="../js/jquery.form.js"></script>
+	<script src="../js/jquery.validate.min.js"></script>
+	<script src="../js/mail-script.js"></script>
+
+	<script src="../js/main.js"></script>
+	<script>
+		$('#datepicker').datepicker({
+			iconsLibrary: 'fontawesome',
+			icons: {
+				rightIcon: '<span class="fa fa-caret-down"></span>'
+			}
+		});
+		$('#datepicker2').datepicker({
+			iconsLibrary: 'fontawesome',
+			icons: {
+				rightIcon: '<span class="fa fa-caret-down"></span>'
+			}
+
+		});</script>
+
+	
+</body>
+</html>
